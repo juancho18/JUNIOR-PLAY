@@ -106,9 +106,25 @@
       box-shadow: 0 0 22px rgba(56, 189, 248, 0.32), inset 0 0 14px rgba(56, 189, 248, 0.12);
     }
 
-    .remote-focused {
+    .remote-focused,
+    :focus-visible {
       outline: none;
       box-shadow: 0 0 0 3px #60a5fa, 0 12px 24px rgba(59, 130, 246, 0.35) !important;
+    }
+
+    @media (min-width: 1024px) {
+      .app-frame { max-width: 1280px; }
+      #activePlayerSection, #collapsedPlayerBar { max-width: 1280px; }
+      #view-canales, #view-eventos, #view-pelis, #view-buscar, #view-perfil { padding-left: 2rem; padding-right: 2rem; }
+      #allChannelsGrid, #moviesContainer, #searchResultsContainer { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      #eventsListContainer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      nav[aria-label="Navegación inferior"] { max-width: 700px; }
+      nav[aria-label="Navegación inferior"] .nav-btn { padding-left: 1.25rem; padding-right: 1.25rem; }
+      button, a, input, select, textarea, [tabindex="0"] { font-size: max(1em, 16px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
     }
   </style>
 </head>
@@ -122,7 +138,7 @@
         <video id="tv-video" class="w-full h-full object-contain bg-black block" playsinline autoplay></video>
         <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/60 pointer-events-none z-10"></div>
 
-        <div class="absolute top-2.5 left-3 right-3 z-20 flex items-center justify-between gap-2">
+                  <div id="playerControls" aria-hidden="true" inert class="absolute top-2.5 left-3 right-3 z-20 flex items-center justify-between gap-2 opacity-0 invisible pointer-events-none transition-opacity duration-200">
           <div class="flex items-center gap-2 bg-black/75 backdrop-blur-sm border border-white/15 px-2.5 py-1 rounded-xl min-w-0">
             <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse shrink-0"></span>
             <span id="playerChannelName" class="text-xs font-extrabold text-white truncate">Win Sports+</span>
@@ -159,7 +175,6 @@
         <div id="error-overlay" class="hidden absolute inset-0 z-30 bg-[#07090f]/95 backdrop-blur-sm flex flex-col items-center justify-center p-3 text-center">
           <p id="error-title" class="text-xs sm:text-sm font-extrabold text-red-400">No se pudo reproducir el canal</p>
           <p id="error-desc" class="text-[10px] sm:text-xs text-gray-300 max-w-md mt-1">La transmisión no responde o el servidor bloquea la reproducción externa (CORS / Referer / Geobloqueo).</p>
-          <p id="error-url" class="text-[9px] font-mono text-blue-400 truncate max-w-xs mt-1 bg-black/60 px-2 py-0.5 rounded"></p>
           <div class="flex flex-wrap items-center justify-center gap-2 mt-2.5">
             <button id="btn-retry-stream" onclick="retryActiveChannel()" class="px-3 py-1 rounded-lg bg-[#2f6bff] hover:bg-blue-500 text-white text-[11px] font-bold transition">Reintentar</button>
             <a id="btn-open-external" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-lg bg-[#1c2135] hover:bg-[#272e48] text-gray-200 text-[11px] font-bold border border-white/10 transition">Abrir enlace directo</a>
@@ -261,15 +276,6 @@
       <div id="eventsListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
     </main>
 
-    <!-- VISTA SECUNDARIA: PELIS -->
-    <main id="view-pelis" class="hidden px-4 pt-4 space-y-4">
-      <div class="flex items-center justify-between">
-        <h2 class="text-lg font-extrabold text-white">Películas y Especiales</h2>
-        <span class="text-xs font-semibold text-[#6c92ff]">JUNIOR PLAY</span>
-      </div>
-      <div id="moviesContainer" class="grid grid-cols-2 gap-3"></div>
-    </main>
-
     <!-- VISTA SECUNDARIA: BUSCAR -->
     <main id="view-buscar" class="hidden px-4 pt-4 space-y-4">
       <div class="relative">
@@ -292,7 +298,7 @@
       <section class="bg-[#161b2c] border border-white/10 rounded-2xl p-4 space-y-3" aria-label="Acceso de creador">
         <div>
           <h3 class="text-sm font-extrabold text-white">Acceso de creador</h3>
-          <p class="text-xs text-gray-400 mt-1">Ingresa el PIN para mostrar los controles de edición.</p>
+          <p class="text-xs text-gray-400 mt-1">Ingresa el PIN para mostrar los controles de edición. El PIN se valida localmente y no es una protección de seguridad real.</p>
         </div>
         <div class="flex gap-2">
           <input id="creatorPinInput" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN de creador" onkeydown="if(event.key === 'Enter') unlockCreatorAccess()" class="min-w-0 flex-1 bg-[#07090f] border border-white/15 focus:border-[#2f6bff] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-gray-500 outline-none" />
@@ -341,6 +347,18 @@
           <span class="text-xs font-extrabold text-[#6c92ff]">Cambiar</span>
         </button>
 
+        <div class="p-3.5 space-y-2">
+          <div>
+            <p class="text-sm font-bold text-white">Copia de seguridad</p>
+            <p class="text-xs text-gray-400">Exporta o restaura canales, favoritos y eventos en este dispositivo.</p>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="exportBackup()" class="flex-1 px-3 py-2 rounded-xl bg-[#222942] hover:bg-[#2c3554] text-blue-300 text-xs font-bold">Exportar datos</button>
+            <button type="button" onclick="document.getElementById('backupFileInput').click()" class="flex-1 px-3 py-2 rounded-xl bg-[#222942] hover:bg-[#2c3554] text-blue-300 text-xs font-bold">Restaurar copia</button>
+            <input id="backupFileInput" type="file" accept="application/json,.json" class="hidden" onchange="importBackupFile(this)" />
+          </div>
+        </div>
+
         <button onclick="confirmResetChannels()" class="w-full p-3.5 flex items-center justify-between text-left hover:bg-white/5 transition">
           <span class="text-sm font-bold text-red-400">Restaurar canales predeterminados</span>
           <span class="text-xs font-bold text-red-400">Restaurar</span>
@@ -360,11 +378,6 @@
         <button onclick="switchBottomNav('canales')" data-nav="canales" class="nav-btn flex flex-col items-center justify-center gap-0.5 px-3 py-1 text-white transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
           <span class="text-[10px] font-bold">Canales</span>
-        </button>
-
-        <button onclick="switchBottomNav('pelis')" data-nav="pelis" class="nav-btn flex flex-col items-center justify-center gap-0.5 px-3 py-1 text-gray-400 hover:text-gray-200 transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4l2 5M14 4l2 5"/></svg>
-          <span class="text-[10px] font-medium">Pelis</span>
         </button>
 
         <button onclick="switchBottomNav('buscar')" data-nav="buscar" class="nav-btn flex flex-col items-center justify-center gap-0.5 px-3 py-1 text-gray-400 hover:text-gray-200 transition">
@@ -745,13 +758,6 @@
       { id: 'DSPORTS', name: 'DSPORTS', shortName: 'DSPORTS', country: 'colombia', category: 'Deportes', url: 'https://s5.bufaloweb.com/bufalo9/tracks-v3a1/mono.ts.m3u8', logo: 'https://upload.wikimedia.org/wikipedia/commons/c/ca/DirecTV_Sports_Latin_America_%282018%29.png?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original', brandStyle: 'DSPORTS', featured: false }
     ];
 
-    const MOVIES_DATA = [
-      { title: 'Pasión en la Cancha: Especial', year: '2026', duration: '1h 38m', badge: 'ORIGINAL', bg: 'from-blue-800 to-slate-950' },
-      { title: 'Grandes Clásicos en HD', year: '2025', duration: '1h 52m', badge: '4K HDR', bg: 'from-indigo-800 to-slate-950' },
-      { title: 'Historias de Fútbol y TV', year: '2026', duration: '1h 29m', badge: 'ESPECIAL', bg: 'from-emerald-800 to-slate-950' },
-      { title: 'Noches de JUNIOR PLAY', year: '2025', duration: '1h 45m', badge: 'ESTRENO', bg: 'from-sky-800 to-slate-950' }
-    ];
-
     const state = {
       channels: [],
       favorites: [],
@@ -774,7 +780,6 @@
       errorOverlay: document.getElementById('error-overlay'),
       errorTitle: document.getElementById('error-title'),
       errorDesc: document.getElementById('error-desc'),
-      errorUrl: document.getElementById('error-url'),
       btnOpenExternal: document.getElementById('btn-open-external'),
       playerChannelName: document.getElementById('playerChannelName'),
       playerChannelCountry: document.getElementById('playerChannelCountry'),
@@ -945,11 +950,19 @@
       dom.qualitySelect.innerHTML = '<option value="-1">Auto (HD)</option>';
 
       if (state.hlsInstance) { state.hlsInstance.destroy(); state.hlsInstance = null; }
+      dom.video.pause();
+      dom.video.onloadedmetadata = null;
+      dom.video.oncanplay = null;
+      dom.video.onerror = null;
+      dom.video.removeAttribute('src');
+      dom.video.load();
 
       const cleanUrl = (url || '').trim();
       const streamObj = { url: cleanUrl, name: title };
+      const isHlsStream = /\.m3u8(?:$|[?#])/i.test(cleanUrl);
+      const nativeHlsType = 'application/vnd.apple.mpegurl';
 
-      if (window.Hls && Hls.isSupported()) {
+      if (isHlsStream && window.Hls && Hls.isSupported()) {
         const hls = new Hls({ enableWorker: true, lowLatencyMode: true, backBufferLength: 60, maxBufferLength: 30, manifestLoadingMaxRetry: 2, levelLoadingMaxRetry: 2 });
         state.hlsInstance = hls;
         hls.loadSource(cleanUrl);
@@ -965,7 +978,7 @@
           if (data.fatal) {
             dom.loadingOverlay.classList.add('hidden');
             if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
-              showStreamError(streamObj, 'Error de Red o Restricción CORS', 'No se pudo cargar la señal .m3u8.');
+              showStreamError(streamObj, 'Error de Red o Restricción CORS', 'No se pudo cargar la señal HLS.');
             } else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
               hls.recoverMediaError();
             } else {
@@ -974,13 +987,26 @@
             }
           }
         });
-      } else if (dom.video.canPlayType('application/vnd.apple.mpegurl')) {
+      } else if (!isHlsStream || dom.video.canPlayType(nativeHlsType)) {
+        dom.video.oncanplay = () => {
+          dom.loadingOverlay.classList.add('hidden');
+          attemptPlayback();
+        };
+        dom.video.onerror = () => {
+          dom.loadingOverlay.classList.add('hidden');
+          const mediaError = dom.video.error;
+          const reason = mediaError?.code === MediaError.MEDIA_ERR_SRC_NOT_SUPPORTED
+            ? 'El formato, el códec o la URL no son compatibles con este navegador.'
+            : mediaError?.code === MediaError.MEDIA_ERR_NETWORK
+              ? 'Se interrumpió la conexión con el servidor del stream.'
+              : 'No se pudo cargar o decodificar el contenido.';
+          showStreamError(streamObj, 'No se pudo reproducir el canal', `${reason} Prueba con MP4, WebM o HLS (.m3u8); el servidor también debe permitir la reproducción desde esta página.`);
+        };
         dom.video.src = cleanUrl;
-        dom.video.onloadedmetadata = () => { dom.loadingOverlay.classList.add('hidden'); attemptPlayback(); };
-        dom.video.onerror = () => { dom.loadingOverlay.classList.add('hidden'); showStreamError(streamObj, 'No se pudo reproducir la señal', 'El stream .m3u8 no responde.'); };
+        dom.video.load();
       } else {
         dom.loadingOverlay.classList.add('hidden');
-        showStreamError(streamObj, 'Navegador no compatible con HLS', 'Intenta abrir el enlace directo.');
+        showStreamError(streamObj, 'Navegador no compatible con HLS', 'Este navegador no admite HLS de forma nativa y HLS.js no está disponible.');
       }
 
       renderAll();
@@ -1034,7 +1060,6 @@
     function showStreamError(streamObj, title, desc) {
       dom.errorTitle.textContent = title;
       dom.errorDesc.textContent = desc;
-      dom.errorUrl.textContent = streamObj.url;
       dom.btnOpenExternal.href = streamObj.url;
       dom.errorOverlay.classList.remove('hidden');
     }
@@ -1075,7 +1100,6 @@
       renderFavoritesSection();
       renderAllChannelsGrid(countryChannels);
       renderEventsTab();
-      renderMoviesTab();
     }
 
     function renderFeaturedCarousel(channels) {
@@ -1215,21 +1239,6 @@
           </div>
         `;
       }).join('');
-    }
-
-    function renderMoviesTab() {
-      const activeCh = getActiveChannel();
-      document.getElementById('moviesContainer').innerHTML = MOVIES_DATA.map(m => `
-        <div onclick="playChannel('${activeCh.id}', '${escapeHtml(m.title)}', 'PELIS JUNIOR PLAY'); switchBottomNav('canales');" class="bg-[#161b2c] border border-white/10 rounded-2xl overflow-hidden cursor-pointer hover:border-[#2f6bff] transition">
-          <div class="h-28 bg-gradient-to-br ${m.bg} p-3 flex flex-col justify-between">
-            <span class="self-start bg-[#2f6bff] text-white text-[9px] font-black px-2 py-0.5 rounded">${m.badge}</span>
-            <div>
-              <h4 class="text-xs font-extrabold text-white leading-snug">${escapeHtml(m.title)}</h4>
-              <p class="text-[10px] text-gray-300">${m.year} • ${m.duration}</p>
-            </div>
-          </div>
-        </div>
-      `).join('');
     }
 
     function setEventFilter(filter) {
@@ -1482,12 +1491,32 @@
           const comma = line.lastIndexOf(',');
           const name = comma !== -1 ? line.slice(comma + 1).trim() : 'Canal M3U';
           meta = { name: name || 'Canal M3U', category: groupMatch && groupMatch[1] ? groupMatch[1].trim() : 'IPTV', logo: logoMatch && logoMatch[1] ? logoMatch[1].trim() : '' };
-        } else if (!line.startsWith('#') && (line.startsWith('http://') || line.startsWith('https://'))) {
-          items.push({ id: 'm3u-' + Date.now() + '-' + items.length, name: meta ? meta.name : `Canal ${items.length + 1}`, shortName: meta ? meta.name.slice(0, 14) : `CH ${items.length + 1}`, country: 'Colombia', category: meta ? meta.category : 'IPTV', logo: meta ? meta.logo : '', url: line, featured: false });
+        } else if (!line.startsWith('#')) {
+          try {
+            const parsedUrl = new URL(line);
+            if (!['http:', 'https:'].includes(parsedUrl.protocol)) { meta = null; continue; }
+            const name = meta ? meta.name : `Canal ${items.length + 1}`;
+            let logo = meta ? meta.logo : '';
+            if (logo) {
+              try { if (!['http:', 'https:'].includes(new URL(logo).protocol)) logo = ''; }
+              catch (_e) { logo = ''; }
+            }
+            items.push({ id: 'm3u-' + Date.now() + '-' + items.length, name, shortName: name.slice(0, 14), country: 'Colombia', category: meta ? meta.category : 'IPTV', logo, url: parsedUrl.href, featured: false });
+          } catch (_e) {}
           meta = null;
         }
       }
       return items;
+    }
+
+    function normalizeStreamUrl(value) {
+      try {
+        const url = new URL(String(value || '').trim());
+        url.hash = '';
+        return url.href.replace(/\/$/, '');
+      } catch (_e) {
+        return String(value || '').trim();
+      }
     }
 
     async function handleFetchM3u() {
@@ -1512,8 +1541,13 @@
       if (!text) { showToast('Pega una lista M3U primero'); return; }
       const parsed = parseM3U(text);
       if (!parsed.length) { showToast('No se encontraron URLs válidas'); return; }
-      const existing = new Set(state.channels.map(c => c.url));
-      const added = parsed.filter(c => !existing.has(c.url));
+      const existing = new Set(state.channels.map(c => normalizeStreamUrl(c.url)));
+      const added = parsed.filter(c => {
+        const key = normalizeStreamUrl(c.url);
+        if (existing.has(key)) return false;
+        existing.add(key);
+        return true;
+      });
       if (!added.length) { showToast('Todos los canales ya estaban agregados'); closeM3uModal(); return; }
       state.channels.push(...added);
       saveChannels();
@@ -1521,11 +1555,60 @@
       document.getElementById('inputM3uText').value = '';
       document.getElementById('inputM3uUrl').value = '';
       renderAll();
-      showToast(`${added.length} canales importados`);
+      showToast(`${added.length} canales importados; se omitieron ${parsed.length - added.length} duplicados`);
+    }
+
+    function exportBackup() {
+      const backup = {
+        format: 'junior-play-backup',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        channels: state.channels,
+        favorites: state.favorites,
+        events: state.events
+      };
+      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `junior-play-backup-${getTodayDateStr()}.json`;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+      showToast('Copia de seguridad exportada');
+    }
+
+    async function importBackupFile(input) {
+      const file = input.files && input.files[0];
+      input.value = '';
+      if (!file) return;
+      try {
+        const backup = JSON.parse(await file.text());
+        const validChannels = Array.isArray(backup.channels) && backup.channels.length > 0 && backup.channels.every(c => c && c.id && c.name && typeof c.url === 'string' && /^https?:\/\//i.test(c.url));
+        const validEvents = Array.isArray(backup.events) && backup.events.every(e => e && e.id && e.team1 && e.team2 && typeof e.url === 'string' && /^https?:\/\//i.test(e.url));
+        if (backup.format !== 'junior-play-backup' || !validChannels || !validEvents || !Array.isArray(backup.favorites)) {
+          throw new Error('Formato inválido');
+        }
+        openConfirm('¿Restaurar esta copia?', 'Se reemplazarán canales, favoritos y eventos actuales. Esta acción no se puede deshacer.', () => {
+          state.channels = backup.channels;
+          state.favorites = backup.favorites.filter(id => state.channels.some(c => c.id === id));
+          state.events = backup.events;
+          state.lastStatusSnapshot = {};
+          state.events.forEach(ev => { state.lastStatusSnapshot[ev.id] = getComputedEventStatus(ev); });
+          state.activeEventId = null;
+          state.activeChannelId = state.channels[0]?.id || null;
+          saveChannels();
+          saveFavorites();
+          saveEvents();
+          if (state.activeChannelId) playChannel(state.activeChannelId);
+          else renderAll();
+          showToast('Copia restaurada');
+        });
+      } catch (_e) {
+        showToast('No se pudo leer la copia; el archivo no es válido');
+      }
     }
 
     function switchBottomNav(viewName) {
-      ['canales', 'eventos', 'pelis', 'buscar', 'perfil'].forEach(v => document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName));
+      ['canales', 'eventos', 'buscar', 'perfil'].forEach(v => document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName));
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const active = btn.dataset.nav === viewName;
         btn.classList.toggle('text-white', active);
@@ -1564,6 +1647,28 @@
       box.innerHTML = eventsHtml + channelsHtml;
     }
 
+    let playerControlsTimeout = null;
+    function hidePlayerControls() {
+      const controls = document.getElementById('playerControls');
+      if (!controls) return;
+      if (controls.contains(document.activeElement)) document.activeElement.blur();
+      controls.classList.add('opacity-0', 'invisible', 'pointer-events-none');
+      controls.classList.remove('opacity-100', 'visible', 'pointer-events-auto');
+      controls.setAttribute('aria-hidden', 'true');
+      controls.inert = true;
+    }
+
+    function showPlayerControls() {
+      const controls = document.getElementById('playerControls');
+      if (!controls) return;
+      controls.classList.remove('opacity-0', 'invisible', 'pointer-events-none');
+      controls.classList.add('opacity-100', 'visible', 'pointer-events-auto');
+      controls.setAttribute('aria-hidden', 'false');
+      controls.inert = false;
+      clearTimeout(playerControlsTimeout);
+      playerControlsTimeout = setTimeout(hidePlayerControls, 3000);
+    }
+
     function togglePlayPause() { if (dom.video.paused) dom.video.play(); else dom.video.pause(); updatePlayPauseIcon(); }
     function updatePlayPauseIcon() { dom.iconPause.classList.toggle('hidden', dom.video.paused); dom.iconPlay.classList.toggle('hidden', !dom.video.paused); }
     function toggleMute() { dom.video.muted = !dom.video.muted; updateMuteIcon(); showToast(dom.video.muted ? 'Audio silenciado' : 'Audio activado'); }
@@ -1581,22 +1686,99 @@
     function showToast(msg) { const box = document.getElementById('toastBox'); document.getElementById('toastMsg').textContent = msg; box.classList.remove('hidden'); clearTimeout(toastTimeout); toastTimeout = setTimeout(() => box.classList.add('hidden'), 2600); }
     function escapeHtml(str) { return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
 
-    function handleKeyDown(e) {
-      const tag = document.activeElement?.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') { if (e.key === 'Escape') document.activeElement.blur(); return; }
-      const list = getChannelsByCountry();
-      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); if (list.length) { state.focusedIndex = (state.focusedIndex + 1) % list.length; renderAllChannelsGrid(list); } }
-      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); if (list.length) { state.focusedIndex = (state.focusedIndex - 1 + list.length) % list.length; renderAllChannelsGrid(list); } }
-      else if (e.key === 'Enter') { const target = list[state.focusedIndex]; if (target) { e.preventDefault(); playChannel(target.id); } }
-      else if (e.key === ' ') { e.preventDefault(); togglePlayPause(); }
-      else if (e.key === 'm' || e.key === 'M') toggleMute();
-      else if (e.key === 'f' || e.key === 'F') toggleFullscreen();
-      else if (e.key === 'Escape') { closeEventModal(); closeChannelModal(); closeM3uModal(); closeConfirmModal(); }
+    function getRemoteFocusableElements() {
+      const modal = [...document.querySelectorAll('#eventModal, #channelModal, #m3uModal, #confirmModal')]
+        .find(el => !el.classList.contains('hidden'));
+      const root = modal || document;
+      return [...root.querySelectorAll('button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex="0"]')]
+        .filter(el => {
+          const rect = el.getBoundingClientRect();
+          const style = getComputedStyle(el);
+          return rect.width > 0 && rect.height > 0 && style.visibility !== 'hidden' && style.display !== 'none' && !el.closest('[inert]');
+        });
     }
 
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+    function focusRemoteElement(element) {
+      if (!element) return;
+      element.focus({ preventScroll: true });
+      element.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     }
+
+    function moveRemoteFocus(direction) {
+      const items = getRemoteFocusableElements();
+      if (!items.length) return;
+      const current = document.activeElement;
+      if (!items.includes(current)) {
+        const start = direction === 'ArrowUp' || direction === 'ArrowLeft' ? items[items.length - 1] : items[0];
+        focusRemoteElement(start);
+        return;
+      }
+      const from = current.getBoundingClientRect();
+      const cx = from.left + from.width / 2;
+      const cy = from.top + from.height / 2;
+      let best = null;
+      let bestScore = Infinity;
+      items.forEach(item => {
+        if (item === current) return;
+        const rect = item.getBoundingClientRect();
+        const dx = rect.left + rect.width / 2 - cx;
+        const dy = rect.top + rect.height / 2 - cy;
+        const primary = direction === 'ArrowRight' ? dx : direction === 'ArrowLeft' ? -dx : direction === 'ArrowDown' ? dy : -dy;
+        if (primary <= 0) return;
+        const cross = direction === 'ArrowRight' || direction === 'ArrowLeft' ? Math.abs(dy) : Math.abs(dx);
+        const score = primary + cross * 2.5;
+        if (score < bestScore) { best = item; bestScore = score; }
+      });
+      if (best) focusRemoteElement(best);
+    }
+
+    function handleKeyDown(e) {
+      const keyMap = { 37: 'ArrowLeft', 38: 'ArrowUp', 39: 'ArrowRight', 40: 'ArrowDown', 13: 'Enter', 27: 'Escape', 32: ' ' };
+      const key = e.key || keyMap[e.keyCode];
+      const tag = document.activeElement?.tagName;
+      const isFormControl = ['INPUT', 'TEXTAREA', 'SELECT'].includes(tag);
+      if (isFormControl) {
+        if (key === 'Escape') { e.preventDefault(); document.activeElement.blur(); }
+        return;
+      }
+      if (key === 'ArrowUp' || key === 'ArrowDown' || key === 'ArrowLeft' || key === 'ArrowRight') {
+        e.preventDefault();
+        moveRemoteFocus(key);
+      } else if (key === 'Enter') {
+        const focused = document.activeElement;
+        if (focused && focused.matches('[role="button"][tabindex="0"]') && !focused.matches('button, a, input, select, textarea')) {
+          e.preventDefault(); focused.click();
+        }
+      } else if (key === ' ' && !e.target.closest('button, a')) {
+        e.preventDefault(); togglePlayPause();
+      } else if (key === 'm' || key === 'M' || key === 'AudioVolumeMute') {
+        e.preventDefault(); toggleMute();
+      } else if (key === 'f' || key === 'F') {
+        e.preventDefault(); toggleFullscreen();
+      } else if (key === 'MediaPlayPause') {
+        e.preventDefault(); togglePlayPause();
+      } else if (key === 'Escape') {
+        closeEventModal(); closeChannelModal(); closeM3uModal(); closeConfirmModal();
+      }
+    }
+
+    function enableRemoteFocusOnCards(root = document) {
+      root.querySelectorAll('[onclick]').forEach(el => {
+        if (el.matches('button, a, input, select, textarea') || el.hasAttribute('tabindex')) return;
+        el.tabIndex = 0;
+        el.setAttribute('role', 'button');
+      });
+    }
+
+    const remoteFocusObserver = new MutationObserver(() => enableRemoteFocusOnCards());
+    remoteFocusObserver.observe(document.body, { childList: true, subtree: true });
+    enableRemoteFocusOnCards();
+    document.addEventListener('focusin', event => {
+      if (event.target.closest('#activePlayerSection')) showPlayerControls();
+    });
+    document.addEventListener('pointerdown', event => {
+      if (event.target.closest('#activePlayerSection')) showPlayerControls();
+    }, { passive: true });
 
     window.addEventListener('DOMContentLoaded', () => {
       dom.video.volume = 0.5;
@@ -1615,19 +1797,16 @@
       }
       setInterval(runEventAutomationTick, 1000);
       window.addEventListener('keydown', handleKeyDown);
+      const playerSection = document.getElementById('activePlayerSection');
+      ['pointermove', 'pointerdown', 'touchstart'].forEach(eventName => {
+        playerSection.addEventListener(eventName, showPlayerControls, { passive: true });
+      });
+      playerSection.addEventListener('keydown', showPlayerControls);
       dom.video.addEventListener('play', updatePlayPauseIcon);
       dom.video.addEventListener('pause', updatePlayPauseIcon);
       const initial = getActiveChannel();
       if (initial) playChannel(initial.id);
     });
-<script>
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js").catch((err) => {
-        console.error("Error registrando Service Worker:", err);
-      });
-    });
-  }
-</script>
+  </script>
 </body>
 </html>

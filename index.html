@@ -138,7 +138,7 @@
         <video id="tv-video" class="w-full h-full object-contain bg-black block" playsinline autoplay></video>
         <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/60 pointer-events-none z-10"></div>
 
-                  <div id="playerControls" aria-hidden="true" inert class="absolute top-2.5 left-3 right-3 z-20 flex items-center justify-between gap-2 opacity-0 invisible pointer-events-none transition-opacity duration-200">
+        <div id="playerControls" aria-hidden="true" inert class="absolute top-2.5 left-3 right-3 z-20 flex items-center justify-between gap-2 opacity-0 invisible pointer-events-none transition-opacity duration-200">
           <div class="flex items-center gap-2 bg-black/75 backdrop-blur-sm border border-white/15 px-2.5 py-1 rounded-xl min-w-0">
             <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse shrink-0"></span>
             <span id="playerChannelName" class="text-xs font-extrabold text-white truncate">Win Sports+</span>
@@ -340,11 +340,6 @@
         <button onclick="openM3uModal()" class="w-full p-3.5 flex items-center justify-between text-left hover:bg-white/5 transition">
           <span class="text-sm font-bold text-white">Importar lista M3U / M3U8</span>
           <span class="text-xs font-extrabold text-[#6c92ff]">Importar</span>
-        </button>
-
-        <button onclick="changeCreatorPin()" class="w-full p-3.5 flex items-center justify-between text-left hover:bg-white/5 transition">
-          <span class="text-sm font-bold text-white">Cambiar PIN de creador</span>
-          <span class="text-xs font-extrabold text-[#6c92ff]">Cambiar</span>
         </button>
 
         <div class="p-3.5 space-y-2">
@@ -576,17 +571,8 @@
     const FAVORITES_STORAGE_KEY = 'junior_play_favorites_v2';
     const ACTIVE_STORAGE_KEY = 'junior_play_active_v2';
     const EVENTS_STORAGE_KEY = 'junior_play_events_v4';
-    const CREATOR_PIN_STORAGE_KEY = 'junior_play_creator_pin_v1';
-    const DEFAULT_CREATOR_PIN = '301418';
+    const CREATOR_PIN = '301418';
     let creatorAccessGranted = false;
-
-    function getCreatorPin() {
-      try {
-        return localStorage.getItem(CREATOR_PIN_STORAGE_KEY) || DEFAULT_CREATOR_PIN;
-      } catch (_e) {
-        return DEFAULT_CREATOR_PIN;
-      }
-    }
 
     function requireCreatorAccess() {
       if (creatorAccessGranted) return true;
@@ -598,7 +584,7 @@
 
     function unlockCreatorAccess() {
       const pinInput = document.getElementById('creatorPinInput');
-      if (pinInput.value === getCreatorPin()) {
+      if (pinInput.value === CREATOR_PIN) {
         creatorAccessGranted = true;
         pinInput.value = '';
         document.getElementById('creatorAccessStatus').textContent = 'Edición habilitada';
@@ -618,7 +604,7 @@
       renderAll();
       showToast('Edición bloqueada');
     }
-    
+
     function updateTopPlayerOffset() {
       const appEl = document.getElementById('app');
       const fullPlayer = document.getElementById('activePlayerSection');
@@ -642,8 +628,15 @@
       return `${y}-${m}-${d}`;
     }
 
-    function formatTimeHHMM(dateObj) {
-      return `${String(dateObj.getHours()).padStart(2, '0')}:${String(dateObj.getMinutes()).padStart(2, '0')}`;
+    function formatTimeHHMM(value) {
+      if (value instanceof Date) {
+        return `${String(value.getHours()).padStart(2, '0')}:${String(value.getMinutes()).padStart(2, '0')}`;
+      }
+      const match = String(value || '').match(/^(\d{1,2}):(\d{2})$/);
+      if (match) {
+        return `${String(Number(match[1]) % 24).padStart(2, '0')}:${match[2]}`;
+      }
+      return '00:00';
     }
 
     function formatCountdownHMS(totalSeconds) {
@@ -686,19 +679,12 @@
     }
 
     function buildDefaultEvents() {
-      const now = new Date();
       const today = getTodayDateStr();
-      const liveStart1 = new Date(now.getTime() - 69 * 60 * 1000);
-      const liveEnd1 = new Date(now.getTime() + 45 * 60 * 1000);
-      const liveStart2 = new Date(now.getTime() - 25 * 60 * 1000);
-      const liveEnd2 = new Date(now.getTime() + 85 * 60 * 1000);
-      const nextStart = new Date(now.getTime() + (18 * 60 + 40) * 1000);
-      const nextEnd = new Date(now.getTime() + 138 * 60 * 1000);
 
       return [
         {
-          id: 'ev-Boca Junior-Platense',
-          team1: 'Boca Junior',
+          id: 'ev-boca-platense',
+          team1: 'Boca Juniors',
           team2: 'Platense',
           logo1: 'https://img.icons8.com/color/1200/club-atletico-boca-juniors.jpg',
           logo2: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ92DfezOg_8YNlcyWpu_4hmt6DxBTBKFOQ-gd6ZVmr1A&s=10',
@@ -706,13 +692,13 @@
           title: 'Boca Juniors vs Platense',
           competition: 'Copa Argentina',
           date: today,
-          startTime: formatTimeHHMM(18:00),
-          endTime: formatTimeHHMM(19:50),
+          startTime: formatTimeHHMM('18:00'),
+          endTime: formatTimeHHMM('19:50'),
           channelLabel: 'ESPN • ESPN Argentina',
           url: 'https://bufaloweb.com/bufalo3/tracks-v3a1/mono.ts.m3u8'
         },
         {
-          id: 'ev-Once Caldas- Independiente Medellín',
+          id: 'ev-once-caldas-medellin',
           team1: 'Once Caldas',
           team2: 'Independiente Medellín',
           logo1: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCnVMqXsdeV7iASUgqM_dpmZ_2nLdsLxwAVJVfrYObWw&s=10',
@@ -721,24 +707,24 @@
           title: 'Once Caldas vs Independiente Medellín',
           competition: 'Liga BetPlay',
           date: today,
-          startTime: formatTimeHHMM(18:20),
-          endTime: formatTimeHHMM(20:10),
+          startTime: formatTimeHHMM('18:20'),
+          endTime: formatTimeHHMM('20:10'),
           channelLabel: 'Win Sports+ • Win Sports',
           url: 'https://bufaloweb.com/bufalo56/tracks-v1a1/mono.ts.m3u8'
         },
         {
-          id: 'ev-Atletico Nacional-Independiente Sante Fe',
-          team1: 'Atletico Nacional',
-          team2: 'Indepndiente Santa Fe',
+          id: 'ev-nacional-santa-fe',
+          team1: 'Atlético Nacional',
+          team2: 'Independiente Santa Fe',
           logo1: 'https://paladarnegro.net/escudoteca/colombia/primeraa/png/atlnacional.png',
           logo2: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQLjIfGn9teT7mM5_OXFkLcmk45r2yb9-uL7-9imLWNQ&s=10',
           score: '',
-          title: 'Atletico Nacional vs Independiente Santa Fe',
-          competition: 'Liga Berplay',
+          title: 'Atlético Nacional vs Independiente Santa Fe',
+          competition: 'Liga BetPlay',
           date: today,
-          startTime: formatTimeHHMM(20:30),
-          endTime: formatTimeHHMM(22:20),
-          channelLabel: '',
+          startTime: formatTimeHHMM('20:30'),
+          endTime: formatTimeHHMM('22:20'),
+          channelLabel: 'Win Sports+',
           url: 'https://bufaloweb.com/bufalo56/tracks-v1a1/mono.ts.m3u8'
         }
       ];
@@ -747,15 +733,15 @@
     const DEFAULT_CHANNELS = [
       { id: 'win-sports-co', name: 'Win Sports · Colombia', shortName: 'Win Sports', country: 'Colombia', category: 'Deportes', url: 'https://bufaloweb.com/bufalo56/tracks-v1a1/mono.ts.m3u8', logo: '', brandStyle: 'win', featured: true },
       { id: 'win-sports-plus-co', name: 'Win Sports Plus · Colombia', shortName: 'Win Sports+', country: 'Colombia', category: 'Deportes', url: 'https://bufaloweb.com/bufalo56/tracks-v1a1/mono.ts.m3u8', logo: '', brandStyle: 'winplus', featured: true },
-      { id: 'win-sports-plus opc 2', name: 'Win Sports Plus opc 2 · Colombia', shortName: 'Win Sports+ opc 2', country: 'Colombia', category: 'Deportes', url: 'https://bufaloweb.com/bufalo56/tracks-v1a1/mono.ts.m3u8', logo: '', brandStyle: 'winplus opc 2', featured: true },
+      { id: 'win-sports-plus-opc-2', name: 'Win Sports Plus opc 2 · Colombia', shortName: 'Win Sports+ opc 2', country: 'Colombia', category: 'Deportes', url: 'https://bufaloweb.com/bufalo56/tracks-v1a1/mono.ts.m3u8', logo: '', brandStyle: 'winplus opc 2', featured: true },
       { id: 'ESPN', name: 'ESPN · Latinoamérica', shortName: 'ESPN', country: 'Colombia', category: 'Deportes', url: 'https://bufaloweb.com/bufalo3/tracks-v3a1/mono.ts.m3u8', logo: 'https://geo.edge.pontiscloud.com:9002/images/21/CH_LOGO/800/542/0/0/25899985073189.png', brandStyle: 'espn', featured: true },
       { id: 'ESPN-2', name: 'ESPN 2 · Latinoamérica', shortName: 'ESPN 2', country: 'Colombia', category: 'Deportes', url: 'https://bufaloweb.com/bufalo4/tracks-v3a1/mono.ts.m3u8', logo: 'https://geo.edge.pontiscloud.com:9002/images/84/CH_LOGO/800/542/0/0/32397574073429.png', brandStyle: 'espn 2', featured: true },
-      { id: 'ESPN 3', name: 'ESPN 3', shortName: 'ESPN 3', country: 'colombia', category: 'Deportes', url: 'https://s5.bufaloweb.com/bufalo5/tracks-v3a1/mono.ts.m3u8', logo: 'https://geo.edge.pontiscloud.com:9002/images/85/CH_LOGO/800/542/0/0/85904894074972.png', brandStyle: 'ESPN 3', featured: false },
-      { id: 'ESPN 4', name: 'ESPN 4', shortName: 'ESPN 4', country: 'colombia', category: 'Deportes', url: 'http://magmas.xyz:8000/live/AurelioC/9476234/151116.ts', logo: 'https://geo.edge.pontiscloud.com:9002/images/83/CH_LOGO/800/542/0/0/16514023071132.png', brandStyle: 'ESPN 4', featured: false },
-      { id: 'ESPN 5', name: 'espn 5', shortName: 'ESPN 5', country: 'colombia', category: 'Deportes', url: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8', logo: 'https://github.com/teleclubxyz/teleclub/blob/main/espn5.png?raw=true', brandStyle: 'espn 5', featured: false },
-      { id: 'ESPN 6', name: 'espn 6', shortName: 'ESPN 6', country: 'colombia', category: 'Deportes', url: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8', logo: 'https://github.com/teleclubxyz/teleclub/blob/main/espn6.png?raw=true', brandStyle: 'espn 6', featured: false }, 
-      { id: 'ESPN 7', name: 'espn 7', shortName: 'ESPN 7', country: 'colombia', category: 'Deportes', url: 'https://tv1.strm2234.xyz/Espn7/index.m3u8', logo: 'https://github.com/teleclubxyz/teleclub/blob/main/espn7.png?raw=true', brandStyle: 'espn 6', featured: false }, 
-      { id: 'DSPORTS', name: 'DSPORTS', shortName: 'DSPORTS', country: 'colombia', category: 'Deportes', url: 'https://s5.bufaloweb.com/bufalo9/tracks-v3a1/mono.ts.m3u8', logo: 'https://upload.wikimedia.org/wikipedia/commons/c/ca/DirecTV_Sports_Latin_America_%282018%29.png?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original', brandStyle: 'DSPORTS', featured: false }
+      { id: 'ESPN 3', name: 'ESPN 3', shortName: 'ESPN 3', country: 'Colombia', category: 'Deportes', url: 'https://s5.bufaloweb.com/bufalo5/tracks-v3a1/mono.ts.m3u8', logo: 'https://geo.edge.pontiscloud.com:9002/images/85/CH_LOGO/800/542/0/0/85904894074972.png', brandStyle: 'ESPN 3', featured: false },
+      { id: 'ESPN 4', name: 'ESPN 4', shortName: 'ESPN 4', country: 'Colombia', category: 'Deportes', url: 'http://magmas.xyz:8000/live/AurelioC/9476234/151116.ts', logo: 'https://geo.edge.pontiscloud.com:9002/images/83/CH_LOGO/800/542/0/0/16514023071132.png', brandStyle: 'ESPN 4', featured: false },
+      { id: 'ESPN 5', name: 'ESPN 5', shortName: 'ESPN 5', country: 'Colombia', category: 'Deportes', url: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8', logo: 'https://github.com/teleclubxyz/teleclub/blob/main/espn5.png?raw=true', brandStyle: 'espn 5', featured: false },
+      { id: 'ESPN 6', name: 'ESPN 6', shortName: 'ESPN 6', country: 'Colombia', category: 'Deportes', url: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8', logo: 'https://github.com/teleclubxyz/teleclub/blob/main/espn6.png?raw=true', brandStyle: 'espn 6', featured: false },
+      { id: 'ESPN 7', name: 'ESPN 7', shortName: 'ESPN 7', country: 'Colombia', category: 'Deportes', url: 'https://tv1.strm2234.xyz/Espn7/index.m3u8', logo: 'https://github.com/teleclubxyz/teleclub/blob/main/espn7.png?raw=true', brandStyle: 'espn 7', featured: false },
+      { id: 'DSPORTS', name: 'DSPORTS', shortName: 'DSPORTS', country: 'Colombia', category: 'Deportes', url: 'https://s5.bufaloweb.com/bufalo9/tracks-v3a1/mono.ts.m3u8', logo: 'https://upload.wikimedia.org/wikipedia/commons/c/ca/DirecTV_Sports_Latin_America_%282018%29.png?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original', brandStyle: 'DSPORTS', featured: false }
     ];
 
     const state = {
@@ -845,7 +831,7 @@
         const prevStatus = state.lastStatusSnapshot[ev.id];
         if (prevStatus && prevStatus !== currentStatus) {
           statusChanged = true;
-          if (currentStatus === 'envivo') showToast(`🔴 ¡Inició ahora!: ${ev.title}`);
+          if (currentStatus === 'envivo') showToast(`¡Inició ahora!: ${ev.title}`);
           else if (currentStatus === 'finalizado') showToast(`Evento finalizado: ${ev.title}`);
         }
         state.lastStatusSnapshot[ev.id] = currentStatus;
@@ -877,7 +863,7 @@
 
         const uniqueChannels = new Map();
         channelsById.forEach(channel => {
-          const nameKey = String(channel.name).trim().toLowerCase().replace(/\\s+/g, ' ');
+          const nameKey = String(channel.name).trim().toLowerCase().replace(/\s+/g, ' ');
           const urlKey = String(channel.url).trim();
           const duplicateKey = JSON.stringify([nameKey, urlKey]);
           uniqueChannels.set(duplicateKey, channel);
@@ -1232,7 +1218,7 @@
 
               <div class="flex items-center gap-2 shrink-0" onclick="event.stopPropagation()">
                 ${!isFinished ? `<button type="button" onclick="playEvent('${ev.id}')" class="inline-flex items-center gap-1 text-[11px] font-extrabold transition ${isPlaying ? 'text-emerald-400' : 'text-[#38bdf8] hover:text-white'}"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg><span>${isPlaying ? 'Viendo' : isLive ? 'Ver señal' : 'Probar'}</span></button>` : ''}
-                ${creatorAccessGranted ? `<button type="button" onclick="openEditEventModal('${ev.id}')" aria-label="Editar evento" title="Editar evento" class="p-1 rounded-md text-gray-400 hover:text-white hover:bg-white/10 transition"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/></button>` : ''}
+                ${creatorAccessGranted ? `<button type="button" onclick="openEditEventModal('${ev.id}')" aria-label="Editar evento" title="Editar evento" class="p-1 rounded-md text-gray-400 hover:text-white hover:bg-white/10 transition"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/></svg></button>` : ''}
                 ${creatorAccessGranted ? `<button type="button" onclick="requestDeleteEvent('${ev.id}')" aria-label="Eliminar evento" title="Eliminar evento" class="p-1 rounded-md text-gray-400 hover:text-red-400 hover:bg-red-500/15 transition"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>` : ''}
               </div>
             </div>

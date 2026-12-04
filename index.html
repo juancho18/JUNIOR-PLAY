@@ -501,8 +501,8 @@
         <div id="playerControls" aria-hidden="true" inert class="absolute top-2.5 left-3 right-3 z-20 flex items-center justify-between gap-2 opacity-0 invisible pointer-events-none transition-opacity duration-200">
           <div class="flex items-center gap-2 bg-black/75 backdrop-blur-sm border border-white/15 px-2.5 py-1 rounded-xl min-w-0">
             <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse shrink-0"></span>
-            <span id="playerChannelName" class="text-xs font-extrabold text-white truncate">Win Sports+</span>
-            <span id="playerChannelCountry" class="text-[10px] font-semibold text-blue-300 shrink-0">• Colombia</span>
+            <span id="playerChannelName" class="text-xs font-extrabold text-white truncate">ESPN</span>
+            <span id="playerChannelCountry" class="text-[10px] font-semibold text-blue-300 shrink-0">• Latinoamérica</span>
           </div>
 
           <div class="flex items-center gap-1.5 shrink-0">
@@ -581,7 +581,7 @@
     <div id="collapsedPlayerBar" class="hidden fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[520px] md:max-w-[780px] z-40 bg-[#0d111d]/95 backdrop-blur-md border-b border-white/10 px-4 py-2.5 flex items-center justify-between">
       <div class="flex items-center gap-2 min-w-0">
         <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-        <span id="collapsedChannelTitle" class="text-xs font-bold text-white truncate">Win Sports+</span>
+        <span id="collapsedChannelTitle" class="text-xs font-bold text-white truncate">ESPN</span>
       </div>
       <button onclick="togglePlayerCollapse()" class="text-xs font-extrabold text-[#5b87ff] hover:underline">Mostrar TV</button>
     </div>
@@ -631,19 +631,35 @@
         </div>
       </header>
 
-      <section aria-label="Selector de país" class="flex items-center justify-between gap-2">
-        <div class="relative inline-flex items-center">
-          <select id="countrySelect" onchange="handleCountryChange(this.value)" class="appearance-none bg-transparent text-white font-extrabold text-[17px] pr-6 py-1 cursor-pointer focus:outline-none">
-            <option value="Colombia" class="bg-[#111522] text-white">Colombia</option>
-            <option value="Todos" class="bg-[#111522] text-white" selected>Todos los países</option>
-            <option value="Perú" class="bg-[#111522] text-white">Perú</option>
-            <option value="España" class="bg-[#111522] text-white">España</option>
-            <option value="Bolivia" class="bg-[#111522] text-white">Bolivia</option>
-            <option value="México" class="bg-[#111522] text-white">México</option>
-          </select>
-          <svg class="w-4 h-4 text-white pointer-events-none -ml-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+      <section aria-label="Selector de país y búsqueda de canales" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="relative inline-flex items-center">
+            <select id="countrySelect" onchange="handleCountryChange(this.value)" class="appearance-none bg-transparent text-white font-extrabold text-[17px] pr-6 py-1 cursor-pointer focus:outline-none">
+              <option value="Todos" class="bg-[#111522] text-white" selected>Todas las regiones</option>
+              <option value="Latinoamérica" class="bg-[#111522] text-white">Latinoamérica</option>
+              <option value="Argentina" class="bg-[#111522] text-white">Argentina</option>
+              <option value="Perú" class="bg-[#111522] text-white">Perú</option>
+              <option value="Colombia" class="bg-[#111522] text-white">Colombia</option>
+              <option value="México" class="bg-[#111522] text-white">México</option>
+              <option value="USA" class="bg-[#111522] text-white">USA</option>
+              <option value="Chile" class="bg-[#111522] text-white">Chile</option>
+              <option value="Brasil" class="bg-[#111522] text-white">Brasil</option>
+              <option value="Mundo" class="bg-[#111522] text-white">Mundo</option>
+              <option value="España" class="bg-[#111522] text-white">España</option>
+              <option value="Bolivia" class="bg-[#111522] text-white">Bolivia</option>
+            </select>
+            <svg class="w-4 h-4 text-white pointer-events-none -ml-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+          <span id="channelStatsBadge" class="text-[11px] font-semibold text-gray-400"></span>
         </div>
-        <span id="channelStatsBadge" class="text-[11px] font-semibold text-gray-400"></span>
+
+        <input
+          id="channelsQuickSearch"
+          type="text"
+          oninput="handleChannelsQuickSearch(this.value)"
+          placeholder="Filtrar canal o ID..."
+          class="w-full sm:w-56 bg-[#161b2c] border border-white/15 focus:border-[#2f6bff] rounded-xl px-3 py-1.5 text-xs text-white placeholder-gray-500 outline-none transition"
+        />
       </section>
 
       <section aria-label="Canales destacados">
@@ -899,13 +915,19 @@
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label for="inputChannelCountry" class="block text-xs font-bold text-gray-300 mb-1">País</label>
+              <label for="inputChannelCountry" class="block text-xs font-bold text-gray-300 mb-1">Región / País</label>
               <select id="inputChannelCountry" class="w-full bg-[#07090f] border border-white/15 focus:border-[#2f6bff] rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
-                <option value="Colombia">Colombia</option>
+                <option value="Latinoamérica">Latinoamérica</option>
+                <option value="Argentina">Argentina</option>
                 <option value="Perú">Perú</option>
+                <option value="Colombia">Colombia</option>
+                <option value="México">México</option>
+                <option value="USA">USA</option>
+                <option value="Chile">Chile</option>
+                <option value="Brasil">Brasil</option>
+                <option value="Mundo">Mundo</option>
                 <option value="España">España</option>
                 <option value="Bolivia">Bolivia</option>
-                <option value="México">México</option>
               </select>
             </div>
             <div>
@@ -976,7 +998,7 @@
   </div>
 
   <script>
-    const CHANNELS_STORAGE_KEY = 'junior_play_channels_v2';
+    const CHANNELS_STORAGE_KEY = 'junior_play_channels_v3';
     const FAVORITES_STORAGE_KEY = 'junior_play_favorites_v2';
     const ACTIVE_STORAGE_KEY = 'junior_play_active_v2';
     const EVENTS_STORAGE_KEY = 'junior_play_events_v5';
@@ -987,6 +1009,106 @@
     let creatorAccessGranted = false;
     let eventsFeedUrl = DEFAULT_EVENTS_FEED_URL;
     let eventsSyncSourceLabel = 'Respaldo local';
+
+    // Catálogo de 77 canales del archivo integrado
+    const CHANNELS_CATALOG = {
+      total_canales: 77,
+      total_en_vivo: 59,
+      canales: [
+        { id: 1, nombre: "ESPN", region: "Latinoamérica", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=espn" },
+        { id: 2, nombre: "ESPN 2", region: "Latinoamérica", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=espn2" },
+        { id: 3, nombre: "ESPN 3", region: "Latinoamérica", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=espn3" },
+        { id: 4, nombre: "ESPN 4", region: "Latinoamérica", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=espn4" },
+        { id: 5, nombre: "ESPN 5", region: "Latinoamérica", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=espn5" },
+        { id: 6, nombre: "ESPN 6", region: "Latinoamérica", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=espn6" },
+        { id: 7, nombre: "ESPN 7", region: "Latinoamérica", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=espn7" },
+        { id: 8, nombre: "DSports", region: "Latinoamérica", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=dsports" },
+        { id: 9, nombre: "DSports 2", region: "Latinoamérica", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=dsports2" },
+        { id: 10, nombre: "DSports Plus", region: "Latinoamérica", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=dsportsplus" },
+        { id: 11, nombre: "GOLTV", region: "Latinoamérica", estado: "sin señal", en_vivo: false, url: "https://la18hd.su/vivo/canales.php?stream=goltv" },
+        { id: 12, nombre: "VTV Plus", region: "Latinoamérica", estado: "sin señal", en_vivo: false, url: "https://la18hd.su/vivo/canales.php?stream=vtvplus" },
+        { id: 13, nombre: "ECDF LigaPro (eventos)", region: "Latinoamérica", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=ecdf_ligapro" },
+        { id: 14, nombre: "Fox Sports", region: "Argentina", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=foxsports" },
+        { id: 15, nombre: "Fox Sports 2", region: "Argentina", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=foxsports2" },
+        { id: 16, nombre: "Fox Sports 3", region: "Argentina", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=foxsports3" },
+        { id: 17, nombre: "TNT Sports", region: "Argentina", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=tntsports" },
+        { id: 18, nombre: "ESPN Premium", region: "Argentina", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=espnpremium" },
+        { id: 19, nombre: "TyC Sports", region: "Argentina", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=tycsports" },
+        { id: 20, nombre: "TyC Sports Internacional (USA)", region: "Argentina", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=tycinternacional" },
+        { id: 21, nombre: "Telefe", region: "Argentina", estado: "sin señal", en_vivo: false, url: "https://la18hd.su/vivo/canales.php?stream=telefe" },
+        { id: 22, nombre: "TV Pública", region: "Argentina", estado: "sin señal", en_vivo: false, url: "" },
+        { id: 23, nombre: "Liga1 MAX", region: "Perú", estado: "en vivo", en_vivo: true, url: "" },
+        { id: 24, nombre: "Movistar Deportes", region: "Perú", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=movistar" },
+        { id: 25, nombre: "Win Sports Plus", region: "Colombia", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=winsportsplus" },
+        { id: 26, nombre: "Win Sports plus (2)", region: "Colombia", estado: "sin señal", en_vivo: false, url: "https://la18hd.su/vivo/canales.php?stream=winsports2" },
+        { id: 27, nombre: "Win Sports", region: "Colombia", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=winsports" },
+        { id: 28, nombre: "Fox Sports", region: "México", estado: "en vivo", en_vivo: true, url: "" },
+        { id: 29, nombre: "Fox Sports 2", region: "México", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=foxsports2mx" },
+        { id: 30, nombre: "Fox Sports 3", region: "México", estado: "sin señal", en_vivo: false, url: "https://la18hd.su/vivo/canales.php?stream=foxsports3mx" },
+        { id: 31, nombre: "Fox Sports Premium", region: "México", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=foxsportspremium" },
+        { id: 32, nombre: "TUDN", region: "México", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=tudn_mx" },
+        { id: 33, nombre: "ESPN", region: "México", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=espnmx" },
+        { id: 34, nombre: "ESPN 2", region: "México", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=espn2mx" },
+        { id: 35, nombre: "ESPN 3", region: "México", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=espn3mx" },
+        { id: 36, nombre: "ESPN 4", region: "México", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=espn4mx" },
+        { id: 37, nombre: "Caliente TV", region: "México", estado: "sin señal", en_vivo: false, url: "" },
+        { id: 38, nombre: "Azteca 7", region: "México", estado: "en vivo", en_vivo: true, url: "" },
+        { id: 39, nombre: "Canal 5", region: "México", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=canal5" },
+        { id: 40, nombre: "TVC Deportes", region: "México", estado: "sin señal", en_vivo: false, url: "" },
+        { id: 41, nombre: "Azteca Deportes", region: "México", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=azteca_deportes" },
+        { id: 42, nombre: "Hisports", region: "México", estado: "sin señal", en_vivo: false, url: "" },
+        { id: 43, nombre: "Sky Sports LaLiga", region: "México", estado: "sin señal", en_vivo: false, url: "https://la18hd.su/vivo/canales.php?stream=sky_sports_laliga" },
+        { id: 44, nombre: "Sky Sports Bundesliga", region: "México", estado: "sin señal", en_vivo: false, url: "https://la18hd.su/vivo/canales.php?stream=sky_bundesliga_mx" },
+        { id: 45, nombre: "Fox Deportes", region: "USA", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=foxdeportes" },
+        { id: 46, nombre: "ESPN Deportes", region: "USA", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=espndeportes" },
+        { id: 47, nombre: "TUDN", region: "USA", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=tudn" },
+        { id: 48, nombre: "Univisión", region: "USA", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=univision" },
+        { id: 49, nombre: "Fox Sports 1", region: "USA", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=foxsports1_usa" },
+        { id: 50, nombre: "Fox Sports 2", region: "USA", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=foxsports2_usa" },
+        { id: 51, nombre: "Universo", region: "USA", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=universo" },
+        { id: 52, nombre: "BeIN Sports Español", region: "USA", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=beinsportes" },
+        { id: 53, nombre: "Unimás", region: "USA", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=unimas" },
+        { id: 54, nombre: "BeIN Sports Xtra Español", region: "USA", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=beinsport_xtra_espanol" },
+        { id: 55, nombre: "ESPN", region: "USA", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=espn_usa" },
+        { id: 56, nombre: "ESPN2", region: "USA", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=espn2_usa" },
+        { id: 57, nombre: "ESPN U", region: "USA", estado: "sin señal", en_vivo: false, url: "https://la18hd.su/vivo/canales.php?stream=espnu" },
+        { id: 58, nombre: "CBS Sports Network", region: "USA", estado: "sin señal", en_vivo: false, url: "https://la18hd.su/vivo/canales.php?stream=cbs_sports_network" },
+        { id: 59, nombre: "USAnetwork", region: "USA", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=usanetwork" },
+        { id: 60, nombre: "Telemundo", region: "USA", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=telemundo" },
+        { id: 61, nombre: "TNT Sports Chile", region: "Chile", estado: "sin señal", en_vivo: false, url: "https://la18hd.su/vivo/canales.php?stream=eventos13" },
+        { id: 62, nombre: "Premiere 1", region: "Brasil", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=premiere1" },
+        { id: 63, nombre: "Premiere 2", region: "Brasil", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=premiere2" },
+        { id: 64, nombre: "Premiere 3", region: "Brasil", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=premiere3" },
+        { id: 65, nombre: "Premiere 4", region: "Brasil", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=premiere4" },
+        { id: 66, nombre: "Premiere 5", region: "Brasil", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=premiere5" },
+        { id: 67, nombre: "Premiere 6", region: "Brasil", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=premiere6" },
+        { id: 68, nombre: "Premiere 7", region: "Brasil", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=premiere7" },
+        { id: 69, nombre: "Premiere 8", region: "Brasil", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=premiere8" },
+        { id: 70, nombre: "Sportv", region: "Brasil", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=sportv" },
+        { id: 71, nombre: "Sportv 2", region: "Brasil", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=sportv2" },
+        { id: 72, nombre: "Sportv 3", region: "Brasil", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=sportv3" },
+        { id: 73, nombre: "DAZN 1 DE", region: "Mundo", estado: "sin señal", en_vivo: false, url: "https://la18hd.su/vivo/canales.php?stream=dazn1_de" },
+        { id: 74, nombre: "DAZN 2 DE", region: "Mundo", estado: "sin señal", en_vivo: false, url: "https://la18hd.su/vivo/canales.php?stream=dazn2_de" },
+        { id: 75, nombre: "ESPN 1 NL", region: "Mundo", estado: "sin señal", en_vivo: false, url: "https://la18hd.su/vivo/canales.php?stream=espn1_nl" },
+        { id: 76, nombre: "ESPN 2 NL", region: "Mundo", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=espn2_nl" },
+        { id: 77, nombre: "ESPN 3 NL", region: "Mundo", estado: "sin señal", en_vivo: false, url: "https://la18hd.su/vivo/canales.php?stream=espn3_nl" }
+      ]
+    };
+
+    const DEFAULT_CHANNELS = CHANNELS_CATALOG.canales.map((ch) => ({
+      id: `ch-${ch.id}`,
+      catalogId: ch.id,
+      name: ch.nombre,
+      shortName: ch.nombre,
+      country: ch.region,
+      category: 'Deportes',
+      estado: ch.estado,
+      en_vivo: ch.en_vivo,
+      url: ch.url,
+      logo: '',
+      brandStyle: ch.nombre.toLowerCase().includes('win') ? 'win' : (ch.nombre.toLowerCase().includes('espn') ? 'espn' : ''),
+      featured: [1, 2, 8, 25, 27].includes(ch.id)
+    }));
 
     const EVENT_STATUS_META = {
       proximamente: { key: 'proximamente', label: 'PRÓXIMAMENTE', badgeClass: 'bg-[#172a5c] text-sky-300 border border-sky-400/30', dotClass: 'bg-sky-400' },
@@ -1144,362 +1266,6 @@
           { "label": "DSports 2 (Op 3)", "url": "https://la18hd.su/vivo/canales.php?stream=dsports2_op2" },
           { "label": "Fox Sports 2", "url": "https://la18hd.su/vivo/canales.php?stream=foxsports2_usa" }
         ]
-      },
-      {
-        "id": "f1-abu-dhabi-gp-2nd-practice-20261204",
-        "team1": "Abu Dhabi Grand Prix",
-        "team2": "2nd Practice",
-        "logo1": "",
-        "logo2": "",
-        "competition": "Formula 1",
-        "score": "",
-        "date": "2026-12-04",
-        "startTime": "08:00",
-        "endTime": "09:30",
-        "signals": [
-          { "label": "Disney 1", "url": "https://la18hd.su/vivo/canales.php?stream=disney1" },
-          { "label": "Fox Sports", "url": "https://la18hd.su/vivo/canales.php?stream=foxsports" },
-          { "label": "Disney 2", "url": "https://la18hd.su/vivo/canales.php?stream=disney2" }
-        ]
-      },
-      {
-        "id": "pro-league-al-ahli-vs-al-faisaly-20261204",
-        "team1": "Al-Ahli Jeddah",
-        "team2": "Al-Faisaly FC",
-        "logo1": "",
-        "logo2": "",
-        "competition": "Pro League",
-        "score": "",
-        "date": "2026-12-04",
-        "startTime": "10:15",
-        "endTime": "12:15",
-        "signals": [
-          { "label": "Fox Deportes", "url": "https://la18hd.su/vivo/canales.php?stream=foxdeportes" },
-          { "label": "Sportv 2", "url": "https://la18hd.su/vivo/canales.php?stream=sportv2" },
-          { "label": "Foxdeportestv", "url": "https://www.golperutv.xyz/sw3.html?get=https://www.golperutv.xyz/repro/foxdeportestv.html" },
-          { "label": "Foxone", "url": "https://fubolazo.com/drm/foxone.php" }
-        ]
-      },
-      {
-        "id": "wc-u17-japon-vs-colombia-20261204",
-        "team1": "Japón Sub-17",
-        "team2": "Colombia Sub-17",
-        "logo1": "",
-        "logo2": "",
-        "competition": "World Cup - U17",
-        "score": "",
-        "date": "2026-12-04",
-        "startTime": "11:00",
-        "endTime": "13:00",
-        "signals": [
-          { "label": "DSports AR", "url": "https://la18hd.su/vivo/canales.php?stream=dsportsar" },
-          { "label": "DSports Op 2", "url": "https://la18hd.su/vivo/canales.php?stream=dsports_op2" },
-          { "label": "Dsportstv", "url": "https://www.golperutv.xyz/sw3.html?get=https://www.golperutv.xyz/repro/dsportstv.html" },
-          { "label": "DSports", "url": "https://la18hd.su/vivo/canales.php?stream=dsports" }
-        ]
-      },
-      {
-        "id": "super-lig-galatasaray-vs-rizespor-20261204",
-        "team1": "Galatasaray",
-        "team2": "Rizespor",
-        "logo1": "",
-        "logo2": "",
-        "competition": "Süper Lig",
-        "score": "",
-        "date": "2026-12-04",
-        "startTime": "12:00",
-        "endTime": "14:00",
-        "signals": [
-          { "label": "Disney 3", "url": "https://la18hd.su/vivo/canales.php?stream=disney3" },
-          { "label": "BeIN Sports Español", "url": "https://la18hd.su/vivo/canales.php?stream=beinsportes" },
-          { "label": "ESPN 2", "url": "https://la18hd.su/vivo/canales.php?stream=espn2mx" }
-        ]
-      },
-      {
-        "id": "2-bundesliga-arminia-vs-dynamo-dresden-20261204",
-        "team1": "Arminia Bielefeld",
-        "team2": "Dynamo Dresden",
-        "logo1": "",
-        "logo2": "",
-        "competition": "2. Bundesliga",
-        "score": "",
-        "date": "2026-12-04",
-        "startTime": "12:30",
-        "endTime": "14:30",
-        "signals": [
-          { "label": "Disney 4", "url": "https://la18hd.su/vivo/canales.php?stream=disney4" },
-          { "label": "Fox Sports 2", "url": "https://la18hd.su/vivo/canales.php?stream=foxsports2" }
-        ]
-      },
-      {
-        "id": "2-bundesliga-cottbus-vs-osnabruck-20261204",
-        "team1": "Energie Cottbus",
-        "team2": "VfL Osnabrück",
-        "logo1": "",
-        "logo2": "",
-        "competition": "2. Bundesliga",
-        "score": "",
-        "date": "2026-12-04",
-        "startTime": "12:30",
-        "endTime": "14:30",
-        "signals": [
-          { "label": "Disney 5", "url": "https://la18hd.su/vivo/canales.php?stream=disney5" }
-        ]
-      },
-      {
-        "id": "eredivisie-telstar-vs-groningen-20261204",
-        "team1": "Telstar",
-        "team2": "Groningen",
-        "logo1": "",
-        "logo2": "",
-        "competition": "Eredivisie",
-        "score": "",
-        "date": "2026-12-04",
-        "startTime": "14:00",
-        "endTime": "16:00",
-        "signals": [
-          { "label": "ESPN 2 NL", "url": "https://la18hd.su/vivo/canales.php?stream=espn2_nl" }
-        ]
-      },
-      {
-        "id": "bundesliga-bayern-vs-paderborn-20261204",
-        "team1": "Bayern Múnich",
-        "team2": "SC Paderborn 07",
-        "logo1": "",
-        "logo2": "",
-        "competition": "Bundesliga",
-        "score": "",
-        "date": "2026-12-04",
-        "startTime": "14:30",
-        "endTime": "16:30",
-        "signals": [
-          { "label": "ESPN", "url": "https://la18hd.su/vivo/canales.php?stream=espn" },
-          { "label": "Disney 6", "url": "https://la18hd.su/vivo/canales.php?stream=disney6" },
-          { "label": "Espnmovil", "url": "https://www.golperutv.xyz/sw3.html?get=https://www.golperutv.xyz/repro/espnmovil.html" },
-          { "label": "Sportv", "url": "https://la18hd.su/vivo/canales.php?stream=sportv" },
-          { "label": "Universo", "url": "https://la18hd.su/vivo/canales.php?stream=universo" }
-        ]
-      },
-      {
-        "id": "fa-cup-wimborne-vs-bradford-20261204",
-        "team1": "Wimborne Town",
-        "team2": "Bradford",
-        "logo1": "",
-        "logo2": "",
-        "competition": "FA Cup",
-        "score": "",
-        "date": "2026-12-04",
-        "startTime": "14:30",
-        "endTime": "16:30",
-        "signals": [
-          { "label": "TNT Sports 1 UK", "url": "https://fubolazo.com/drm/tntsports1uk.php" }
-        ]
-      },
-      {
-        "id": "ligue-1-toulouse-vs-psg-20261204",
-        "team1": "Toulouse",
-        "team2": "París Saint-Germain",
-        "logo1": "",
-        "logo2": "",
-        "competition": "Ligue 1",
-        "score": "",
-        "date": "2026-12-04",
-        "startTime": "14:45",
-        "endTime": "16:45",
-        "signals": [
-          { "label": "Disney 7", "url": "https://la18hd.su/vivo/canales.php?stream=disney7" },
-          { "label": "ESPN 2", "url": "https://la18hd.su/vivo/canales.php?stream=espn2" },
-          { "label": "Espn2tv", "url": "https://www.golperutv.xyz/sw3.html?get=https://www.golperutv.xyz/repro/espn2tv.html" }
-        ]
-      },
-      {
-        "id": "serie-a-bologna-vs-roma-20261204",
-        "team1": "Bologna",
-        "team2": "Roma",
-        "logo1": "",
-        "logo2": "",
-        "competition": "Serie A",
-        "score": "",
-        "date": "2026-12-04",
-        "startTime": "14:45",
-        "endTime": "16:45",
-        "signals": [
-          { "label": "Disney 8", "url": "https://la18hd.su/vivo/canales.php?stream=disney8" }
-        ]
-      },
-      {
-        "id": "friendlies-women-espana-vs-venezuela-20261204",
-        "team1": "España Femenil",
-        "team2": "Venezuela Femenil",
-        "logo1": "",
-        "logo2": "",
-        "competition": "Friendlies Women",
-        "score": "",
-        "date": "2026-12-04",
-        "startTime": "15:00",
-        "endTime": "17:00",
-        "signals": [
-          { "label": "ESPN 2", "url": "https://la18hd.su/vivo/canales.php?stream=espn2mx" }
-        ]
-      },
-      {
-        "id": "laliga-alaves-vs-espanyol-20261204",
-        "team1": "Alavés",
-        "team2": "Espanyol",
-        "logo1": "",
-        "logo2": "",
-        "competition": "LaLiga",
-        "score": "",
-        "date": "2026-12-04",
-        "startTime": "15:00",
-        "endTime": "17:00",
-        "signals": [
-          { "label": "ESPN 3", "url": "https://la18hd.su/vivo/canales.php?stream=espn3" },
-          { "label": "Disney 9", "url": "https://la18hd.su/vivo/canales.php?stream=disney9" },
-          { "label": "Espn3tv", "url": "https://www.golperutv.xyz/sw3.html?get=https://www.golperutv.xyz/repro/espn3tv.html" },
-          { "label": "ESPN Deportes", "url": "https://la18hd.su/vivo/canales.php?stream=espndeportes" }
-        ]
-      },
-      {
-        "id": "championship-sheffield-utd-vs-west-ham-20261204",
-        "team1": "Sheffield Utd",
-        "team2": "West Ham",
-        "logo1": "",
-        "logo2": "",
-        "competition": "Championship",
-        "score": "",
-        "date": "2026-12-04",
-        "startTime": "15:00",
-        "endTime": "17:00",
-        "signals": [
-          { "label": "Fox Sports 2", "url": "https://la18hd.su/vivo/canales.php?stream=foxsports2" },
-          { "label": "Disney 10", "url": "https://la18hd.su/vivo/canales.php?stream=disney10" }
-        ]
-      },
-      {
-        "id": "primeira-liga-sporting-vs-maritimo-20261204",
-        "team1": "Sporting de Lisboa",
-        "team2": "Maritimo",
-        "logo1": "",
-        "logo2": "",
-        "competition": "Primeira Liga",
-        "score": "",
-        "date": "2026-12-04",
-        "startTime": "15:15",
-        "endTime": "17:15",
-        "signals": [
-          { "label": "Claro Sports 1", "url": "https://fubolazo.com/drm/clarosports1.php" },
-          { "label": "DSports 2", "url": "https://la18hd.su/vivo/canales.php?stream=dsports2" },
-          { "label": "DSports 2 (Op 2)", "url": "https://www.golperutv.xyz/sw3.html?get=https://www.golperutv.xyz/repro/dsports2.html" },
-          { "label": "DSports 2 (Op 3)", "url": "https://la18hd.su/vivo/canales.php?stream=dsports2_op2" }
-        ]
-      },
-      {
-        "id": "nba-hawks-vs-76ers-20261204",
-        "team1": "Atlanta Hawks",
-        "team2": "Philadelphia 76ers",
-        "logo1": "",
-        "logo2": "",
-        "competition": "NBA",
-        "score": "",
-        "date": "2026-12-04",
-        "startTime": "19:00",
-        "endTime": "21:30",
-        "signals": [
-          { "label": "NBA 01", "url": "https://la18hd.su/vivo/canales.php?stream=nba01" }
-        ]
-      },
-      {
-        "id": "nhl-islanders-vs-sharks-20261204",
-        "team1": "New York Islanders",
-        "team2": "San Jose Sharks",
-        "logo1": "",
-        "logo2": "",
-        "competition": "NHL",
-        "score": "",
-        "date": "2026-12-04",
-        "startTime": "19:00",
-        "endTime": "21:30",
-        "signals": [
-          { "label": "Disney 11", "url": "https://la18hd.su/vivo/canales.php?stream=disney11" }
-        ]
-      },
-      {
-        "id": "nhl-blues-vs-blackhawks-20261204",
-        "team1": "St. Louis Blues",
-        "team2": "Chicago Blackhawks",
-        "logo1": "",
-        "logo2": "",
-        "competition": "NHL",
-        "score": "",
-        "date": "2026-12-04",
-        "startTime": "20:00",
-        "endTime": "22:30",
-        "signals": [
-          { "label": "Disney 12", "url": "https://la18hd.su/vivo/canales.php?stream=disney12" }
-        ]
-      },
-      {
-        "id": "liga-1-universitario-vs-sport-huancayo-20261204",
-        "team1": "Universitario",
-        "team2": "Sport Huancayo",
-        "logo1": "",
-        "logo2": "",
-        "competition": "Liga 1",
-        "score": "",
-        "date": "2026-12-04",
-        "startTime": "20:30",
-        "endTime": "22:30",
-        "signals": [
-          { "label": "Liga1 MAX", "url": "https://la18hd.su/vivo/canales.php?stream=liga1max" },
-          { "label": "Liga1 MAX (Op 2)", "url": "https://la18hd.su/vivo/canales.php?stream=liga1max_op2" },
-          { "label": "Liga1maxtv", "url": "https://www.golperutv.xyz/sw3.html?get=https://www.golperutv.xyz/repro/liga1maxtv.html" }
-        ]
-      },
-      {
-        "id": "nhl-canucks-vs-sabres-20261204",
-        "team1": "Vancouver Canucks",
-        "team2": "Buffalo Sabres",
-        "logo1": "",
-        "logo2": "",
-        "competition": "NHL",
-        "score": "",
-        "date": "2026-12-04",
-        "startTime": "21:00",
-        "endTime": "23:30",
-        "signals": [
-          { "label": "Disney 13", "url": "https://la18hd.su/vivo/canales.php?stream=disney13" }
-        ]
-      },
-      {
-        "id": "nba-mavericks-vs-spurs-20261204",
-        "team1": "Dallas Mavericks",
-        "team2": "San Antonio Spurs",
-        "logo1": "",
-        "logo2": "",
-        "competition": "NBA",
-        "score": "",
-        "date": "2026-12-04",
-        "startTime": "21:30",
-        "endTime": "23:59",
-        "signals": [
-          { "label": "NBA 02", "url": "https://la18hd.su/vivo/canales.php?stream=nba02" }
-        ]
-      },
-      {
-        "id": "nhl-ducks-vs-kraken-20261204",
-        "team1": "Anaheim Ducks",
-        "team2": "Seattle Kraken",
-        "logo1": "",
-        "logo2": "",
-        "competition": "NHL",
-        "score": "",
-        "date": "2026-12-04",
-        "startTime": "22:00",
-        "endTime": "00:30",
-        "signals": [
-          { "label": "Disney 14", "url": "https://la18hd.su/vivo/canales.php?stream=disney14" }
-        ]
       }
     ];
 
@@ -1507,29 +1273,16 @@
       return RAW_DEFAULT_EVENTS.map((raw, idx) => normalizeExternalEvent(raw, idx)).filter(Boolean);
     }
 
-    const DEFAULT_CHANNELS = [
-      { id: 'win-sports-co', name: 'Win Sports · Colombia', shortName: 'Win Sports', country: 'Colombia', category: 'Deportes', url: 'https://bufaloweb.com/bufalo56/tracks-v1a1/mono.ts.m3u8', logo: '', brandStyle: 'win', featured: true },
-      { id: 'win-sports-plus-co', name: 'Win Sports Plus · Colombia', shortName: 'Win Sports+', country: 'Colombia', category: 'Deportes', url: 'https://bufaloweb.com/bufalo56/tracks-v1a1/mono.ts.m3u8', logo: '', brandStyle: 'winplus', featured: true },
-      { id: 'win-sports-plus-opc-2', name: 'Win Sports Plus opc 2 · Colombia', shortName: 'Win Sports+ opc 2', country: 'Colombia', category: 'Deportes', url: 'https://bufaloweb.com/bufalo56/tracks-v1a1/mono.ts.m3u8', logo: '', brandStyle: 'winplus opc 2', featured: true },
-      { id: 'ESPN', name: 'ESPN · Latinoamérica', shortName: 'ESPN', country: 'Colombia', category: 'Deportes', url: 'https://bufaloweb.com/bufalo3/tracks-v3a1/mono.ts.m3u8', logo: 'https://geo.edge.pontiscloud.com:9002/images/21/CH_LOGO/800/542/0/0/25899985073189.png', brandStyle: 'espn', featured: true },
-      { id: 'ESPN-2', name: 'ESPN 2 · Latinoamérica', shortName: 'ESPN 2', country: 'Colombia', category: 'Deportes', url: 'https://bufaloweb.com/bufalo4/tracks-v3a1/mono.ts.m3u8', logo: 'https://geo.edge.pontiscloud.com:9002/images/84/CH_LOGO/800/542/0/0/32397574073429.png', brandStyle: 'espn 2', featured: true },
-      { id: 'ESPN 3', name: 'ESPN 3', shortName: 'ESPN 3', country: 'Colombia', category: 'Deportes', url: 'https://s5.bufaloweb.com/bufalo5/tracks-v3a1/mono.ts.m3u8', logo: 'https://geo.edge.pontiscloud.com:9002/images/85/CH_LOGO/800/542/0/0/85904894074972.png', brandStyle: 'ESPN 3', featured: false },
-      { id: 'ESPN 4', name: 'ESPN 4', shortName: 'ESPN 4', country: 'Colombia', category: 'Deportes', url: 'https://tvstorebox.com:2087/live/neryccts/3490@1125/181847.ts', logo: 'https://geo.edge.pontiscloud.com:9002/images/83/CH_LOGO/800/542/0/0/16514023071132.png', brandStyle: 'ESPN 4', featured: false },
-      { id: 'ESPN 5', name: 'ESPN 5', shortName: 'ESPN 5', country: 'Colombia', category: 'Deportes', url: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8', logo: 'https://github.com/teleclubxyz/teleclub/blob/main/espn5.png?raw=true', brandStyle: 'espn 5', featured: false },
-      { id: 'ESPN 6', name: 'ESPN 6', shortName: 'ESPN 6', country: 'Colombia', category: 'Deportes', url: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8', logo: 'https://github.com/teleclubxyz/teleclub/blob/main/espn6.png?raw=true', brandStyle: 'espn 6', featured: false },
-      { id: 'ESPN 7', name: 'ESPN 7', shortName: 'ESPN 7', country: 'Colombia', category: 'Deportes', url: 'https://tv1.strm2234.xyz/Espn7/index.m3u8', logo: 'https://github.com/teleclubxyz/teleclub/blob/main/espn7.png?raw=true', brandStyle: 'espn 7', featured: false },
-      { id: 'DSPORTS', name: 'DSPORTS', shortName: 'DSPORTS', country: 'Colombia', category: 'Deportes', url: 'https://s5.bufaloweb.com/bufalo9/tracks-v3a1/mono.ts.m3u8', logo: 'https://upload.wikimedia.org/wikipedia/commons/c/ca/DirecTV_Sports_Latin_America_%282018%29.png?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original', brandStyle: 'DSPORTS', featured: false }
-    ];
-
     const state = {
       channels: [...DEFAULT_CHANNELS],
       favorites: [],
       events: [],
       lastStatusSnapshot: {},
-      activeChannelId: 'win-sports-co',
+      activeChannelId: 'ch-1',
       activeEventId: null,
       activeEventSignalIndex: 0,
       selectedCountry: 'Todos',
+      channelQuickSearch: '',
       eventFilter: 'todos',
       focusedIndex: 0,
       hlsInstance: null,
@@ -1694,7 +1447,7 @@
         updateEventsSyncUi();
         renderEventsTab();
         if (state.isFullscreen && dom.fsChannelsOverlay && !dom.fsChannelsOverlay.classList.contains('hidden')) {
-          renderFullscreenChannelsDrawer(getChannelsByCountry());
+          renderFullscreenChannelsDrawer(getFilteredChannels());
         }
         if (notifyOnManual) showToast('Eventos sincronizados desde JSON');
       } catch (_e) {
@@ -1744,7 +1497,7 @@
       if (navDot) navDot.classList.toggle('hidden', liveCount === 0);
 
       if (state.isFullscreen && dom.fsChannelsOverlay && !dom.fsChannelsOverlay.classList.contains('hidden')) {
-        renderFullscreenChannelsDrawer(getChannelsByCountry());
+        renderFullscreenChannelsDrawer(getFilteredChannels());
       }
 
       const eventsViewVisible = !document.getElementById('view-eventos').classList.contains('hidden');
@@ -1765,19 +1518,13 @@
         const defaultChannelsById = new Map(DEFAULT_CHANNELS.map(channel => [String(channel.id), channel]));
         const channelsById = new Map();
         [...DEFAULT_CHANNELS, ...validSavedChannels].forEach(channel => {
-          if (channel && channel.id && channel.name && channel.url) {
+          if (channel && channel.id && channel.name) {
             const defaultChannel = defaultChannelsById.get(String(channel.id));
             const channelToStore = defaultChannel && channel.logo !== defaultChannel.logo ? { ...channel, logo: defaultChannel.logo } : channel;
             channelsById.set(String(channel.id), channelToStore);
           }
         });
-        const uniqueChannels = new Map();
-        channelsById.forEach(channel => {
-          const nameKey = String(channel.name).trim().toLowerCase().replace(/\s+/g, ' ');
-          const urlKey = String(channel.url).trim();
-          uniqueChannels.set(JSON.stringify([nameKey, urlKey]), channel);
-        });
-        state.channels = [...uniqueChannels.values()];
+        state.channels = [...channelsById.values()];
         if (!state.channels.length) state.channels = [...DEFAULT_CHANNELS];
       } catch (_e) { state.channels = [...DEFAULT_CHANNELS]; }
 
@@ -1825,7 +1572,24 @@
       if (!Array.isArray(state.channels) || !state.channels.length) return [...DEFAULT_CHANNELS];
       if (state.selectedCountry === 'Todos') return state.channels;
       const matches = state.channels.filter(c => (c.country || '').toLowerCase() === state.selectedCountry.toLowerCase());
-      return matches.length > 0 ? matches : state.channels;
+      return matches.length > 0 ? matches : [];
+    }
+
+    function getFilteredChannels() {
+      const byCountry = getChannelsByCountry();
+      const q = (state.channelQuickSearch || '').trim().toLowerCase();
+      if (!q) return byCountry;
+      return byCountry.filter(c =>
+        (c.name || '').toLowerCase().includes(q) ||
+        (c.country || '').toLowerCase().includes(q) ||
+        String(c.catalogId || '').toLowerCase() === q ||
+        `id ${c.catalogId}`.includes(q)
+      );
+    }
+
+    function handleChannelsQuickSearch(val) {
+      state.channelQuickSearch = val || '';
+      renderAll();
     }
 
     function cleanupPlayerInstances() {
@@ -1881,7 +1645,7 @@
 
       if (!/^https?:\/\//i.test(cleanUrl)) {
         dom.loadingOverlay.classList.add('hidden');
-        showStreamError(streamObj, 'URL de señal no válida', 'La señal no tiene una dirección http o https válida.');
+        showStreamError(streamObj, 'Canal sin señal o URL pendiente', 'Este canal no tiene una transmisión activa asignada en este momento.');
         renderAll();
         return;
       }
@@ -1989,7 +1753,8 @@
     function playChannel(channelId, customTitle = null, customSubtitle = null) {
       const channel = state.channels.find(c => c.id === channelId);
       if (!channel) return;
-      playStreamSource({ url: channel.url, title: customTitle || channel.name, subtitle: customSubtitle || channel.country || 'TV', channelId: channel.id, eventId: null, signalIndex: 0 });
+      const subLabel = customSubtitle || `${channel.country || 'TV'}${channel.estado ? ` • ${channel.estado}` : ''}`;
+      playStreamSource({ url: channel.url, title: customTitle || channel.name, subtitle: subLabel, channelId: channel.id, eventId: null, signalIndex: 0 });
       if (state.isFullscreen) closeFullscreenChannelsDrawer();
     }
 
@@ -2037,7 +1802,7 @@
     function showStreamError(streamObj, title, desc) {
       dom.errorTitle.textContent = title;
       dom.errorDesc.textContent = desc;
-      dom.btnOpenExternal.href = streamObj.url;
+      dom.btnOpenExternal.href = streamObj.url || '#';
       dom.errorOverlay.classList.remove('hidden');
     }
 
@@ -2068,13 +1833,13 @@
 
     function renderAll() {
       try {
-        const countryChannels = getChannelsByCountry();
+        const filteredChannels = getFilteredChannels();
         const statsBadge = document.getElementById('channelStatsBadge');
-        if (statsBadge) statsBadge.textContent = `${countryChannels.length} canales`;
-        renderFeaturedCarousel(countryChannels);
+        if (statsBadge) statsBadge.textContent = `${filteredChannels.length} canales`;
+        renderFeaturedCarousel(filteredChannels);
         renderFavoritesSection();
-        renderAllChannelsGrid(countryChannels);
-        renderFullscreenChannelsDrawer(countryChannels);
+        renderAllChannelsGrid(filteredChannels);
+        renderFullscreenChannelsDrawer(filteredChannels);
         renderEventsTab();
       } catch (_e) {
         renderFeaturedCarousel(DEFAULT_CHANNELS);
@@ -2082,7 +1847,7 @@
       }
     }
 
-    function renderFullscreenChannelsDrawer(channels = getChannelsByCountry()) {
+    function renderFullscreenChannelsDrawer(channels = getFilteredChannels()) {
       if (!dom.fsChannelsList) return;
       const nowMs = Date.now();
       const liveEvents = state.events.filter(ev => getComputedEventStatus(ev, nowMs) === 'envivo');
@@ -2147,7 +1912,7 @@
       if (!dom.fsChannelsOverlay) return;
       const isOpening = dom.fsChannelsOverlay.classList.contains('hidden');
       if (isOpening) {
-        renderFullscreenChannelsDrawer(getChannelsByCountry());
+        renderFullscreenChannelsDrawer(getFilteredChannels());
         dom.fsChannelsOverlay.classList.remove('hidden');
       } else {
         dom.fsChannelsOverlay.classList.add('hidden');
@@ -2161,7 +1926,7 @@
     function renderFeaturedCarousel(channels) {
       const container = document.getElementById('featuredCarousel');
       if (!container) return;
-      const list = Array.isArray(channels) && channels.length ? channels.slice(0, 5) : DEFAULT_CHANNELS.slice(0, 5);
+      const list = Array.isArray(channels) && channels.length ? channels.slice(0, 6) : [];
       container.innerHTML = list.map((ch) => {
         const isActive = ch.id === state.activeChannelId && !state.activeEventId;
         return `
@@ -2195,14 +1960,18 @@
     function renderAllChannelsGrid(channels) {
       const grid = document.getElementById('allChannelsGrid');
       if (!grid) return;
-      const list = Array.isArray(channels) && channels.length ? channels : DEFAULT_CHANNELS;
-      grid.innerHTML = list.map((ch, idx) => {
+      if (!Array.isArray(channels) || !channels.length) {
+        grid.innerHTML = `<p class="col-span-full text-xs text-gray-400 text-center py-6">No hay canales que coincidan con el filtro.</p>`;
+        return;
+      }
+      grid.innerHTML = channels.map((ch, idx) => {
         const isActive = ch.id === state.activeChannelId && !state.activeEventId;
+        const isLive = Boolean(ch.en_vivo || String(ch.estado || '').toLowerCase() === 'en vivo');
         return `
           <div data-grid-index="${idx}" onclick="state.focusedIndex = ${idx}; playChannel('${escapeHtml(ch.id)}')" style="display:flex;flex-direction:column;gap:6px;cursor:pointer;">
             <div class="jp-logo-box ${isActive ? 'is-active' : ''}" style="position:relative;height:94px;width:100%;">
               ${renderCardLogoInner(ch)}
-              ${isActive ? '<span style="position:absolute;top:8px;left:8px;background:#2f6bff;color:#ffffff;font-size:9px;font-weight:900;padding:2px 6px;border-radius:4px;">EN VIVO</span>' : ''}
+              <span style="position:absolute;top:8px;left:8px;background:${isActive ? '#2f6bff' : (isLive ? '#059669' : '#1e293b')};color:#ffffff;font-size:9px;font-weight:900;padding:2px 6px;border-radius:4px;">${isActive ? 'VIENDO' : (isLive ? 'EN VIVO' : 'SIN SEÑAL')}</span>
             </div>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;">
               <span style="font-size:12.5px;font-weight:700;color:${isActive ? '#6c92ff' : '#ffffff'};overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(ch.name)}</span>
@@ -2212,6 +1981,7 @@
                 ${creatorAccessGranted ? `<button type="button" onclick="requestDeleteChannel('${escapeHtml(ch.id)}')" aria-label="Eliminar canal" title="Eliminar canal" class="p-1 rounded-full text-gray-400 hover:text-red-400 transition"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>` : ''}
               </div>
             </div>
+            <span style="font-size:10.5px;color:#94a3b8;">${escapeHtml(ch.country || '')}${ch.catalogId ? ` • ID ${ch.catalogId}` : ''}</span>
           </div>
         `;
       }).join('');
@@ -2352,7 +2122,7 @@
 
     function populateEventChannelPresets() {
       document.getElementById('inputEventChannelPreset').innerHTML = '<option value="">-- Añadir señal desde un canal guardado --</option>' +
-        state.channels.map(ch => `<option value="${escapeHtml(ch.id)}">${escapeHtml(ch.name)}</option>`).join('');
+        state.channels.map(ch => `<option value="${escapeHtml(ch.id)}">${escapeHtml(ch.name)} (${escapeHtml(ch.country || '')})</option>`).join('');
     }
 
     function renderEventSignalRows(signals = [{ label: 'Señal 1', url: '' }]) {
@@ -2523,9 +2293,9 @@
       else { state.favorites.push(channelId); showToast('Guardado en favoritos'); }
       saveFavorites();
       renderFavoritesSection();
-      renderFeaturedCarousel(getChannelsByCountry());
-      renderAllChannelsGrid(getChannelsByCountry());
-      renderFullscreenChannelsDrawer(getChannelsByCountry());
+      renderFeaturedCarousel(getFilteredChannels());
+      renderAllChannelsGrid(getFilteredChannels());
+      renderFullscreenChannelsDrawer(getFilteredChannels());
     }
 
     function handleCountryChange(country) { state.selectedCountry = country; state.focusedIndex = 0; renderAll(); }
@@ -2536,7 +2306,7 @@
       document.getElementById('editChannelId').value = '';
       document.getElementById('inputChannelName').value = '';
       document.getElementById('inputChannelUrl').value = '';
-      document.getElementById('inputChannelCountry').value = state.selectedCountry === 'Todos' ? 'Colombia' : state.selectedCountry;
+      document.getElementById('inputChannelCountry').value = state.selectedCountry === 'Todos' ? 'Latinoamérica' : state.selectedCountry;
       document.getElementById('inputChannelCategory').value = 'Deportes';
       document.getElementById('inputChannelLogo').value = '';
       document.getElementById('channelModal').classList.remove('hidden');
@@ -2551,7 +2321,7 @@
       document.getElementById('editChannelId').value = ch.id;
       document.getElementById('inputChannelName').value = ch.name;
       document.getElementById('inputChannelUrl').value = ch.url;
-      document.getElementById('inputChannelCountry').value = ch.country || 'Colombia';
+      document.getElementById('inputChannelCountry').value = ch.country || 'Latinoamérica';
       document.getElementById('inputChannelCategory').value = ch.category || 'Deportes';
       document.getElementById('inputChannelLogo').value = ch.logo || '';
       document.getElementById('channelModal').classList.remove('hidden');
@@ -2573,14 +2343,14 @@
       if (id) {
         const idx = state.channels.findIndex(c => c.id === id);
         if (idx !== -1) {
-          state.channels[idx] = { ...state.channels[idx], name, shortName: name.split('·')[0].trim(), url, country, category, logo };
+          state.channels[idx] = { ...state.channels[idx], name, shortName: name.split('·')[0].trim(), url, country, category, logo, estado: 'en vivo', en_vivo: true };
           saveChannels();
           closeChannelModal();
           if (state.activeChannelId === id && !state.activeEventId) playChannel(id); else renderAll();
           showToast('Canal actualizado');
         }
       } else {
-        const newCh = { id: 'ch-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), name, shortName: name.split('·')[0].trim(), country, category, url, logo, featured: true };
+        const newCh = { id: 'ch-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), name, shortName: name.split('·')[0].trim(), country, category, estado: 'en vivo', en_vivo: true, url, logo, featured: true };
         state.channels.push(newCh);
         state.selectedCountry = 'Todos';
         document.getElementById('countrySelect').value = 'Todos';
@@ -2609,14 +2379,17 @@
 
     function confirmResetChannels() {
       if (!requireCreatorAccess()) return;
-      openConfirm('¿Restaurar canales iniciales?', 'Se cargará nuevamente Win Sports+ y los canales de ejemplo.', () => {
+      openConfirm('¿Restaurar los 77 canales predeterminados?', 'Se cargará nuevamente el catálogo completo de canales.', () => {
         state.channels = [...DEFAULT_CHANNELS];
         state.favorites = [];
-        state.selectedCountry = 'Colombia';
-        document.getElementById('countrySelect').value = 'Colombia';
+        state.channelQuickSearch = '';
+        const quickSearchEl = document.getElementById('channelsQuickSearch');
+        if (quickSearchEl) quickSearchEl.value = '';
+        state.selectedCountry = 'Todos';
+        document.getElementById('countrySelect').value = 'Todos';
         saveChannels(); saveFavorites();
         playChannel(state.channels[0].id);
-        showToast('Canales restaurados');
+        showToast('77 canales restaurados');
       });
     }
 
@@ -2650,7 +2423,7 @@
               try { if (!['http:', 'https:'].includes(new URL(logo).protocol)) logo = ''; }
               catch (_e) { logo = ''; }
             }
-            items.push({ id: 'm3u-' + Date.now() + '-' + items.length, name, shortName: name.slice(0, 14), country: 'Colombia', category: meta ? meta.category : 'IPTV', logo, url: parsedUrl.href, featured: false });
+            items.push({ id: 'm3u-' + Date.now() + '-' + items.length, name, shortName: name.slice(0, 14), country: 'Colombia', category: meta ? meta.category : 'IPTV', estado: 'en vivo', en_vivo: true, logo, url: parsedUrl.href, featured: false });
           } catch (_e) {}
           meta = null;
         }
@@ -2722,7 +2495,7 @@
       if (!file) return;
       try {
         const backup = JSON.parse(await file.text());
-        const validChannels = Array.isArray(backup.channels) && backup.channels.length > 0 && backup.channels.every(c => c && c.id && c.name && typeof c.url === 'string' && /^https?:\/\//i.test(c.url));
+        const validChannels = Array.isArray(backup.channels) && backup.channels.length > 0 && backup.channels.every(c => c && c.id && c.name);
         const validEvents = Array.isArray(backup.events) && backup.events.every(e => e && e.id && e.team1 && e.team2 && (typeof e.url === 'string' || Array.isArray(e.signals)));
         if (backup.format !== 'junior-play-backup' || !validChannels || !validEvents || !Array.isArray(backup.favorites)) throw new Error('Formato inválido');
         openConfirm('¿Restaurar esta copia?', 'Se reemplazarán canales, favoritos y eventos actuales. Esta acción no se puede deshacer.', () => {
@@ -2760,7 +2533,7 @@
     function handleSearch(query) {
       const q = query.trim().toLowerCase();
       const box = document.getElementById('searchResultsContainer');
-      const filteredChannels = !q ? state.channels : state.channels.filter(c => c.name.toLowerCase().includes(q) || (c.country || '').toLowerCase().includes(q) || (c.category || '').toLowerCase().includes(q));
+      const filteredChannels = !q ? state.channels : state.channels.filter(c => c.name.toLowerCase().includes(q) || (c.country || '').toLowerCase().includes(q) || (c.category || '').toLowerCase().includes(q) || String(c.catalogId || '') === q);
       const filteredEvents = !q ? [] : state.events.filter(ev => {
         const teams = parseTeamsFromEvent(ev);
         return ev.title.toLowerCase().includes(q) || teams.team1.toLowerCase().includes(q) || teams.team2.toLowerCase().includes(q) || (ev.competition || '').toLowerCase().includes(q);
@@ -2858,7 +2631,7 @@
         closeFullscreenChannelsDrawer();
         unlockOrientation();
       } else {
-        renderFullscreenChannelsDrawer(getChannelsByCountry());
+        renderFullscreenChannelsDrawer(getFilteredChannels());
         showPlayerControls();
       }
       updateTopPlayerOffset();

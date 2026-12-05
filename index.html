@@ -631,10 +631,10 @@
         </div>
       </header>
 
-      <section aria-label="Selector de país y búsqueda de canales" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-        <div class="flex items-center justify-between gap-2">
+      <section aria-label="Selector de país, categoría y búsqueda de canales" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="flex items-center flex-wrap gap-2">
           <div class="relative inline-flex items-center">
-            <select id="countrySelect" onchange="handleCountryChange(this.value)" class="appearance-none bg-transparent text-white font-extrabold text-[17px] pr-6 py-1 cursor-pointer focus:outline-none">
+            <select id="countrySelect" onchange="handleCountryChange(this.value)" class="appearance-none bg-transparent text-white font-extrabold text-[15px] pr-6 py-1 cursor-pointer focus:outline-none">
               <option value="Todos" class="bg-[#111522] text-white" selected>Todas las regiones</option>
               <option value="Latinoamérica" class="bg-[#111522] text-white">Latinoamérica</option>
               <option value="Argentina" class="bg-[#111522] text-white">Argentina</option>
@@ -650,6 +650,19 @@
             </select>
             <svg class="w-4 h-4 text-white pointer-events-none -ml-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
           </div>
+
+          <div class="relative inline-flex items-center">
+            <select id="categorySelect" onchange="handleCategoryChange(this.value)" class="appearance-none bg-[#161b2c] border border-white/15 rounded-xl text-blue-300 font-bold text-xs pl-3 pr-7 py-1.5 cursor-pointer focus:outline-none">
+              <option value="Todas" selected>Todas las categorías</option>
+              <option value="Deportes">Deportes</option>
+              <option value="Noticias">Noticias</option>
+              <option value="Entretenimiento">Entretenimiento</option>
+              <option value="Peliculas">Películas</option>
+              <option value="Infantiles">Infantiles</option>
+            </select>
+            <svg class="w-3.5 h-3.5 text-blue-300 pointer-events-none -ml-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+
           <span id="channelStatsBadge" class="text-[11px] font-semibold text-gray-400"></span>
         </div>
 
@@ -1002,7 +1015,7 @@
   </div>
 
   <script>
-    const CHANNELS_STORAGE_KEY = 'junior_play_channels_v3';
+    const CHANNELS_STORAGE_KEY = 'junior_play_channels_v4';
     const FAVORITES_STORAGE_KEY = 'junior_play_favorites_v2';
     const ACTIVE_STORAGE_KEY = 'junior_play_active_v2';
     const EVENTS_STORAGE_KEY = 'junior_play_events_v5';
@@ -1015,8 +1028,6 @@
     let eventsSyncSourceLabel = 'Respaldo local';
 
     const CHANNELS_CATALOG = {
-      total_canales: 77,
-      total_en_vivo: 59,
       canales: [
         { id: 1, nombre: "ESPN", region: "Latinoamérica", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=espn" },
         { id: 2, nombre: "ESPN 2", region: "Latinoamérica", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=espn2" },
@@ -1040,12 +1051,12 @@
         { id: 20, nombre: "TyC Sports Internacional (USA)", region: "Argentina", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=tycinternacional" },
         { id: 21, nombre: "Telefe", region: "Argentina", estado: "sin señal", en_vivo: false, url: "https://la18hd.su/vivo/canales.php?stream=telefe" },
         { id: 22, nombre: "TV Pública", region: "Argentina", estado: "sin señal", en_vivo: false, url: "" },
-        { id: 23, nombre: "Liga1 MAX", region: "Perú", estado: "en vivo", en_vivo: true, url: "" },
+        { id: 23, nombre: "Liga1 MAX", region: "Perú", estado: "sin señal", en_vivo: false, url: "" },
         { id: 24, nombre: "Movistar Deportes", region: "Perú", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=movistar" },
         { id: 25, nombre: "Win Sports Plus", region: "Colombia", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=winsportsplus" },
         { id: 26, nombre: "Win Sports plus (2)", region: "Colombia", estado: "sin señal", en_vivo: false, url: "https://la18hd.su/vivo/canales.php?stream=winsports2" },
         { id: 27, nombre: "Win Sports", region: "Colombia", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=winsports" },
-        { id: 28, nombre: "Fox Sports", region: "México", estado: "en vivo", en_vivo: true, url: "" },
+        { id: 28, nombre: "Fox Sports", region: "México", estado: "sin señal", en_vivo: false, url: "" },
         { id: 29, nombre: "Fox Sports 2", region: "México", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=foxsports2mx" },
         { id: 30, nombre: "Fox Sports 3", region: "México", estado: "sin señal", en_vivo: false, url: "https://la18hd.su/vivo/canales.php?stream=foxsports3mx" },
         { id: 31, nombre: "Fox Sports Premium", region: "México", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=foxsportspremium" },
@@ -1055,7 +1066,7 @@
         { id: 35, nombre: "ESPN 3", region: "México", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=espn3mx" },
         { id: 36, nombre: "ESPN 4", region: "México", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=espn4mx" },
         { id: 37, nombre: "Caliente TV", region: "México", estado: "sin señal", en_vivo: false, url: "" },
-        { id: 38, nombre: "Azteca 7", region: "México", estado: "en vivo", en_vivo: true, url: "" },
+        { id: 38, nombre: "Azteca 7", region: "México", estado: "sin señal", en_vivo: false, url: "" },
         { id: 39, nombre: "Canal 5", region: "México", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=canal5" },
         { id: 40, nombre: "TVC Deportes", region: "México", estado: "sin señal", en_vivo: false, url: "" },
         { id: 41, nombre: "Azteca Deportes", region: "México", estado: "en vivo", en_vivo: true, url: "https://la18hd.su/vivo/canales.php?stream=azteca_deportes" },
@@ -1098,11 +1109,10 @@
       ]
     };
 
-    const DEFAULT_CHANNELS = CHANNELS_CATALOG.canales.map((ch) => ({
-         const EXTRA_CLEAN_CHANNELS = [
+    const EXTRA_CLEAN_CHANNELS = [
       { "id": 1, "title": "ESPN", "category": "general", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/espn-8.webp", "options": [{ "label": "ESPN HD", "url": "/p/foxrepro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://la18hd.su/vivo/canales.php?stream=espn" }] },
       { "id": 2, "title": "ESPN 2", "category": "general", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/espn-2-2.webp", "options": [{ "label": "ESPN2 GLOBAL HD", "url": "/p/foxrepro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://streamxhd.com/live1.php?stream=espn2" }] },
-      { "id": 3, "title": "ESPN 3", "category": "general", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/espn-3-2.webp", "options": [{ "label": "ESPN 3 HD", "url": "/p/foxrepro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://la18hd.su//vivo/canal.php?stream=espn3" }] },
+      { "id": 3, "title": "ESPN 3", "category": "general", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/espn-3-2.webp", "options": [{ "label": "ESPN 3 HD", "url": "/p/foxrepro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://la18hd.su/vivo/canal.php?stream=espn3" }] },
       { "id": 4, "title": "ESPN 4,5,6,7", "category": "general", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/espn-4-5-6-7.jpg", "options": [{ "label": "ESPN5 PE HD", "url": "/p/espnrepro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://streamxhd.com/live1.php?stream=espn5" }] },
       { "id": 5, "title": "ESPN DEPORTES", "category": "general", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/espn-deportes.jpg", "options": [{ "label": "ESPN DEPORTES GLOB", "url": "/p/foxrepro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://streamxhd.com/live1.php?stream=espndeportes" }] },
       { "id": 6, "title": "ESPN PREMIUM", "category": "general", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/espn-premium-2.webp", "options": [{ "label": "Espnpremium GLOB HD", "url": "/p/foxrepro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://streamxhd.com/live1.php?stream=espnpremium" }] },
@@ -1111,13 +1121,13 @@
       { "id": 9, "title": "FOX SPORTS 3 ar", "category": "general", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/fox-sports-3-ar.png", "options": [{ "label": "FOX SPORTS 3 HD GLOBAL", "url": "/p/foxrepro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://streamxhd.com/live1.php?stream=fox3ar" }] },
       { "id": 10, "title": "FOX SPORTS mex", "category": "general", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/fox-sports-mex.png", "options": [{ "label": "FOX SPORTS 1 Mx/HD", "url": "/p/foxrepro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/tt.html?channel=foxsports1" }] },
       { "id": 11, "title": "Foxdeportes", "category": "general", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/foxdeportes.png", "options": [{ "label": "FOX DEPORTES", "url": "/p/foxrepro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://streamxhd.com/live1.php?stream=fox_deportes_usa" }] },
-      { "id": 12, "title": "Fox PREMIUM", "category": "general", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/fox-premium.png", "options": [{ "label": "FOX PREMIUM HD 1", "url": "/p/foxrepro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://alilus.github.io/lobinnnnnnnsnsnsn/m3u8player.html?channel=foxpremium" }] },
+      { "id": 12, "title": "Fox PREMIUM", "category": "general", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/fox-premium.png", "options": [{ "label": "FOX PREMIUM HD 1", "url": "/p/foxrepro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://alilus.github.io/lobinnnnnnnsnsnsn/m3u8player.html?channel=foxpremium" }] },
       { "id": 13, "title": "foxusa1", "category": "deportes", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/foxusa1.png", "options": [{ "label": "Ver foxusa1", "url": "/p/repro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://streamxhd.com/live1.php?stream=fox_1_usa" }] },
       { "id": 14, "title": "FS2", "category": "deportes", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/fs2.png", "options": [{ "label": "FS2 HD", "url": "/p/foxrepro1.html?r=https://belkaperu.github.io/belkafut/repro.html?r=aHR0cHM6Ly9zdHJlYW14aGQuY29tL2xpdmUxLnBocD9zdHJlYW09ZnMy" }] },
       { "id": 15, "title": "ECDF", "category": "deportes", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/ecdf.png", "options": [{ "label": "ECDF HD", "url": "/p/foxrepro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://la18hd.su/vivo/canal.php?stream=ecdf_ligapro" }] },
       { "id": 16, "title": "Zapping EC", "category": "general", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/zapping-ec.png", "options": [{ "label": "OP HD", "url": "/p/foxrepro1.html?r=https://belkaperu.github.io/belkafut/repro.html?r=aHR0cHM6Ly9zdHJlYW14aGQuY29tL2xpdmUxLnBocD9zdHJlYW09emFwcGluZ2Vj" }] },
       { "id": 17, "title": "NBA", "category": "general", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/nba.png", "options": [{ "label": "NBA", "url": "/p/foxrepro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/tt.html?channel=nba" }] },
-      { "id": 18, "title": "GOLtv", "category": "general", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/goltv.jpg", "options": [{ "label": "GOLtv", "url": "/p/repro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://la18hd.su/vivo/canal.php?stream=goltv" }] },
+      { "id": 18, "title": "GOLtv", "category": "general", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/goltv.jpg", "options": [{ "label": "GOLtv", "url": "/p/repro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://la18hd.su/vivo/canal.php?stream=goltv" }] },
       { "id": 19, "title": "MOVISTAR DEPORTES", "category": "general", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/movistar-deportes.jpg", "options": [{ "label": "MOVISTAR DEPORTES", "url": "/p/repro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://la18hd.su/vivo/canal.php?stream=movistar" }] },
       { "id": 20, "title": "GOLPERU", "category": "general", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/golperu.jpg", "options": [{ "label": "GOLPERU", "url": "/p/foxrepro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://streamxhd.com/live1.php?stream=golperu" }] },
       { "id": 21, "title": "liga 1max", "category": "general", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/liga-1max.jpg", "options": [{ "label": "liga 1max", "url": "/p/espnrepro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://streamxhd.com/live1.php?stream=liga1max" }] },
@@ -1127,7 +1137,7 @@
       { "id": 25, "title": "DSPORTS", "category": "general", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/dsports.png", "options": [{ "label": "DSPORTS", "url": "/p/repro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://streamxhd.com/live1.php?stream=dsports" }] },
       { "id": 26, "title": "DSPORTS 2", "category": "general", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/dsports-2.png", "options": [{ "label": "DSPORTS 2", "url": "/p/espnrepro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://streamxhd.com/live1.php?stream=dsports_2" }] },
       { "id": 27, "title": "DSPORTS PLUS", "category": "general", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/dsports-plus.png", "options": [{ "label": "DSPORTS PLUS", "url": "/p/repro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://streamxhd.com/live1.php?stream=dsportsplus" }] },
-      { "id": 28, "title": "VTV", "category": "general", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Logo_VTV_Plus_nuevo.png/1200px-Logo_VTV_Plus_nuevo.png", "options": [{ "label": "VTV", "url": "/p/foxrepro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://streamxhd.com/live1.php?stream=vtvplus" }] },
+      { "id": 28, "title": "VTV", "category": "general", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Logo_VTV_Plus_nuevo.png/1200px-Logo_VTV_Plus_nuevo.png", "options": [{ "label": "VTV", "url": "/p/foxrepro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://streamxhd.com/live1.php?stream=vtvplus" }] },
       { "id": 29, "title": "TYC SPORTS", "category": "general", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/tyc-sports-2.webp", "options": [{ "label": "TYC SPORTS", "url": "/p/foxrepro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://la18hd.su/vivo/canales.php?stream=tycsports" }] },
       { "id": 30, "title": "tvpublica", "category": "general", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/tvpublica.jpg", "options": [{ "label": "tvpublica", "url": "/p/foxrepro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://streamxhd.com/live1.php?stream=tv_publica" }] },
       { "id": 31, "title": "deportv", "category": "general", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/deportv.png", "options": [{ "label": "deportv", "url": "/p/repro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://la18hd.su/vivo/canales.php?stream=telefe" }] },
@@ -1167,39 +1177,39 @@
       { "id": 70, "title": "Sport TV PT", "category": "general", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/sport-tv-pt.png", "options": [{ "label": "Sport TV PT", "url": "/p/repro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://streamxhd.com/live1.php?stream=sportv_1pt" }] },
       { "id": 71, "title": "DAZN 2 DE", "category": "general", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/dazn-2-de.png", "options": [{ "label": "DAZN 2 DE", "url": "/p/foxrepro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/repro.html?r=aHR0cHM6Ly9zdHJlYW14aGQuY29tL2xpdmUxLnBocD9zdHJlYW09ZGF6bjJkZQ==" }] },
       { "id": 72, "title": "DANZ 1 DE", "category": "general", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/danz-1-de.png", "options": [{ "label": "DANZ 1 DE", "url": "/p/foxrepro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/repro.html?r=aHR0cHM6Ly9zdHJlYW14aGQuY29tL2xpdmUxLnBocD9zdHJlYW09ZGFuejFkZQ==" }] },
-      { "id": 73, "title": "zonadaznit", "category": "general", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/zonadaznit.png", "options": [{ "label": "zonadaznit", "url": "/p/espnrepro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://la18hd.su/vivo/canal.php?stream=dazn4" }] },
+      { "id": 73, "title": "zonadaznit", "category": "general", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/zonadaznit.png", "options": [{ "label": "zonadaznit", "url": "/p/espnrepro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://la18hd.su/vivo/canal.php?stream=dazn4" }] },
       { "id": 74, "title": "SPORTS degital", "category": "general", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/sports-degital.jpg", "options": [{ "label": "SPORTS degital", "url": "/p/espnrepro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://streamxhd.com/live1.php?stream=sportsdegital" }] },
       { "id": 75, "title": "Prima_sport", "category": "general", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Prima_sport.png/640px-Prima_sport.png", "options": [{ "label": "Prima_sport", "url": "/p/foxrepro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/repro.html?r=aHR0cHM6Ly9zdHJlYW14aGQuY29tL2xpdmUxLnBocD9zdHJlYW09cHJpbWFzcG9ydA==" }] },
       { "id": 76, "title": "Arena-Sports", "category": "general", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/arena-sports.jpg", "options": [{ "label": "Arena-Sports", "url": "/p/espnrepro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://streamxhd.com/live1.php?stream=arenasports" }] },
       { "id": 77, "title": "SSC SPORTS", "category": "general", "image": "https://newsy.almajardh.com/wp-content/uploads/2024/03/IMG_1175.webp", "options": [{ "label": "SSC SPORTS", "url": "/p/espnrepro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://alilus.github.io/lobinnnnnnnsnsnsn/m3u8player.html?channel=sscsports" }] },
-      { "id": 78, "title": "dragon ball z", "category": "general", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/dragon-ball-z.jpg", "options": [{ "label": "dragon ball z", "url": "/p/repro1.html?r=https://belkaperu.github.io/belkafut/repron?r=https://embed.saohgdasregions.fun/embed2/dragonballsuper.php" }] },
-      { "id": 79, "title": "AXN", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/axn-2.webp", "options": [{ "label": "AXN", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron?r=https://belkaperu.github.io/belkafut/tt.html?channel=axn" }] },
-      { "id": 80, "title": "film&art", "category": "peliculas", "image": "https://cdn.mitvstatic.com/channels/ar_film-arts_m.png", "options": [{ "label": "film&art", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron?r=https://belkaperu.github.io/belkafut/tt.html?channel=filmandarts" }] },
-      { "id": 81, "title": "cinecanal", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/cinecanal-2.webp", "options": [{ "label": "cinecanal", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron?r=https://belkaperu.github.io/belkafut/tt.html?channel=cinecanal" }] },
-      { "id": 82, "title": "tntserie", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/tntserie.png", "options": [{ "label": "tntserie", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron?r=https://belkaperu.github.io/belkafut/tt.html?channel=tntseries" }] },
-      { "id": 83, "title": "fx TV", "category": "peliculas", "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEinCzX-GRCUFFffrytB93DU1VBanzdmpcEupAUzVuvvfWMtrQo5Wkp0_qRimyz3XNqh_R_63jZXM6I-jthj0f37DVz3LYj8zBd8_-eG5l3fS6VZtjLsRf7SnNuAAcK7Al51pe4QcrxDBBE/h120/fx.png", "options": [{ "label": "fx TV", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron?r=https://belkaperu.github.io/belkafut/tt.html?channel=fx" }] },
-      { "id": 84, "title": "tbs", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/tbs.png", "options": [{ "label": "tbs", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron?r=https://streamxhd.com/live1.php?stream=tbs" }] },
-      { "id": 85, "title": "TNT", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/tnt-2.webp", "options": [{ "label": "TNT", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron?r=https://embed.saohgdasregions.fun/embed2/tnt.php" }] },
-      { "id": 86, "title": "star channel", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/star-channel-2.webp", "options": [{ "label": "star channel", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron?r=https://belkaperu.github.io/belkafut/tt.html?channel=star" }] },
-      { "id": 87, "title": "CINEMAX", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/cinemax-2.webp", "options": [{ "label": "CINEMAX", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron?r=https://belkaperu.github.io/belkafut/tt.html?channel=cinemax" }] },
-      { "id": 88, "title": "space", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/space-2.webp", "options": [{ "label": "space", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron?r=https://belkaperu.github.io/belkafut/tt.html?channel=space" }] },
-      { "id": 89, "title": "deseny channel", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/deseny-channel.png", "options": [{ "label": "deseny channel", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/repro.html?r=aHR0cHM6Ly9zdHJlYW14aGQuY29tL2xpdmUxLnBocD9zdHJlYW09ZGVzZW55Y2hhbm5lbA==" }] },
-      { "id": 90, "title": "desny junior", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/desny-junior.png", "options": [{ "label": "desny junior", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/repro.html?r=aHR0cHM6Ly9zdHJlYW14aGQuY29tL2xpdmUxLnBocD9zdHJlYW09ZGVzbnlqdW5pb3I=" }] },
-      { "id": 91, "title": "cn", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/cn.png", "options": [{ "label": "cn", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/repro.html?r=aHR0cHM6Ly9zdHJlYW14aGQuY29tL2xpdmUxLnBocD9zdHJlYW09Y24=" }] },
-      { "id": 92, "title": "GOLDEN", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/golden-2.webp", "options": [{ "label": "GOLDEN", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron?r=https://belkaperu.github.io/belkafut/tt.html?channel=golden" }] },
-      { "id": 93, "title": "GOLDEN EDGE", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/golden-edge-2.webp", "options": [{ "label": "GOLDEN EDGE", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron?r=https://belkaperu.github.io/belkafut/tt.html?channel=goldenedge" }] },
-      { "id": 94, "title": "GOLDEN PLUS", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/golden-plus-2.webp", "options": [{ "label": "GOLDEN PLUS", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron?r=https://belkaperu.github.io/belkafut/tt.html?channel=goldenplus" }] },
-      { "id": 95, "title": "GOLDEN PREMIER", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/golden-premier-2.webp", "options": [{ "label": "GOLDEN PREMIER", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron?r=https://belkaperu.github.io/belkafut/tt.html?channel=goldenpremier" }] },
+      { "id": 78, "title": "dragon ball z", "category": "infantiles", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/dragon-ball-z.jpg", "options": [{ "label": "dragon ball z", "url": "/p/repro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://embed.saohgdasregions.fun/embed2/dragonballsuper.php" }] },
+      { "id": 79, "title": "AXN", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/axn-2.webp", "options": [{ "label": "AXN", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/tt.html?channel=axn" }] },
+      { "id": 80, "title": "film&art", "category": "peliculas", "image": "https://cdn.mitvstatic.com/channels/ar_film-arts_m.png", "options": [{ "label": "film&art", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/tt.html?channel=filmandarts" }] },
+      { "id": 81, "title": "cinecanal", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/cinecanal-2.webp", "options": [{ "label": "cinecanal", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/tt.html?channel=cinecanal" }] },
+      { "id": 82, "title": "tntserie", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/tntserie.png", "options": [{ "label": "tntserie", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/tt.html?channel=tntseries" }] },
+      { "id": 83, "title": "fx TV", "category": "peliculas", "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEinCzX-GRCUFFffrytB93DU1VBanzdmpcEupAUzVuvvfWMtrQo5Wkp0_qRimyz3XNqh_R_63jZXM6I-jthj0f37DVz3LYj8zBd8_-eG5l3fS6VZtjLsRf7SnNuAAcK7Al51pe4QcrxDBBE/h120/fx.png", "options": [{ "label": "fx TV", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/tt.html?channel=fx" }] },
+      { "id": 84, "title": "tbs", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/tbs.png", "options": [{ "label": "tbs", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://streamxhd.com/live1.php?stream=tbs" }] },
+      { "id": 85, "title": "TNT", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/tnt-2.webp", "options": [{ "label": "TNT", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://embed.saohgdasregions.fun/embed2/tnt.php" }] },
+      { "id": 86, "title": "star channel", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/star-channel-2.webp", "options": [{ "label": "star channel", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/tt.html?channel=star" }] },
+      { "id": 87, "title": "CINEMAX", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/cinemax-2.webp", "options": [{ "label": "CINEMAX", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/tt.html?channel=cinemax" }] },
+      { "id": 88, "title": "space", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/space-2.webp", "options": [{ "label": "space", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/tt.html?channel=space" }] },
+      { "id": 89, "title": "deseny channel", "category": "infantiles", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/deseny-channel.png", "options": [{ "label": "deseny channel", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/repro.html?r=aHR0cHM6Ly9zdHJlYW14aGQuY29tL2xpdmUxLnBocD9zdHJlYW09ZGVzZW55Y2hhbm5lbA==" }] },
+      { "id": 90, "title": "desny junior", "category": "infantiles", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/desny-junior.png", "options": [{ "label": "desny junior", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/repro.html?r=aHR0cHM6Ly9zdHJlYW14aGQuY29tL2xpdmUxLnBocD9zdHJlYW09ZGVzbnlqdW5pb3I=" }] },
+      { "id": 91, "title": "cn", "category": "infantiles", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/cn.png", "options": [{ "label": "cn", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/repro.html?r=aHR0cHM6Ly9zdHJlYW14aGQuY29tL2xpdmUxLnBocD9zdHJlYW09Y24=" }] },
+      { "id": 92, "title": "GOLDEN", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/golden-2.webp", "options": [{ "label": "GOLDEN", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/tt.html?channel=golden" }] },
+      { "id": 93, "title": "GOLDEN EDGE", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/golden-edge-2.webp", "options": [{ "label": "GOLDEN EDGE", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/tt.html?channel=goldenedge" }] },
+      { "id": 94, "title": "GOLDEN PLUS", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/golden-plus-2.webp", "options": [{ "label": "GOLDEN PLUS", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/tt.html?channel=goldenplus" }] },
+      { "id": 95, "title": "GOLDEN PREMIER", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/golden-premier-2.webp", "options": [{ "label": "GOLDEN PREMIER", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/tt.html?channel=goldenpremier" }] },
       { "id": 96, "title": "sonny tv", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/sonny-tv.png", "options": [{ "label": "sonny tv", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://streamxhd.com/live1.php?stream=sonnytv" }] },
       { "id": 97, "title": "sony movie", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/sony-movie.png", "options": [{ "label": "sony movie", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/tt.html?channel=sonymovies" }] },
-      { "id": 98, "title": "sony novelas", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/sony-novelas.jpg", "options": [{ "label": "sony novelas", "url": "/p/repro1pelis.html?r=https://streamxhd.com/live1.php?stream=sonynovelas" }] },
-      { "id": 99, "title": "sony competeciones", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/sony-competeciones.png", "options": [{ "label": "sony competeciones", "url": "/p/repro1pelis.html?r=https://streamxhd.com/live1.php?stream=sonycompeteciones" }] },
+      { "id": 98, "title": "sony novelas", "category": "entretenimiento", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/sony-novelas.jpg", "options": [{ "label": "sony novelas", "url": "/p/repro1pelis.html?r=https://streamxhd.com/live1.php?stream=sonynovelas" }] },
+      { "id": 99, "title": "sony competeciones", "category": "entretenimiento", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/sony-competeciones.png", "options": [{ "label": "sony competeciones", "url": "/p/repro1pelis.html?r=https://streamxhd.com/live1.php?stream=sonycompeteciones" }] },
       { "id": 100, "title": "HBO", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/hbo.png", "options": [{ "label": "HBO", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/tt.html?channel=hbo" }] },
       { "id": 101, "title": "HBO 2", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/hbo-2.png", "options": [{ "label": "HBO 2", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/tt.html?channel=hbo2" }] },
       { "id": 102, "title": "HBO xtreme", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/hbo-xtreme.png", "options": [{ "label": "HBO xtreme", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/tt.html?channel=hboxtreme" }] },
       { "id": 103, "title": "HBO pop", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/hbo-pop.png", "options": [{ "label": "HBO pop", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/tt.html?channel=hbopop" }] },
       { "id": 104, "title": "HBO Mundi", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/hbo-mundi.png", "options": [{ "label": "HBO Mundi", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/tt.html?channel=hbomundi" }] },
-      { "id": 105, "title": "HBO PLUS", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/hbo-plus.png", "options": [{ "label": "HBO PLUS", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/repron.html?r=hboplus" }] },
+      { "id": 105, "title": "HBO PLUS", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/hbo-plus.png", "options": [{ "label": "HBO PLUS", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/tt.html?channel=hboplus" }] },
       { "id": 106, "title": "HBO Signature", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/hbo-signature.png", "options": [{ "label": "HBO Signature", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/tt.html?channel=hbosignature" }] },
       { "id": 107, "title": "HBO FAMILY", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/hbo-family.png", "options": [{ "label": "HBO FAMILY", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/tt.html?channel=hbofamily" }] },
       { "id": 108, "title": "universaltv", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/universaltv.png", "options": [{ "label": "universaltv", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/tt.html?channel=universalchannel" }] },
@@ -1208,60 +1218,60 @@
       { "id": 111, "title": "universalcomedy", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/universalcomedy.png", "options": [{ "label": "universalcomedy", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/tt.html?channel=universalcomedy" }] },
       { "id": 112, "title": "universalreal", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/universalreal.png", "options": [{ "label": "universalreal", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/tt.html?channel=universalreality" }] },
       { "id": 113, "title": "universalprime", "category": "peliculas", "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh5p-Dxp4b5hNiupdsDy2fLOMgfcb_zXtZhSFB2SU2f5ieCT5plQeY4ORyDShwVn6_4r7uYPnzZ9bleLxlmEv3pD_1Ui9HGOplLGd4wyxaDQigxKYoOKS-HQgbCXMQl8TgMahrTzsQinH46/h120/Universal_Premiere.png", "options": [{ "label": "universalprime", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/tt.html?channel=universalpremiere" }] },
-      { "id": 114, "title": "RT", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/rt.png", "options": [{ "label": "RT", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron?r=https://alilus.github.io/lobinnnnnnnsnsnsn/m3u8player.html?url=aHR0cHM6Ly9zdHJlYW10di5vbmxpdjMub25saW5lOjE5MzYvZXhpdG8tdHYvZXhpdG8tdHYvcGxheWxpc3QubTN1OD9QbGF5bGlzdE0zVUNM" }] },
-      { "id": 115, "title": "CNN ESPAÑOL", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/cnn-espanol.png", "options": [{ "label": "CNN ESPAÑOL", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron?r=https://belkaperu.github.io/belkafut/tt.html?channel=cnnes" }] },
+      { "id": 114, "title": "RT", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/rt.png", "options": [{ "label": "RT", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://alilus.github.io/lobinnnnnnnsnsnsn/m3u8player.html?url=aHR0cHM6Ly9zdHJlYW10di5vbmxpdjMub25saW5lOjE5MzYvZXhpdG8tdHYvZXhpdG8tdHYvcGxheWxpc3QubTN1OD9QbGF5bGlzdE0zVUNM" }] },
+      { "id": 115, "title": "CNN ESPAÑOL", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/cnn-espanol.png", "options": [{ "label": "CNN ESPAÑOL", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/tt.html?channel=cnnes" }] },
       { "id": 116, "title": "CNN chile", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/cnn-chile.png", "options": [{ "label": "CNN chile", "url": "/p/repro1noticias.html?r=https://streamxhd.com/live1.php?stream=cnnchile" }] },
-      { "id": 117, "title": "latina", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/latina-2.webp", "options": [{ "label": "latina", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron?r=https://alilus.github.io/lobinnnnnnnsnsnsn/m3u8player.html?url=aHR0cHM6Ly9qaXJlaC0xLWhscy12aWRlby1hci1pc3AuZHBzLmxpdmUvaGxzLXZpZGVvLzU2N2ZmZGUzZmEzMTlmYWRmMzQxOWVmZGEyNTYxOTQ1NjIzMWRmZWEvbGF0aW5hL2xhdGluYS5zbWlsL3BsYXlsaXN0Lm0zdTg=" }] },
-      { "id": 118, "title": "TV PERU", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/tv-peru.png", "options": [{ "label": "TV PERU", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron?r=https://alilus.github.io/lobinnnnnnnsnsnsn/m3u8player.html?url=aHR0cHM6Ly9zdHJlYW14aGQuY29tL2xpdmUxLnBocD9zdHJlYW09dHZwZXJ1" }] },
-      { "id": 119, "title": "Panamericana TV", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/panamericana-tv.png", "options": [{ "label": "Panamericana TV", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron?r=https://alilus.github.io/lobinnnnnnnsnsnsn/m3u8player.html?url=aHR0cHM6Ly9saXZlLWV2ZzQudHYzNjAuYml0ZWwuY29tLnBlL2JpdGVsL3BhbmFtZXJpY2FuYS9wbGF5bGlzdC5tM3U4P21hbmlmZXN0ZmlsdGVyPXZpZGVvX2JpdHJhdGU6MS00MTk0MzA0JnVpZD03NDUzMA==" }] },
-      { "id": 120, "title": "EXITOSA TV", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/exitosa-tv.jpg", "options": [{ "label": "EXITOSA TV", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron?r=https://alilus.github.io/lobinnnnnnnsnsnsn/m3u8player.html?url=aHR0cHM6Ly9zdHJlYW14aGQuY29tL2xpdmUxLnBocD9zdHJlYW09ZXhpdG9zYXR2" }] },
-      { "id": 121, "title": "wilax", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/wilax.png", "options": [{ "label": "wilax", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron?r=https://embed.saohgdasregions.fun/embed2/willaxtv.php" }] },
-      { "id": 122, "title": "ATV", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/atv-2.webp", "options": [{ "label": "ATV", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron?r=https://alilus.github.io/lobinnnnnnnsnsnsn/m3u8player.html?url=aHR0cHM6Ly9zdHJlYW14aGQuY29tL2xpdmUxLnBocD9zdHJlYW09YXR2" }] },
-      { "id": 123, "title": "planetatv", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/planetatv.png", "options": [{ "label": "planetatv", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron?r=https://alilus.github.io/lobinnnnnnnsnsnsn/m3u8player.html?url=aHR0cHM6Ly9zdHJlYW14aGQuY29tL2xpdmUxLnBocD9zdHJlYW09cGxhbmV0YXR2" }] },
-      { "id": 124, "title": "americatv", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/americatv.png", "options": [{ "label": "americatv", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron?r=https://alilus.github.io/lobinnnnnnnsnsnsn/m3u8player.html?url=aHR0cHM6Ly9saXZlLWV2ZzI1LnR2MzYwLmJpdGVsLmNvbS5wZS9iaXRlbC9hbWVyaWNhdHYvcGxheWxpc3QubTN1OD91aWQ9Mzg3MTEyOQ==" }] },
-      { "id": 125, "title": "CARACOL", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/caracol-2.webp", "options": [{ "label": "GOL CARACOL HD", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repro?r=aHR0cHM6Ly9zdHJlYW14aGQuY29tL2xpdmUxLnBocD9zdHJlYW09Y2FyYWNvbA==" }] },
-      { "id": 126, "title": "rcn", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/rcn-2.webp", "options": [{ "label": "RCN DEPORTES", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repro?r=aHR0cHM6Ly9zdHJlYW14aGQuY29tL2xpdmUxLnBocD9zdHJlYW09cmNu" }] },
-      { "id": 127, "title": "Canal Señal Colombia", "category": "general", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/canal-senal-colombia.png", "options": [{ "label": "Canal Señal Colombia", "url": "/p/espnrepro1.html?r=https://belkaperu.github.io/belkafut/repron?r=https://belkaperu.github.io/belkafut/repro?r=aHR0cHM6Ly9zdHJlYW14aGQuY29tL2xpdmUxLnBocD9zdHJlYW09Y2FuYWxzZW5hbGNvbG9tYmlh" }] },
-      { "id": 128, "title": "rcn EXTRA", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/rcn-extra.png", "options": [{ "label": "rcn EXTRA", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron?r=https://alilus.github.io/lobinnnnnnnsnsnsn/m3u8player.html?url=aHR0cHM6Ly9zdHJlYW14aGQuY29tL2xpdmUxLnBocD9zdHJlYW09cmNuZXh0cmE=" }] },
-      { "id": 129, "title": "telefe.html", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/telefe-html.png", "options": [{ "label": "telefe.html", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron?r=https://sage-sopapillas-90cdd3.netlify.app/withcod.html?get=dGVsZWZl" }] },
-      { "id": 130, "title": "eltrece", "category": "general", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/eltrece.png", "options": [{ "label": "eltrece", "url": "/p/repro1.html?r=https://belkaperu.github.io/belkafut/repron?r=https://alilus.github.io/lobinnnnnnnsnsnsn/m3u8player.html?url=aHR0cHM6Ly9saXZlLTAxLTAyLWVsdHJlY2Uudm9kZ2MubmV0L2VsdHJlY2V0di9pbmRleC5tM3U4" }] },
-      { "id": 131, "title": "americatvar.html", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/americatvar-html.jpg", "options": [{ "label": "americatvar.html", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron?r=https://streamxhd.com/live1.php?stream=americatvarhtml" }] },
-      { "id": 132, "title": "a24", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/a24.jpg", "options": [{ "label": "a24", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron?r=https://streamxhd.com/live1.php?stream=a24" }] },
-      { "id": 133, "title": "canal26", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/canal26.png", "options": [{ "label": "canal26", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron?r=https://streamxhd.com/live1.php?stream=canal26" }] },
-      { "id": 134, "title": "canal9", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/canal9.png", "options": [{ "label": "canal9", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron?r=https://streamxhd.com/live1.php?stream=canal9" }] },
-      { "id": 135, "title": "c5n", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/c5n.png", "options": [{ "label": "c5n", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron?r=https://streamxhd.com/live1.php?stream=c5n" }] },
-      { "id": 136, "title": "TN", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/tn.png", "options": [{ "label": "TN", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron?r=https://streamxhd.com/live1.php?stream=tn" }] },
-      { "id": 137, "title": "LNplus", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/lnplus.png", "options": [{ "label": "LNplus", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron?r=https://streamxhd.com/live1.php?stream=lnplus" }] },
+      { "id": 117, "title": "latina", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/latina-2.webp", "options": [{ "label": "latina", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://alilus.github.io/lobinnnnnnnsnsnsn/m3u8player.html?url=aHR0cHM6Ly9qaXJlaC0xLWhscy12aWRlby1hci1pc3AuZHBzLmxpdmUvaGxzLXZpZGVvLzU2N2ZmZGUzZmEzMTlmYWRmMzQxOWVmZGEyNTYxOTQ1NjIzMWRmZWEvbGF0aW5hL2xhdGluYS5zbWlsL3BsYXlsaXN0Lm0zdTg=" }] },
+      { "id": 118, "title": "TV PERU", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/tv-peru.png", "options": [{ "label": "TV PERU", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://alilus.github.io/lobinnnnnnnsnsnsn/m3u8player.html?url=aHR0cHM6Ly9zdHJlYW14aGQuY29tL2xpdmUxLnBocD9zdHJlYW09dHZwZXJ1" }] },
+      { "id": 119, "title": "Panamericana TV", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/panamericana-tv.png", "options": [{ "label": "Panamericana TV", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://alilus.github.io/lobinnnnnnnsnsnsn/m3u8player.html?url=aHR0cHM6Ly9saXZlLWV2ZzQudHYzNjAuYml0ZWwuY29tLnBlL2JpdGVsL3BhbmFtZXJpY2FuYS9wbGF5bGlzdC5tM3U4P21hbmlmZXN0ZmlsdGVyPXZpZGVvX2JpdHJhdGU6MS00MTk0MzA0JnVpZD03NDUzMA==" }] },
+      { "id": 120, "title": "EXITOSA TV", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/exitosa-tv.jpg", "options": [{ "label": "EXITOSA TV", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://alilus.github.io/lobinnnnnnnsnsnsn/m3u8player.html?url=aHR0cHM6Ly9zdHJlYW14aGQuY29tL2xpdmUxLnBocD9zdHJlYW09ZXhpdG9zYXR2" }] },
+      { "id": 121, "title": "wilax", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/wilax.png", "options": [{ "label": "wilax", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://embed.saohgdasregions.fun/embed2/willaxtv.php" }] },
+      { "id": 122, "title": "ATV", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/atv-2.webp", "options": [{ "label": "ATV", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://alilus.github.io/lobinnnnnnnsnsnsn/m3u8player.html?url=aHR0cHM6Ly9zdHJlYW14aGQuY29tL2xpdmUxLnBocD9zdHJlYW09YXR2" }] },
+      { "id": 123, "title": "planetatv", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/planetatv.png", "options": [{ "label": "planetatv", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://alilus.github.io/lobinnnnnnnsnsnsn/m3u8player.html?url=aHR0cHM6Ly9zdHJlYW14aGQuY29tL2xpdmUxLnBocD9zdHJlYW09cGxhbmV0YXR2" }] },
+      { "id": 124, "title": "americatv", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/americatv.png", "options": [{ "label": "americatv", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://alilus.github.io/lobinnnnnnnsnsnsn/m3u8player.html?url=aHR0cHM6Ly9saXZlLWV2ZzI1LnR2MzYwLmJpdGVsLmNvbS5wZS9iaXRlbC9hbWVyaWNhdHYvcGxheWxpc3QubTN1OD91aWQ9Mzg3MTEyOQ==" }] },
+      { "id": 125, "title": "CARACOL", "category": "entretenimiento", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/caracol-2.webp", "options": [{ "label": "GOL CARACOL HD", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repro.html?r=aHR0cHM6Ly9zdHJlYW14aGQuY29tL2xpdmUxLnBocD9zdHJlYW09Y2FyYWNvbA==" }] },
+      { "id": 126, "title": "rcn", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/rcn-2.webp", "options": [{ "label": "RCN DEPORTES", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repro.html?r=aHR0cHM6Ly9zdHJlYW14aGQuY29tL2xpdmUxLnBocD9zdHJlYW09cmNu" }] },
+      { "id": 127, "title": "Canal Señal Colombia", "category": "entretenimiento", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/canal-senal-colombia.png", "options": [{ "label": "Canal Señal Colombia", "url": "/p/espnrepro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/repro.html?r=aHR0cHM6Ly9zdHJlYW14aGQuY29tL2xpdmUxLnBocD9zdHJlYW09Y2FuYWxzZW5hbGNvbG9tYmlh" }] },
+      { "id": 128, "title": "rcn EXTRA", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/rcn-extra.png", "options": [{ "label": "rcn EXTRA", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://alilus.github.io/lobinnnnnnnsnsnsn/m3u8player.html?url=aHR0cHM6Ly9zdHJlYW14aGQuY29tL2xpdmUxLnBocD9zdHJlYW09cmNuZXh0cmE=" }] },
+      { "id": 129, "title": "telefe.html", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/telefe-html.png", "options": [{ "label": "telefe.html", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://sage-sopapillas-90cdd3.netlify.app/withcod.html?get=dGVsZWZl" }] },
+      { "id": 130, "title": "eltrece", "category": "entretenimiento", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/eltrece.png", "options": [{ "label": "eltrece", "url": "/p/repro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://alilus.github.io/lobinnnnnnnsnsnsn/m3u8player.html?url=aHR0cHM6Ly9saXZlLTAxLTAyLWVsdHJlY2Uudm9kZ2MubmV0L2VsdHJlY2V0di9pbmRleC5tM3U4" }] },
+      { "id": 131, "title": "americatvar.html", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/americatvar-html.jpg", "options": [{ "label": "americatvar.html", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://streamxhd.com/live1.php?stream=americatvarhtml" }] },
+      { "id": 132, "title": "a24", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/a24.jpg", "options": [{ "label": "a24", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://streamxhd.com/live1.php?stream=a24" }] },
+      { "id": 133, "title": "canal26", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/canal26.png", "options": [{ "label": "canal26", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://streamxhd.com/live1.php?stream=canal26" }] },
+      { "id": 134, "title": "canal9", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/canal9.png", "options": [{ "label": "canal9", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://streamxhd.com/live1.php?stream=canal9" }] },
+      { "id": 135, "title": "c5n", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/c5n.png", "options": [{ "label": "c5n", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://streamxhd.com/live1.php?stream=c5n" }] },
+      { "id": 136, "title": "TN", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/tn.png", "options": [{ "label": "TN", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://streamxhd.com/live1.php?stream=tn" }] },
+      { "id": 137, "title": "LNplus", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/lnplus.png", "options": [{ "label": "LNplus", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://streamxhd.com/live1.php?stream=lnplus" }] },
       { "id": 138, "title": "dnews", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/dnews.png", "options": [{ "label": "dnews", "url": "/p/repro1noticias.html?r=https://streamxhd.com/live1.php?stream=dnews" }] },
       { "id": 139, "title": "canal10", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/canal10.png", "options": [{ "label": "canal10", "url": "/p/repro1noticias.html?r=https://streamxhd.com/live1.php?stream=canal10" }] },
-      { "id": 140, "title": "DAXERY", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/daxery.png", "options": [{ "label": "DAXERY", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron?r=https://streamxhd.com/live1.php?stream=daxery" }] },
-      { "id": 141, "title": "chilevision", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/chilevision.png", "options": [{ "label": "chilevision", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron?r=https://streamxhd.com/live1.php?stream=chilevision" }] },
-      { "id": 142, "title": "teleamazonas", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/teleamazonas.png", "options": [{ "label": "teleamazonas", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron?r=https://alilus.github.io/lobinnnnnnnsnsnsn/m3u8player.html?url=aHR0cHM6Ly90ZWxlYW1hem9uYXMtbGl2ZS5jZG4udnVzdHJlYW1zLmNvbS9saXZlLzQzOTUzY2FhLTUzZmYtNDUyNS05ZjllLTIwMmExMmJmMjY0ZS9saXZlLmlzbWwvNDM5NTNjYWEtNTNmZi00NTI1LTlmOWUtMjAyYTEyYmYyNjRlLm0zdTg=" }] },
-      { "id": 143, "title": "teledoce", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/teledoce.png", "options": [{ "label": "teledoce", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron?r=https://streamxhd.com/live1.php?stream=teledoce" }] },
-      { "id": 144, "title": "13", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/13.png", "options": [{ "label": "13", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron?r=https://streamxhd.com/live1.php?stream=13" }] },
+      { "id": 140, "title": "DAXERY", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/daxery.png", "options": [{ "label": "DAXERY", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://streamxhd.com/live1.php?stream=daxery" }] },
+      { "id": 141, "title": "chilevision", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/chilevision.png", "options": [{ "label": "chilevision", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://streamxhd.com/live1.php?stream=chilevision" }] },
+      { "id": 142, "title": "teleamazonas", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/teleamazonas.png", "options": [{ "label": "teleamazonas", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://alilus.github.io/lobinnnnnnnsnsnsn/m3u8player.html?url=aHR0cHM6Ly90ZWxlYW1hem9uYXMtbGl2ZS5jZG4udnVzdHJlYW1zLmNvbS9saXZlLzQzOTUzY2FhLTUzZmYtNDUyNS05ZjllLTIwMmExMmJmMjY0ZS9saXZlLmlzbWwvNDM5NTNjYWEtNTNmZi00NTI1LTlmOWUtMjAyYTEyYmYyNjRlLm0zdTg=" }] },
+      { "id": 143, "title": "teledoce", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/teledoce.png", "options": [{ "label": "teledoce", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://streamxhd.com/live1.php?stream=teledoce" }] },
+      { "id": 144, "title": "13", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/13.png", "options": [{ "label": "13", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://streamxhd.com/live1.php?stream=13" }] },
       { "id": 145, "title": "TV 5 MONDE", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/tv-5-monde.png", "options": [{ "label": "TV 5 MONDE", "url": "/p/repro1noticias.html?r=https://streamxhd.com/live1.php?stream=tv5monde" }] },
-      { "id": 146, "title": "TVE Internacional", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/tve-internacional.png", "options": [{ "label": "TVE Internacional", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron?r=https://streamxhd.com/live1.php?stream=tveinternacional" }] },
-      { "id": 147, "title": "antena 3", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/antena-3-2.webp", "options": [{ "label": "antena 3", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron?r=https://streamxhd.com/live1.php?stream=antena3" }] },
-      { "id": 148, "title": "TELE SUR", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/tele-sur.png", "options": [{ "label": "TELE SUR", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron?r=https://streamxhd.com/live1.php?stream=telesur" }] },
+      { "id": 146, "title": "TVE Internacional", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/tve-internacional.png", "options": [{ "label": "TVE Internacional", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://streamxhd.com/live1.php?stream=tveinternacional" }] },
+      { "id": 147, "title": "antena 3", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/antena-3-2.webp", "options": [{ "label": "antena 3", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://streamxhd.com/live1.php?stream=antena3" }] },
+      { "id": 148, "title": "TELE SUR", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/tele-sur.png", "options": [{ "label": "TELE SUR", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://streamxhd.com/live1.php?stream=telesur" }] },
       { "id": 149, "title": "TVg2es", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/tvg2es.png", "options": [{ "label": "TVg2es", "url": "/p/repro1noticias.html?r=https://streamxhd.com/live1.php?stream=tvg2es" }] },
-      { "id": 150, "title": "TELEMUNDO", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/telemundo.png", "options": [{ "label": "TELEMUNDO", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron?r=https://alilus.github.io/lobinnnnnnnsnsnsn/m3u8player.html?url=aHR0cHM6Ly9uYmN1bG9jYWxsaXZlLmFrYW1haXplZC5uZXQvaGxzL2xpdmUvMjAzNzQ5OS9wdWVydG9yaWNvL3N0cmVhbTIvbWFzdGVyLm0zdTg=" }] },
-      { "id": 151, "title": "hgtv", "category": "general", "image": "https://i0.wp.com/audiovisual451.com/wp-content/uploads/hola-concurso.png?resize=300%2C236&ssl=1", "options": [{ "label": "hgtv", "url": "/p/repro1.html?r=https://belkaperu.github.io/belkafut/repron?r=https://belkaperu.github.io/belkafut/tt.html?channel=hgtv" }] },
+      { "id": 150, "title": "TELEMUNDO", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/telemundo.png", "options": [{ "label": "TELEMUNDO", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://alilus.github.io/lobinnnnnnnsnsnsn/m3u8player.html?url=aHR0cHM6Ly9uYmN1bG9jYWxsaXZlLmFrYW1haXplZC5uZXQvaGxzL2xpdmUvMjAzNzQ5OS9wdWVydG9yaWNvL3N0cmVhbTIvbWFzdGVyLm0zdTg=" }] },
+      { "id": 151, "title": "hgtv", "category": "entretenimiento", "image": "https://i0.wp.com/audiovisual451.com/wp-content/uploads/hola-concurso.png?resize=300%2C236&ssl=1", "options": [{ "label": "hgtv", "url": "/p/repro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/tt.html?channel=hgtv" }] },
       { "id": 152, "title": "HISTORY", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/history-3.webp", "options": [{ "label": "HISTORY", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/tt.html?channel=history" }] },
       { "id": 153, "title": "HISTORY 2", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/history-2-2.webp", "options": [{ "label": "HISTORY 2", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/tt.html?channel=history2" }] },
       { "id": 154, "title": "discovery", "category": "peliculas", "image": "https://tvlibreonline.net/img/discovery.webp", "options": [{ "label": "discovery", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/tt.html?channel=discovery" }] },
-      { "id": 155, "title": "DISCOVERY id", "category": "entretenimiento", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/discovery-id.png", "options": [{ "label": "DISCOVERY id", "url": "/p/foxrepro1.html?r=https://belkaperu.github.io/belkafut/repron?r=https://belkaperu.github.io/belkafut/tt.html?channel=id" }] },
+      { "id": 155, "title": "DISCOVERY id", "category": "entretenimiento", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/discovery-id.png", "options": [{ "label": "DISCOVERY id", "url": "/p/foxrepro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/tt.html?channel=id" }] },
       { "id": 156, "title": "DISCOVERY helth", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/discovery-helth.jpg", "options": [{ "label": "DISCOVERY helth", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/tt.html?channel=homehealth" }] },
       { "id": 157, "title": "DISCOVERY turbo", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/discovery-turbo.jpg", "options": [{ "label": "DISCOVERY turbo", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/tt.html?channel=discoveryturbo" }] },
       { "id": 158, "title": "discovery-tlc", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/discovery-tlc.png", "options": [{ "label": "discovery-tlc", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://embed.saohgdasregions.fun/embed2/discoverytlc.php" }] },
       { "id": 159, "title": "discovery-Science", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/discovery-science.png", "options": [{ "label": "discovery-Science", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://embed.saohgdasregions.fun/embed2/discoveryscience.php" }] },
       { "id": 160, "title": "nacionalwd", "category": "noticias", "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi73ZM6i2qP6hZlvrHzgPar2jygKrCiHwB86Xx8e5XRe7QlEhNRfguZ8gAujBUUZw7FgIua2YUm3hBjjS1Jhyphenhyphen2nUXI71UjgLyBryp9wwHHhvbR8xPBvNcN4JBhpq5vngtP8nUf_CexItWk/h120/natgeo-wild.png", "options": [{ "label": "nacionalwd", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/tt.html?channel=natgeo" }] },
-      { "id": 161, "title": "love nature", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/love-nature.png", "options": [{ "label": "love nature", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron?r=https://alilus.github.io/lobinnnnnnnsnsnsn/m3u8player.html?url=Ly9hbWcwMDA5MC1ibHVlYW50bGxjLWxvdmVuYXR1cmUteHVtby03YXA0ay5hbWFnaS50di9wbGF5bGlzdC5tM3U4" }] },
-      { "id": 162, "title": "animal_planet", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/animal-planet-2.webp", "options": [{ "label": "animal_planet", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron?r=https://belkaperu.github.io/belkafut/tt.html?channel=animalplanet" }] },
-      { "id": 163, "title": "WARNER BROS TV", "category": "noticias", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/warner-bros-tv.png", "options": [{ "label": "WARNER BROS TV", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron?r=https://streamxhd.com/live1.php?stream=warnerbrostv" }] },
-      { "id": 164, "title": "24HV", "category": "noticias", "image": "https://vertele.online/wp-content/uploads/2022/03/24-en-directo-logo.png", "options": [{ "label": "24HV", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron?r=https://alilus.github.io/lobinnnnnnnsnsnsn/m3u8player.html?url=aHR0cHM6Ly96dG5yLnJ0dmUuZXMvenRuci8xNjk0MjU1Lm0zdTg=" }] },
-      { "id": 165, "title": "la 1 es", "category": "noticias", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Logo_La_1.svg/1950px-Logo_La_1.svg.png", "options": [{ "label": "la 1 es", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron?r=https://alilus.github.io/lobinnnnnnnsnsnsn/m3u8player.html?url=aHR0cHM6Ly9ydHZlbGl2ZXN0cmVhbS5ydHZlLmVzL3J0dmVzZWMvbGExL2xhMV9tYWluX2R2ci5tM3U4" }] },
-      { "id": 166, "title": "la 2es", "category": "noticias", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Logo_La_2.svg/1097px-Logo_La_2.svg.png", "options": [{ "label": "la 2 es", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron?r=https://alilus.github.io/lobinnnnnnnsnsnsn/m3u8player.html?url=aHR0cHM6Ly9zdHJlYW14aGQuY29tL2xpdmUxLnBocD9zdHJlYW09bGEyZXM=" }] },
-      { "id": 167, "title": "la_sexta", "category": "noticias", "image": "https://t1.uc.ltmcdn.com/es/posts/2/1/2/como_contactar_con_la_sexta_23212_600.jpg", "options": [{ "label": "la_sexta", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron?r=https://alilus.github.io/lobinnnnnnnsnsnsn/m3u8player.html?channel=lasexta" }] },
+      { "id": 161, "title": "love nature", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/love-nature.png", "options": [{ "label": "love nature", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://alilus.github.io/lobinnnnnnnsnsnsn/m3u8player.html?url=Ly9hbWcwMDA5MC1ibHVlYW50bGxjLWxvdmVuYXR1cmUteHVtby03YXA0ay5hbWFnaS50di9wbGF5bGlzdC5tM3U4" }] },
+      { "id": 162, "title": "animal_planet", "category": "peliculas", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/animal-planet-2.webp", "options": [{ "label": "animal_planet", "url": "/p/repro1pelis.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://belkaperu.github.io/belkafut/tt.html?channel=animalplanet" }] },
+      { "id": 163, "title": "WARNER BROS TV", "category": "entretenimiento", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/warner-bros-tv.png", "options": [{ "label": "WARNER BROS TV", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://streamxhd.com/live1.php?stream=warnerbrostv" }] },
+      { "id": 164, "title": "24HV", "category": "noticias", "image": "https://vertele.online/wp-content/uploads/2022/03/24-en-directo-logo.png", "options": [{ "label": "24HV", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://alilus.github.io/lobinnnnnnnsnsnsn/m3u8player.html?url=aHR0cHM6Ly96dG5yLnJ0dmUuZXMvenRuci8xNjk0MjU1Lm0zdTg=" }] },
+      { "id": 165, "title": "la 1 es", "category": "noticias", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Logo_La_1.svg/1950px-Logo_La_1.svg.png", "options": [{ "label": "la 1 es", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://alilus.github.io/lobinnnnnnnsnsnsn/m3u8player.html?url=aHR0cHM6Ly9ydHZlbGl2ZXN0cmVhbS5ydHZlLmVzL3J0dmVzZWMvbGExL2xhMV9tYWluX2R2ci5tM3U4" }] },
+      { "id": 166, "title": "la 2es", "category": "noticias", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Logo_La_2.svg/1097px-Logo_La_2.svg.png", "options": [{ "label": "la 2 es", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://alilus.github.io/lobinnnnnnnsnsnsn/m3u8player.html?url=aHR0cHM6Ly9zdHJlYW14aGQuY29tL2xpdmUxLnBocD9zdHJlYW09bGEyZXM=" }] },
+      { "id": 167, "title": "la_sexta", "category": "noticias", "image": "https://t1.uc.ltmcdn.com/es/posts/2/1/2/como_contactar_con_la_sexta_23212_600.jpg", "options": [{ "label": "la_sexta", "url": "/p/repro1noticias.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://alilus.github.io/lobinnnnnnnsnsnsn/m3u8player.html?channel=lasexta" }] },
       { "id": 168, "title": "ESPN Premium Argentina", "category": "deportes", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/espn-premium-2.webp", "options": [{ "label": "ESPN Premium Argentina HD", "url": "/p/foxrepro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://embed.saohgdasregions.fun/embed2/espnpremiumar.php" }] },
       { "id": 169, "title": "ESPN Ar", "category": "deportes", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/espn-ar.webp", "options": [{ "label": "ESPN Ar HD", "url": "/p/foxrepro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://embed.saohgdasregions.fun/embed2/espnar.php" }] },
       { "id": 170, "title": "ESPN Col", "category": "deportes", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/espn-col.webp", "options": [{ "label": "ESPN Col HD", "url": "/p/foxrepro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://streamxhd.com/live1.php?stream=espn" }] },
@@ -1309,11 +1319,46 @@
       { "id": 212, "title": "FM Hot Kids", "category": "infantiles", "image": "https://raw.githubusercontent.com/belkaperu/belkafut/main/img/canales/fm-hot-kids-2.webp", "options": [{ "label": "FM Hot Kids HD", "url": "/p/foxrepro1.html?r=https://belkaperu.github.io/belkafut/repron.html?r=https://embed.saohgdasregions.fun/embed2/fmhotkids.php" }] }
     ];
 
+    function normalizeStreamUrl(value) {
+      try {
+        const url = new URL(String(value || '').trim());
+        url.hash = '';
+        return url.href.replace(/\/$/, '');
+      } catch (_e) {
+        return String(value || '').trim();
+      }
+    }
+
     function resolveChannelUrl(rawUrl) {
       const clean = String(rawUrl || '').trim();
       if (!clean) return '';
       if (clean.startsWith('/')) return `https://belkaperu.github.io/belkafut${clean}`;
       return clean;
+    }
+
+    const CATEGORY_SORT_ORDER = {
+      deportes: 1,
+      noticias: 2,
+      entretenimiento: 3,
+      peliculas: 4,
+      infantiles: 5
+    };
+
+    function sortChannelsList(list) {
+      return [...list].sort((a, b) => {
+        const aHasUrl = /^https?:\/\//i.test(String(a.url || '').trim());
+        const bHasUrl = /^https?:\/\//i.test(String(b.url || '').trim());
+        const aActive = aHasUrl && (a.en_vivo || String(a.estado || '').toLowerCase() === 'en vivo');
+        const bActive = bHasUrl && (b.en_vivo || String(b.estado || '').toLowerCase() === 'en vivo');
+        if (aActive !== bActive) return aActive ? -1 : 1;
+        if (aHasUrl !== bHasUrl) return aHasUrl ? -1 : 1;
+
+        const catA = CATEGORY_SORT_ORDER[String(a.category || '').toLowerCase()] || 9;
+        const catB = CATEGORY_SORT_ORDER[String(b.category || '').toLowerCase()] || 9;
+        if (catA !== catB) return catA - catB;
+
+        return String(a.name || '').localeCompare(String(b.name || ''), 'es', { numeric: true, sensitivity: 'base' });
+      });
     }
 
     function mapExtraChannelsToAppFormat(list) {
@@ -1347,11 +1392,22 @@
       const normName = (s) => String(s || '').trim().toLowerCase();
       const normUrl = (u) => normalizeStreamUrl(u).toLowerCase();
 
-      const seenNames = new Set(baseChannels.map(c => normName(c.name)));
-      const seenUrls = new Set(baseChannels.map(c => normUrl(c.url)).filter(Boolean));
+      const extraMapped = mapExtraChannelsToAppFormat(extraList);
+      const extraLogoByName = new Map(extraMapped.map(c => [normName(c.name), c.logo]));
 
-      const merged = [...baseChannels];
-      for (const ch of mapExtraChannelsToAppFormat(extraList)) {
+      const enrichedBase = baseChannels.map(ch => {
+        if (!ch.logo) {
+          const matchedLogo = extraLogoByName.get(normName(ch.name));
+          if (matchedLogo) return { ...ch, logo: matchedLogo };
+        }
+        return ch;
+      });
+
+      const seenNames = new Set(enrichedBase.map(c => normName(c.name)));
+      const seenUrls = new Set(enrichedBase.map(c => normUrl(c.url)).filter(Boolean));
+
+      const merged = [...enrichedBase];
+      for (const ch of extraMapped) {
         const kName = normName(ch.name);
         const kUrl = normUrl(ch.url);
         if (!seenNames.has(kName) && (!kUrl || !seenUrls.has(kUrl))) {
@@ -1360,22 +1416,30 @@
           if (kUrl) seenUrls.add(kUrl);
         }
       }
-      return merged;
+      return sortChannelsList(merged);
     }
 
-      id: `ch-${ch.id}`,
-      catalogId: ch.id,
-      name: ch.nombre,
-      shortName: ch.nombre,
-      country: ch.region,
-      category: 'Deportes',
-      estado: ch.estado,
-      en_vivo: ch.en_vivo,
-      url: ch.url,
-      logo: '',
-      brandStyle: ch.nombre.toLowerCase().includes('win') ? 'win' : (ch.nombre.toLowerCase().includes('espn') ? 'espn' : ''),
-      featured: [1, 2, 8, 25, 27].includes(ch.id)
-    }));
+    const BASE_CATALOG_CHANNELS = CHANNELS_CATALOG.canales.map((ch) => {
+      const cleanUrl = String(ch.url || '').trim();
+      const hasValidUrl = /^https?:\/\//i.test(cleanUrl);
+      const isLive = hasValidUrl && Boolean(ch.en_vivo);
+      return {
+        id: `ch-${ch.id}`,
+        catalogId: ch.id,
+        name: ch.nombre,
+        shortName: ch.nombre,
+        country: ch.region,
+        category: 'Deportes',
+        estado: isLive ? 'en vivo' : 'sin señal',
+        en_vivo: isLive,
+        url: cleanUrl,
+        logo: '',
+        brandStyle: ch.nombre.toLowerCase().includes('win') ? 'win' : (ch.nombre.toLowerCase().includes('espn') ? 'espn' : ''),
+        featured: [1, 2, 8, 25, 27].includes(ch.id)
+      };
+    });
+
+    const DEFAULT_CHANNELS = mergeWithExistingChannels(BASE_CATALOG_CHANNELS, EXTRA_CLEAN_CHANNELS);
 
     const EVENT_STATUS_META = {
       proximamente: { key: 'proximamente', label: 'PRÓXIMAMENTE', badgeClass: 'bg-[#172a5c] text-sky-300 border border-sky-400/30', dotClass: 'bg-sky-400' },
@@ -1569,6 +1633,7 @@
       activeEventId: null,
       activeEventSignalIndex: 0,
       selectedCountry: 'Todos',
+      selectedCategory: 'Todas',
       channelQuickSearch: '',
       eventFilter: 'todos',
       focusedIndex: 0,
@@ -1829,13 +1894,16 @@
             channelsById.set(String(channel.id), channelToStore);
           }
         });
-        state.channels = [...channelsById.values()];
+        state.channels = sortChannelsList([...channelsById.values()]);
         if (!state.channels.length) state.channels = [...DEFAULT_CHANNELS];
       } catch (_e) { state.channels = [...DEFAULT_CHANNELS]; }
 
       state.selectedCountry = 'Todos';
+      state.selectedCategory = 'Todas';
       const countrySelect = document.getElementById('countrySelect');
       if (countrySelect) countrySelect.value = 'Todos';
+      const categorySelect = document.getElementById('categorySelect');
+      if (categorySelect) categorySelect.value = 'Todas';
       saveChannels();
 
       try {
@@ -1875,20 +1943,25 @@
     function saveFavorites() { try { localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(state.favorites)); } catch (_e) {} }
     function getActiveChannel() { return state.channels.find(c => c.id === state.activeChannelId) || state.channels[0]; }
 
-    function getChannelsByCountry() {
-      if (!Array.isArray(state.channels) || !state.channels.length) return [...DEFAULT_CHANNELS];
-      if (state.selectedCountry === 'Todos') return state.channels;
-      const matches = state.channels.filter(c => (c.country || '').toLowerCase() === state.selectedCountry.toLowerCase());
-      return matches.length > 0 ? matches : [];
+    function getChannelsByCountryAndCategory() {
+      let list = Array.isArray(state.channels) && state.channels.length ? state.channels : [...DEFAULT_CHANNELS];
+      if (state.selectedCountry !== 'Todos') {
+        list = list.filter(c => (c.country || '').toLowerCase() === state.selectedCountry.toLowerCase());
+      }
+      if (state.selectedCategory !== 'Todas') {
+        list = list.filter(c => (c.category || '').toLowerCase() === state.selectedCategory.toLowerCase());
+      }
+      return list;
     }
 
     function getFilteredChannels() {
-      const byCountry = getChannelsByCountry();
+      const base = getChannelsByCountryAndCategory();
       const q = (state.channelQuickSearch || '').trim().toLowerCase();
-      if (!q) return byCountry;
-      return byCountry.filter(c =>
+      if (!q) return base;
+      return base.filter(c =>
         (c.name || '').toLowerCase().includes(q) ||
         (c.country || '').toLowerCase().includes(q) ||
+        (c.category || '').toLowerCase().includes(q) ||
         String(c.catalogId || '').toLowerCase() === q ||
         `id ${c.catalogId}`.includes(q)
       );
@@ -2060,7 +2133,7 @@
     function playChannel(channelId, customTitle = null, customSubtitle = null) {
       const channel = state.channels.find(c => c.id === channelId);
       if (!channel) return;
-      const subLabel = customSubtitle || `${channel.country || 'TV'}${channel.estado ? ` • ${channel.estado}` : ''}`;
+      const subLabel = customSubtitle || `${channel.country || 'TV'}${channel.category ? ` • ${channel.category}` : ''}`;
       playStreamSource({ url: channel.url, title: customTitle || channel.name, subtitle: subLabel, channelId: channel.id, eventId: null, signalIndex: 0 });
       if (state.isFullscreen) closeFullscreenChannelsDrawer();
     }
@@ -2079,7 +2152,7 @@
       const teams = parseTeamsFromEvent(ev);
       const statusTag = getEventStatusMeta(status).label;
       const sigLabel = picked.signal.label || `Señal ${picked.index + 1}`;
-      playStreamSource({ url: picked.signal.url, title: `${teams.team1} vs ${teams.team2}`, subtitle: `${statusTag} • ${sigLabel}`, channelId: null, eventId: ev.id, signalIndex: picked.index });
+      playStreamSource({ url: picked.signal.url, title: `${teams.team1} vs ${teams.team2}`, subtitle: `${ev.competition} • ${sigLabel} • ${statusTag}`, channelId: null, eventId: ev.id, signalIndex: picked.index });
       if (state.isFullscreen) closeFullscreenChannelsDrawer();
     }
 
@@ -2090,72 +2163,314 @@
     }
 
     function attemptPlayback() {
-      if (state.isEmbedActive) return;
-      const p = dom.video.play();
-      if (p && typeof p.then === 'function') p.then(() => updatePlayPauseIcon()).catch(() => updatePlayPauseIcon());
+      const sliderVal = parseFloat(dom.volumeSlider.value);
+      const desiredVolume = Number.isFinite(sliderVal) ? sliderVal : 0.5;
+      dom.video.muted = desiredVolume === 0;
+      dom.video.volume = desiredVolume;
+      updateMuteIcon();
+
+      dom.video.play().then(() => {
+        updatePlayPauseIcon(false);
+        updateMuteIcon();
+      }).catch(() => {
+        dom.video.muted = true;
+        updateMuteIcon();
+        dom.video.play().then(() => {
+          updatePlayPauseIcon(false);
+          showToast('Toca el botón de audio para activar sonido');
+        }).catch(() => { updatePlayPauseIcon(true); });
+      });
+    }
+
+    function showStreamError(streamObj, title, description) {
+      dom.errorTitle.textContent = title;
+      dom.errorDesc.textContent = description;
+      if (streamObj?.url && /^https?:\/\//i.test(streamObj.url)) {
+        dom.btnOpenExternal.href = streamObj.url;
+        dom.btnOpenExternal.classList.remove('hidden');
+      } else {
+        dom.btnOpenExternal.classList.add('hidden');
+      }
+      dom.errorOverlay.classList.remove('hidden');
+    }
+
+    function togglePlayPause() {
+      if (state.isEmbedActive) {
+        showToast('Usa los controles internos del reproductor web');
+        return;
+      }
+      if (dom.video.paused) dom.video.play().catch(() => {});
+      else dom.video.pause();
+    }
+
+    function toggleMute() {
+      if (state.isEmbedActive) {
+        showToast('Controla el audio dentro del reproductor web');
+        return;
+      }
+      dom.video.muted = !dom.video.muted;
+      if (!dom.video.muted && dom.video.volume === 0) { dom.video.volume = 0.6; dom.volumeSlider.value = 0.6; }
+      updateMuteIcon();
+    }
+
+    function handleVolumeChange(val) {
+      const vol = parseFloat(val);
+      dom.video.volume = vol;
+      dom.video.muted = vol === 0;
+      updateMuteIcon();
+    }
+
+    function updatePlayPauseIcon(isPaused) {
+      dom.iconPlay.classList.toggle('hidden', !isPaused);
+      dom.iconPause.classList.toggle('hidden', isPaused);
+    }
+
+    function updateMuteIcon() {
+      const muted = dom.video.muted || dom.video.volume === 0;
+      dom.iconVolOff.classList.toggle('hidden', !muted);
+      dom.iconVolOn.classList.toggle('hidden', muted);
     }
 
     function populateQualityLevels(levels) {
       dom.qualitySelect.innerHTML = '<option value="-1">Auto (HD)</option>';
-      if (!levels || levels.length <= 1) return;
-      levels.forEach((lvl, i) => {
+      if (!levels || !levels.length) return;
+      levels.forEach((lvl, index) => {
         const opt = document.createElement('option');
-        opt.value = i;
-        opt.textContent = lvl.height ? `${lvl.height}p` : `Nivel ${i + 1}`;
+        opt.value = index;
+        opt.textContent = lvl.height ? `${lvl.height}p` : `Nivel ${index + 1}`;
         dom.qualitySelect.appendChild(opt);
       });
     }
 
-    function showStreamError(streamObj, title, desc) {
-      dom.errorTitle.textContent = title;
-      dom.errorDesc.textContent = desc;
-      dom.btnOpenExternal.href = streamObj.url || '#';
-      dom.errorOverlay.classList.remove('hidden');
+    function handleQualityChange(levelIndex) {
+      if (!state.hlsInstance) return;
+      state.hlsInstance.currentLevel = parseInt(levelIndex, 10);
+      showToast(levelIndex === '-1' ? 'Calidad Automática' : 'Calidad actualizada');
     }
 
-    function renderCardLogoInner(channel) {
-      const brandStyle = String(channel.brandStyle || '').toLowerCase();
-      const safeName = escapeHtml(channel.shortName || channel.name || 'TV');
-      let fallback = `<span style="color:#0f172a;font-weight:900;font-size:13px;padding:0 8px;text-align:center;">${safeName}</span>`;
-
-      if (brandStyle.startsWith('win')) {
-        const isPlus = brandStyle.includes('plus') || brandStyle.includes('+');
-        fallback = `<div style="display:flex;flex-direction:column;align-items:center;line-height:1;user-select:none;"><span style="color:#ff6a00;font-weight:900;font-style:italic;font-size:22px;">WIN${isPlus ? '+' : ''}</span><span style="color:#ff6a00;font-weight:700;font-size:10px;">${isPlus ? 'fútbol' : 'sports'}</span></div>`;
-      } else if (brandStyle.startsWith('espn')) {
-        fallback = `<span style="color:#e11d2a;font-weight:900;font-style:italic;font-size:22px;user-select:none;">${safeName}</span>`;
-      }
-
-      if (channel.logo && /^https?:\/\//i.test(channel.logo.trim())) {
-        const safeLogo = escapeHtml(channel.logo.trim());
-        const safeAlt = escapeHtml(channel.name || 'Canal');
-        return `<img src="${safeLogo}" alt="${safeAlt}" loading="eager" decoding="async" style="display:block;margin:auto;max-height:56px;max-width:85%;width:auto;object-fit:contain;" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';" /><div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;">${fallback}</div>`;
-      }
-      return fallback;
+    async function lockLandscapeOrientation() {
+      try {
+        if (screen.orientation && typeof screen.orientation.lock === 'function') {
+          await screen.orientation.lock('landscape');
+        }
+      } catch (_e) {}
     }
 
-    function renderStarButton(channelId) {
-      const isFav = state.favorites.includes(channelId);
-      return `<button type="button" onclick="event.stopPropagation(); toggleFavorite('${escapeHtml(channelId)}')" class="p-1 rounded-full hover:bg-white/10 transition shrink-0"><svg class="w-4 h-4 ${isFav ? 'text-amber-400 fill-amber-400' : 'text-gray-400 hover:text-gray-200'}" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/></svg></button>`;
+    function unlockLandscapeOrientation() {
+      try {
+        if (screen.orientation && typeof screen.orientation.unlock === 'function') {
+          screen.orientation.unlock();
+        }
+      } catch (_e) {}
+    }
+
+    function openFullscreenChannelsDrawer() {
+      if (!dom.fsChannelsOverlay) return;
+      renderFullscreenChannelsDrawer(getFilteredChannels());
+      dom.fsChannelsOverlay.classList.remove('hidden');
+    }
+
+    function closeFullscreenChannelsDrawer() {
+      if (!dom.fsChannelsOverlay) return;
+      dom.fsChannelsOverlay.classList.add('hidden');
+    }
+
+    function toggleFullscreenChannelsDrawer() {
+      if (!dom.fsChannelsOverlay) return;
+      if (dom.fsChannelsOverlay.classList.contains('hidden')) openFullscreenChannelsDrawer();
+      else closeFullscreenChannelsDrawer();
+    }
+
+    function updateFullscreenUiState(isFs) {
+      state.isFullscreen = isFs;
+      const section = document.getElementById('activePlayerSection');
+      if (section) section.classList.toggle('is-fullscreen-active', isFs);
+      if (dom.fsChannelsTrigger) dom.fsChannelsTrigger.classList.toggle('hidden', !isFs);
+      if (!isFs) closeFullscreenChannelsDrawer();
+      else renderFullscreenChannelsDrawer(getFilteredChannels());
+      updateTopPlayerOffset();
+    }
+
+    async function toggleFullscreen() {
+      const container = document.getElementById('activePlayerSection');
+      const isCurrentlyFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement || state.isFullscreen);
+
+      if (!isCurrentlyFs) {
+        try {
+          if (container.requestFullscreen) {
+            await container.requestFullscreen();
+          } else if (container.webkitRequestFullscreen) {
+            container.webkitRequestFullscreen();
+          } else if (dom.video.webkitEnterFullscreen) {
+            dom.video.webkitEnterFullscreen();
+          }
+          await lockLandscapeOrientation();
+          updateFullscreenUiState(true);
+        } catch (_e) {
+          await lockLandscapeOrientation();
+          updateFullscreenUiState(true);
+        }
+      } else {
+        try {
+          if (document.fullscreenElement && document.exitFullscreen) {
+            await document.exitFullscreen();
+          } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+            document.webkitExitFullscreen();
+          }
+        } catch (_e) {}
+        unlockLandscapeOrientation();
+        updateFullscreenUiState(false);
+      }
+    }
+
+    function handleNativeFullscreenChange() {
+      const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+      if (!isFs) unlockLandscapeOrientation();
+      updateFullscreenUiState(isFs);
+    }
+
+    document.addEventListener('fullscreenchange', handleNativeFullscreenChange);
+    document.addEventListener('webkitfullscreenchange', handleNativeFullscreenChange);
+
+    let playerControlsHideTimer = null;
+
+    function showPlayerControls() {
+      const controls = document.getElementById('playerControls');
+      const gradient = document.getElementById('playerGradientOverlay');
+      if (!controls) return;
+      controls.classList.remove('opacity-0', 'invisible', 'pointer-events-none');
+      controls.removeAttribute('aria-hidden');
+      controls.removeAttribute('inert');
+      if (gradient) gradient.classList.remove('opacity-0');
+      clearTimeout(playerControlsHideTimer);
+      playerControlsHideTimer = setTimeout(() => {
+        hidePlayerControls();
+      }, 3000);
+    }
+
+    function hidePlayerControls() {
+      const controls = document.getElementById('playerControls');
+      const gradient = document.getElementById('playerGradientOverlay');
+      if (!controls) return;
+      if (controls.contains(document.activeElement) && document.activeElement) {
+        document.activeElement.blur();
+      }
+      controls.classList.add('opacity-0', 'invisible', 'pointer-events-none');
+      controls.setAttribute('aria-hidden', 'true');
+      controls.setAttribute('inert', '');
+      if (gradient) gradient.classList.add('opacity-0');
+      clearTimeout(playerControlsHideTimer);
+    }
+
+    function togglePlayerControlsVisibility(e) {
+      const controls = document.getElementById('playerControls');
+      if (!controls) return;
+      if (e && controls.contains(e.target)) {
+        showPlayerControls();
+        return;
+      }
+      if (e && dom.fsChannelsOverlay && dom.fsChannelsOverlay.contains(e.target)) return;
+      if (e && dom.fsChannelsTrigger && dom.fsChannelsTrigger.contains(e.target)) return;
+
+      const isHidden = controls.classList.contains('opacity-0');
+      if (isHidden) {
+        showPlayerControls();
+      } else {
+        hidePlayerControls();
+        if (state.isFullscreen) closeFullscreenChannelsDrawer();
+      }
+    }
+
+    function togglePlayerCollapse() {
+      const fullPlayer = document.getElementById('activePlayerSection');
+      const collapsedBar = document.getElementById('collapsedPlayerBar');
+      const isHidden = fullPlayer.classList.contains('hidden');
+      fullPlayer.classList.toggle('hidden', !isHidden);
+      collapsedBar.classList.toggle('hidden', isHidden);
+      updateTopPlayerOffset();
+    }
+
+    function toggleFavorite(channelId, event) {
+      if (event) event.stopPropagation();
+      const idx = state.favorites.indexOf(channelId);
+      if (idx === -1) { state.favorites.push(channelId); showToast('Agregado a Favoritos'); }
+      else { state.favorites.splice(idx, 1); showToast('Quitado de Favoritos'); }
+      saveFavorites();
+      renderAll();
+    }
+
+    function handleCountryChange(country) {
+      state.selectedCountry = country;
+      renderAll();
+    }
+
+    function handleCategoryChange(category) {
+      state.selectedCategory = category;
+      renderAll();
+    }
+
+    function switchBottomNav(tabName) {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === tabName;
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('text-gray-400', !active);
+        const label = btn.querySelector('span');
+        if (label) { label.classList.toggle('font-bold', active); label.classList.toggle('font-medium', !active); }
+      });
+
+      const views = ['canales', 'eventos', 'buscar', 'perfil'];
+      views.forEach(v => document.getElementById(`view-${v}`).classList.toggle('hidden', v !== tabName));
+      updateTopPlayerOffset();
+
+      if (tabName === 'buscar') {
+        const input = document.getElementById('searchInput');
+        input.focus();
+        handleSearch(input.value);
+      } else if (tabName === 'eventos') {
+        renderEventsTab();
+      }
+    }
+
+    function escapeHtml(text) {
+      if (text === null || text === undefined) return '';
+      return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    }
+
+    function renderBrandLogoContent(ch) {
+      if (ch.logo && ch.logo.trim()) {
+        return `<img src="${escapeHtml(ch.logo)}" alt="${escapeHtml(ch.name)}" loading="lazy" class="w-4/5 h-4/5 object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                <div style="display:none" class="w-full h-full flex items-center justify-center font-black text-slate-900 text-sm px-2 text-center leading-tight">${escapeHtml(ch.shortName || ch.name)}</div>`;
+      }
+      if (ch.brandStyle === 'win') {
+        return `<div class="flex flex-col items-center justify-center leading-none select-none">
+                  <div class="flex items-baseline"><span class="text-[#ff6a00] font-black italic text-xl sm:text-2xl tracking-tighter">win</span><span class="text-[#ff6a00] font-black text-lg -mt-1 ml-0.5">+</span></div>
+                  <span class="text-[#ff6a00] font-extrabold text-[8px] tracking-widest uppercase mt-0.5">sports</span>
+                </div>`;
+      }
+      if (ch.brandStyle === 'espn') {
+        return `<span class="text-[#e11d48] font-black italic text-xl sm:text-2xl tracking-tight select-none">${escapeHtml(ch.shortName || ch.name)}</span>`;
+      }
+      return `<span class="text-slate-900 font-black text-xs sm:text-sm px-2 text-center leading-tight select-none">${escapeHtml(ch.shortName || ch.name)}</span>`;
     }
 
     function renderAll() {
-      try {
-        const filteredChannels = getFilteredChannels();
-        const statsBadge = document.getElementById('channelStatsBadge');
-        if (statsBadge) statsBadge.textContent = `${filteredChannels.length} canales`;
-        renderFeaturedCarousel(filteredChannels);
-        renderFavoritesSection();
-        renderAllChannelsGrid(filteredChannels);
-        renderFullscreenChannelsDrawer(filteredChannels);
-        renderEventsTab();
-      } catch (_e) {
-        renderFeaturedCarousel(DEFAULT_CHANNELS);
-        renderAllChannelsGrid(DEFAULT_CHANNELS);
+      const filtered = getFilteredChannels();
+      const baseCatalog = getChannelsByCountryAndCategory();
+      const statsBadge = document.getElementById('channelStatsBadge');
+      if (statsBadge) {
+        statsBadge.textContent = `${filtered.length} de ${baseCatalog.length} canales`;
       }
+      renderFeaturedCarousel(filtered);
+      renderFavoritesSection();
+      renderAllChannelsGrid(filtered);
+      if (state.isFullscreen) renderFullscreenChannelsDrawer(filtered);
     }
 
-    function renderFullscreenChannelsDrawer(channels = getFilteredChannels()) {
+    function renderFullscreenChannelsDrawer(channelsList) {
       if (!dom.fsChannelsList) return;
+      const list = Array.isArray(channelsList) && channelsList.length ? channelsList : state.channels;
+      if (dom.fsChannelsCount) dom.fsChannelsCount.textContent = `(${list.length})`;
+
       const nowMs = Date.now();
       const liveEvents = state.events.filter(ev => getComputedEventStatus(ev, nowMs) === 'envivo');
 
@@ -2164,28 +2479,26 @@
           dom.fsLiveEventsSection.classList.remove('hidden');
           dom.fsLiveEventsList.innerHTML = liveEvents.map(ev => {
             const teams = parseTeamsFromEvent(ev);
-            const isPlaying = state.activeEventId === ev.id;
+            const isActive = state.activeEventId === ev.id;
             const signals = normalizeEventSignals(ev);
-            const signalChips = signals.length > 1
-              ? `<div class="flex items-center gap-1 overflow-x-auto no-scrollbar pt-0.5">${signals.map((sig, idx) => {
-                  const activeSig = isPlaying && state.activeEventSignalIndex === idx;
-                  return `<span onclick="event.stopPropagation(); playEvent('${escapeHtml(ev.id)}', ${idx});" class="px-1.5 py-0.5 rounded text-[9px] font-extrabold cursor-pointer shrink-0 ${activeSig ? 'bg-sky-400 text-slate-950' : 'bg-white/10 text-sky-200 hover:bg-white/20'}">${escapeHtml(sig.label || `S${idx + 1}`)}</span>`;
-                }).join('')}</div>`
-              : '';
+            const sigButtons = signals.map((sig, idx) => {
+              const sigActive = isActive && state.activeEventSignalIndex === idx;
+              return `<button type="button" onclick="playEvent('${escapeHtml(ev.id)}', ${idx})" class="px-2 py-0.5 rounded-md text-[10px] font-extrabold transition ${sigActive ? 'bg-[#38bdf8] text-slate-950' : 'bg-[#172856] hover:bg-[#223978] text-sky-200 border border-sky-400/25'}">${escapeHtml(sig.label || `Señal ${idx + 1}`)}</button>`;
+            }).join('');
 
             return `
-              <button type="button" onclick="playEvent('${escapeHtml(ev.id)}', ${isPlaying ? state.activeEventSignalIndex : 0})" class="w-[196px] shrink-0 rounded-2xl p-2 flex flex-col gap-1.5 text-left transition ${isPlaying ? 'bg-[#172a5c] ring-2 ring-[#38bdf8]' : 'bg-[#111c3d] hover:bg-[#182754] border border-sky-400/25'}">
-                <div class="flex items-center justify-between gap-1">
-                  <span class="text-[9px] font-black uppercase text-sky-300 truncate">${escapeHtml(ev.competition || 'En vivo')}</span>
-                  <span class="px-1.5 py-0.5 rounded bg-[#ff1e56] text-white text-[9px] font-black shrink-0">EN VIVO</span>
+              <div class="shrink-0 w-60 rounded-xl p-2.5 text-left transition border ${isActive ? 'bg-[#13275c] border-[#38bdf8] shadow-lg' : 'bg-[#0e1938] hover:bg-[#14224b] border-white/10'}">
+                <div class="flex items-center justify-between gap-1.5 mb-1">
+                  <span class="text-[9px] font-bold text-sky-300 truncate">${escapeHtml(ev.competition)}</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#ff1e56] text-white text-[8px] font-black uppercase tracking-wider shrink-0">EN VIVO</span>
                 </div>
-                <div class="flex items-center justify-between gap-1 text-[11px] font-extrabold text-white">
-                  <span class="truncate">${escapeHtml(teams.team1)}</span>
-                  <span class="text-[10px] text-sky-400 font-black shrink-0">${escapeHtml((ev.score && ev.score.trim()) || 'VS')}</span>
-                  <span class="truncate text-right">${escapeHtml(teams.team2)}</span>
+                <div onclick="playEvent('${escapeHtml(ev.id)}', 0)" class="cursor-pointer flex items-center justify-between gap-1.5 text-[11px] font-extrabold text-white">
+                  <span class="truncate flex-1">${escapeHtml(teams.team1)}</span>
+                  <span class="text-[10px] text-amber-300 font-black shrink-0">${ev.score ? escapeHtml(ev.score) : 'VS'}</span>
+                  <span class="truncate flex-1 text-right">${escapeHtml(teams.team2)}</span>
                 </div>
-                ${signalChips || `<div class="flex items-center justify-between gap-1"><span class="text-[10px] text-gray-300 truncate">${escapeHtml(ev.channelLabel || 'Señal HD')}</span>${isPlaying ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>' : ''}</div>`}
-              </button>
+                <div class="mt-2 pt-1.5 border-t border-white/10 flex items-center gap-1 flex-wrap">${sigButtons}</div>
+              </div>
             `;
           }).join('');
         } else {
@@ -2194,54 +2507,41 @@
         }
       }
 
-      if (dom.fsChannelsCount) {
-        dom.fsChannelsCount.textContent = liveEvents.length > 0 ? `(${liveEvents.length} en vivo • ${channels.length} canales)` : `(${channels.length} canales)`;
-      }
-
-      dom.fsChannelsList.innerHTML = channels.map(ch => {
+      dom.fsChannelsList.innerHTML = list.map(ch => {
         const isActive = ch.id === state.activeChannelId && !state.activeEventId;
+        const isLive = Boolean(ch.en_vivo || String(ch.estado || '').toLowerCase() === 'en vivo');
         return `
-          <button type="button" onclick="playChannel('${escapeHtml(ch.id)}')" class="w-[136px] shrink-0 rounded-2xl p-2 flex flex-col gap-1.5 text-left transition ${isActive ? 'bg-[#172a5c] ring-2 ring-[#38bdf8]' : 'bg-[#141a2e] hover:bg-[#1c2440] border border-white/10'}">
-            <div class="h-[58px] w-full rounded-xl bg-[#f3f4f6] flex items-center justify-center overflow-hidden px-1.5">
-              ${renderCardLogoInner(ch)}
+          <button type="button" onclick="playChannel('${escapeHtml(ch.id)}')" class="shrink-0 w-36 rounded-xl p-2 flex flex-col items-center gap-1.5 transition border ${isActive ? 'bg-[#162756] border-[#2f6bff] shadow-lg' : 'bg-[#141929] hover:bg-[#1b2238] border-white/10'}">
+            <div class="w-full h-12 rounded-lg bg-[#f3f4f6] flex items-center justify-center overflow-hidden p-1 relative">
+              ${renderBrandLogoContent(ch)}
+              <span class="absolute top-1 right-1 w-2 h-2 rounded-full ${isLive ? 'bg-emerald-500' : 'bg-gray-400'}"></span>
             </div>
-            <div class="flex items-center justify-between gap-1">
-              <span class="text-[11px] font-extrabold truncate ${isActive ? 'text-[#38bdf8]' : 'text-white'}">${escapeHtml(ch.name)}</span>
-              ${isActive ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>' : ''}
-            </div>
+            <span class="text-[11px] font-extrabold text-white truncate w-full text-center">${escapeHtml(ch.name)}</span>
           </button>
         `;
       }).join('');
     }
 
-    function toggleFullscreenChannelsDrawer() {
-      if (!dom.fsChannelsOverlay) return;
-      const isOpening = dom.fsChannelsOverlay.classList.contains('hidden');
-      if (isOpening) {
-        renderFullscreenChannelsDrawer(getFilteredChannels());
-        dom.fsChannelsOverlay.classList.remove('hidden');
-      } else {
-        dom.fsChannelsOverlay.classList.add('hidden');
-      }
-    }
-
-    function closeFullscreenChannelsDrawer() {
-      if (dom.fsChannelsOverlay) dom.fsChannelsOverlay.classList.add('hidden');
-    }
-
-    function renderFeaturedCarousel(channels) {
+    function renderFeaturedCarousel(channelsList) {
       const container = document.getElementById('featuredCarousel');
       if (!container) return;
-      const list = Array.isArray(channels) && channels.length ? channels.slice(0, 6) : [];
-      container.innerHTML = list.map((ch) => {
+      const featured = channelsList.filter(c => c.featured);
+      const list = featured.length ? featured : channelsList.slice(0, 8);
+      if (!list.length) {
+        container.innerHTML = '';
+        return;
+      }
+
+      container.innerHTML = list.map((ch, idx) => {
         const isActive = ch.id === state.activeChannelId && !state.activeEventId;
+        const isLive = Boolean(ch.en_vivo || String(ch.estado || '').toLowerCase() === 'en vivo');
         return `
-          <div style="width:148px;flex-shrink:0;display:flex;flex-direction:column;gap:6px;">
-            <div onclick="playChannel('${escapeHtml(ch.id)}')" class="jp-logo-box ${isActive ? 'is-active' : ''}" style="height:92px;width:100%;cursor:pointer;">${renderCardLogoInner(ch)}</div>
-            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:4px;">
-              <button type="button" onclick="playChannel('${escapeHtml(ch.id)}')" style="text-align:left;font-size:12px;font-weight:700;color:${isActive ? '#6c92ff' : '#ffffff'};background:none;border:none;padding:0;cursor:pointer;">${escapeHtml(ch.name)}</button>
-              ${renderStarButton(ch.id)}
+          <div tabindex="0" role="button" data-focus-index="${idx}" onclick="playChannel('${escapeHtml(ch.id)}')" onkeydown="if(event.key==='Enter') playChannel('${escapeHtml(ch.id)}')" class="channel-card shrink-0 w-[96px] sm:w-[106px] flex flex-col items-center gap-1.5 cursor-pointer group outline-none">
+            <div class="jp-logo-box relative w-[96px] h-[66px] sm:w-[106px] sm:h-[72px] rounded-2xl bg-[#f3f4f6] flex items-center justify-center overflow-hidden shadow-md transition-transform duration-150 group-hover:scale-[1.03] ${isActive ? 'is-active ring-2 ring-[#2f6bff] ring-offset-2 ring-offset-[#07090f]' : ''}">
+              ${renderBrandLogoContent(ch)}
+              <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full ${isLive ? 'bg-emerald-500' : 'bg-gray-400'}" title="${isLive ? 'En vivo' : 'Sin señal'}"></span>
             </div>
+            <span class="text-[11px] font-bold text-gray-200 text-center leading-tight line-clamp-2 w-full">${escapeHtml(ch.name)}</span>
           </div>
         `;
       }).join('');
@@ -2250,284 +2550,345 @@
     function renderFavoritesSection() {
       const container = document.getElementById('favoritesContainer');
       const countEl = document.getElementById('favoritesCount');
-      if (!container || !countEl) return;
       const favChannels = state.channels.filter(c => state.favorites.includes(c.id));
-      countEl.textContent = favChannels.length > 0 ? `${favChannels.length}` : '';
+      countEl.textContent = favChannels.length ? `${favChannels.length}` : '';
+
       if (!favChannels.length) {
-        container.innerHTML = `<p class="text-xs text-gray-400 font-medium py-0.5">Toca la estrella de un canal para guardarlo aquí.</p>`;
+        container.innerHTML = `<div class="rounded-2xl border border-white/10 bg-[#121624] px-4 py-4 flex items-center gap-3 text-gray-300">
+          <svg class="w-5 h-5 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <span class="text-xs sm:text-sm font-medium text-gray-300">Toca el corazón en cualquier canal para guardarlo aquí.</span>
+        </div>`;
         return;
       }
+
       container.innerHTML = `<div class="flex items-start gap-3 overflow-x-auto no-scrollbar pb-1">${favChannels.map(ch => {
         const isActive = ch.id === state.activeChannelId && !state.activeEventId;
-        return `<div style="width:144px;flex-shrink:0;display:flex;flex-direction:column;gap:6px;"><div onclick="playChannel('${escapeHtml(ch.id)}')" class="jp-logo-box ${isActive ? 'is-active' : ''}" style="height:80px;width:100%;cursor:pointer;">${renderCardLogoInner(ch)}</div><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:4px;"><span onclick="playChannel('${escapeHtml(ch.id)}')" style="font-size:11.5px;font-weight:700;color:#ffffff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer;">${escapeHtml(ch.name)}</span>${renderStarButton(ch.id)}</div></div>`;
+        return `
+          <div onclick="playChannel('${escapeHtml(ch.id)}')" class="shrink-0 w-[96px] flex flex-col items-center gap-1.5 cursor-pointer group">
+            <div class="jp-logo-box relative w-[96px] h-[64px] rounded-2xl bg-[#f3f4f6] flex items-center justify-center overflow-hidden shadow-md ${isActive ? 'is-active ring-2 ring-[#2f6bff] ring-offset-2 ring-offset-[#07090f]' : ''}">
+              ${renderBrandLogoContent(ch)}
+              <button onclick="toggleFavorite('${escapeHtml(ch.id)}', event)" title="Quitar de favoritos" class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/70 text-red-500 flex items-center justify-center text-xs">♥</button>
+            </div>
+            <span class="text-[11px] font-bold text-gray-200 text-center leading-tight line-clamp-1 w-full">${escapeHtml(ch.name)}</span>
+          </div>
+        `;
       }).join('')}</div>`;
     }
 
-    function renderAllChannelsGrid(channels) {
+    function renderAllChannelsGrid(channelsList) {
       const grid = document.getElementById('allChannelsGrid');
       if (!grid) return;
-      if (!Array.isArray(channels) || !channels.length) {
-        grid.innerHTML = `<p class="col-span-full text-xs text-gray-400 text-center py-6">No hay canales que coincidan con el filtro.</p>`;
+      if (!channelsList.length) {
+        grid.innerHTML = `<div class="col-span-2 bg-[#161b2c] border border-white/10 rounded-2xl p-6 text-center space-y-2">
+          <p class="text-sm font-bold text-gray-200">No hay canales con este filtro</p>
+          <p class="text-xs text-gray-400">Prueba otra región, categoría o limpia la búsqueda.</p>
+          <button onclick="document.getElementById('countrySelect').value='Todos'; document.getElementById('categorySelect').value='Todas'; document.getElementById('channelsQuickSearch').value=''; state.selectedCountry='Todos'; state.selectedCategory='Todas'; state.channelQuickSearch=''; renderAll();" class="mt-1 px-4 py-2 rounded-xl bg-[#2f6bff] text-white text-xs font-extrabold">Ver todos los canales</button>
+        </div>`;
         return;
       }
-      grid.innerHTML = channels.map((ch, idx) => {
+
+      grid.innerHTML = channelsList.map((ch, idx) => {
         const isActive = ch.id === state.activeChannelId && !state.activeEventId;
+        const isFav = state.favorites.includes(ch.id);
         const isLive = Boolean(ch.en_vivo || String(ch.estado || '').toLowerCase() === 'en vivo');
+        const statusLabel = isLive ? 'EN VIVO' : 'SIN SEÑAL';
+        const statusColor = isLive ? 'bg-emerald-600/90 text-white' : 'bg-slate-800/90 text-slate-300';
+        const showCreatorActions = creatorAccessGranted;
         return `
-          <div data-grid-index="${idx}" onclick="state.focusedIndex = ${idx}; playChannel('${escapeHtml(ch.id)}')" style="display:flex;flex-direction:column;gap:6px;cursor:pointer;">
-            <div class="jp-logo-box ${isActive ? 'is-active' : ''}" style="position:relative;height:94px;width:100%;">
-              ${renderCardLogoInner(ch)}
-              <span style="position:absolute;top:8px;left:8px;background:${isActive ? '#2f6bff' : (isLive ? '#059669' : '#1e293b')};color:#ffffff;font-size:9px;font-weight:900;padding:2px 6px;border-radius:4px;">${isActive ? 'VIENDO' : (isLive ? 'EN VIVO' : 'SIN SEÑAL')}</span>
+          <article tabindex="0" role="button" data-focus-index="${idx}" onclick="playChannel('${escapeHtml(ch.id)}')" onkeydown="if(event.key==='Enter') playChannel('${escapeHtml(ch.id)}')" class="channel-card group flex flex-col gap-1.5 cursor-pointer outline-none">
+            <div class="jp-logo-box relative w-full aspect-[16/10] rounded-2xl bg-[#f3f4f6] flex items-center justify-center overflow-hidden shadow-lg transition-transform duration-150 group-hover:scale-[1.02] ${isActive ? 'is-active ring-2 ring-[#2f6bff] ring-offset-2 ring-offset-[#07090f]' : ''}">
+              ${renderBrandLogoContent(ch)}
+              <span class="absolute top-2 left-2 px-1.5 py-0.5 rounded-md ${statusColor} text-[9px] font-black uppercase tracking-wider shadow">${statusLabel}</span>
+              <button onclick="toggleFavorite('${escapeHtml(ch.id)}', event)" title="${isFav ? 'Quitar favorito' : 'Agregar favorito'}" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/65 hover:bg-black/85 flex items-center justify-center text-xs transition ${isFav ? 'text-red-500' : 'text-white'}">${isFav ? '♥' : '♡'}</button>
+              ${showCreatorActions ? `<div class="absolute bottom-2 right-2 flex items-center gap-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition">
+                <button onclick="openEditChannelModal('${escapeHtml(ch.id)}', event)" title="Editar canal" class="w-6 h-6 rounded-lg bg-black/75 text-blue-300 flex items-center justify-center text-[11px]">✎</button>
+                <button onclick="confirmDeleteChannel('${escapeHtml(ch.id)}', event)" title="Eliminar canal" class="w-6 h-6 rounded-lg bg-black/75 text-red-400 flex items-center justify-center text-[11px]">✕</button>
+              </div>` : ''}
             </div>
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;">
-              <span style="font-size:12.5px;font-weight:700;color:${isActive ? '#6c92ff' : '#ffffff'};overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(ch.name)}</span>
-              <div style="display:flex;align-items:center;gap:2px;flex-shrink:0;" onclick="event.stopPropagation()">
-                ${creatorAccessGranted ? `<button type="button" onclick="openEditChannelModal('${escapeHtml(ch.id)}')" aria-label="Editar canal" title="Editar canal" class="p-1 rounded-full text-gray-400 hover:text-white transition"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/></svg></button>` : ''}
-                ${renderStarButton(ch.id)}
-                ${creatorAccessGranted ? `<button type="button" onclick="requestDeleteChannel('${escapeHtml(ch.id)}')" aria-label="Eliminar canal" title="Eliminar canal" class="p-1 rounded-full text-gray-400 hover:text-red-400 transition"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>` : ''}
-              </div>
+            <div class="px-0.5 flex items-center justify-between gap-1">
+              <h3 class="text-xs sm:text-sm font-bold text-gray-100 truncate">${escapeHtml(ch.name)}</h3>
+              <span class="text-[10px] font-semibold text-gray-400 shrink-0">${escapeHtml(ch.country || '')}</span>
             </div>
-            <span style="font-size:10.5px;color:#94a3b8;">${escapeHtml(ch.country || '')}${ch.catalogId ? ` • ID ${ch.catalogId}` : ''}</span>
-          </div>
+          </article>
         `;
       }).join('');
     }
 
-    function renderActiveEventSignalsBar() {
-      const bar = document.getElementById('activeEventSignalsBar');
-      const titleEl = document.getElementById('activeEventSignalsTitle');
-      const countEl = document.getElementById('activeEventSignalsCount');
-      const btnsEl = document.getElementById('activeEventSignalsButtons');
-      if (!bar || !titleEl || !countEl || !btnsEl) return;
-
-      const activeEv = state.activeEventId ? state.events.find(e => e.id === state.activeEventId) : null;
-      const signals = activeEv ? normalizeEventSignals(activeEv) : [];
-      if (!activeEv || signals.length <= 1) {
-        bar.classList.add('hidden');
-        btnsEl.innerHTML = '';
-        return;
-      }
-
-      const teams = parseTeamsFromEvent(activeEv);
-      bar.classList.remove('hidden');
-      titleEl.textContent = `Señales • ${teams.team1} vs ${teams.team2}`;
-      countEl.textContent = `${signals.length} opciones`;
-      btnsEl.innerHTML = signals.map((sig, idx) => {
-        const isSelected = idx === state.activeEventSignalIndex;
-        return `<button type="button" onclick="playEvent('${escapeHtml(activeEv.id)}', ${idx})" class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition shrink-0 ${isSelected ? 'bg-[#2f6bff] text-white shadow-md' : 'bg-[#161f3d] hover:bg-[#1e2a52] text-sky-200 border border-white/10'}">${escapeHtml(sig.label || `Señal ${idx + 1}`)}</button>`;
-      }).join('');
-    }
-
-    function renderEventsTab() {
-      renderActiveEventSignalsBar();
-      const box = document.getElementById('eventsListContainer');
-      if (!box) return;
-      const nowMs = Date.now();
-      const statusPriority = { envivo: 1, proximamente: 2, finalizado: 3 };
-      const enriched = state.events
-        .map(ev => ({ ...ev, computedStatus: getComputedEventStatus(ev, nowMs), timestamps: getEventTimestamps(ev) }))
-        .sort((a, b) => (statusPriority[a.computedStatus] - statusPriority[b.computedStatus]) || (a.timestamps.startMs - b.timestamps.startMs));
-
-      const filtered = enriched.filter(ev => state.eventFilter === 'todos' || ev.computedStatus === state.eventFilter);
-
-      if (!filtered.length) {
-        box.innerHTML = `<div class="col-span-full match-card-bg rounded-2xl p-6 text-center space-y-2.5"><p class="text-sm font-bold text-white">No hay partidos en esta categoría</p>${creatorAccessGranted ? `<button onclick="openAddEventModal()" class="mt-1 px-4 py-2 rounded-xl bg-[#2f6bff] hover:bg-blue-500 text-white text-xs font-extrabold transition">+ Agregar partido</button>` : ''}</div>`;
-        return;
-      }
-
-      box.innerHTML = filtered.map(ev => {
-        const isPlaying = state.activeEventId === ev.id;
-        const status = ev.computedStatus;
-        const meta = getEventStatusMeta(status);
-        const isLive = status === 'envivo';
-        const isUpcoming = status === 'proximamente';
-        const isFinished = status === 'finalizado';
-
-        const teams = parseTeamsFromEvent(ev);
-        const startStr = ev.startTime || ev.time || '00:00';
-        const timer = getEventTimerDisplay(ev, status, nowMs);
-        const signals = normalizeEventSignals(ev);
-
-        const rightDetail = isUpcoming
-          ? `<span class="text-[10px] font-mono font-bold text-sky-200">${escapeHtml(startStr)}</span>`
-          : isFinished
-            ? `<span class="text-[10px] font-semibold text-slate-400">Culminado</span>`
-            : '';
-
-        const rightPillHtml = `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wide ${meta.badgeClass} inline-flex items-center gap-1.5 shadow-sm shrink-0"><span class="w-1.5 h-1.5 rounded-full ${meta.dotClass}"></span><span>${meta.label}</span>${rightDetail ? `<span>•</span>${rightDetail}` : ''}</span>`;
-
-        let centerPillText = 'VS';
-        let centerPillStyle = 'bg-[#1d4ed8] text-white';
-        if (ev.score && ev.score.trim()) {
-          centerPillText = ev.score.trim();
-          centerPillStyle = isFinished ? 'bg-slate-700/90 text-gray-200' : 'bg-[#1d4ed8] text-white shadow-[0_0_12px_rgba(37,99,235,0.5)]';
-        } else if (isUpcoming && timer) {
-          centerPillText = timer.value;
-          centerPillStyle = 'bg-[#152c6b] text-sky-200 border border-sky-400/30 font-mono text-[11px]';
-        }
-
-        const cardContainerClass = isFinished ? 'match-card-bg opacity-70 cursor-default' : isPlaying ? 'match-card-active cursor-pointer' : 'match-card-bg cursor-pointer';
-
-        const signalsButtonsHtml = !isFinished && signals.length > 0
-          ? `<div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5" onclick="event.stopPropagation()">${signals.map((sig, sIdx) => {
-              const sigActive = isPlaying && state.activeEventSignalIndex === sIdx;
-              return `<button type="button" onclick="playEvent('${escapeHtml(ev.id)}', ${sIdx})" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold transition shrink-0 ${sigActive ? 'bg-[#2f6bff] text-white' : 'bg-white/10 hover:bg-white/20 text-sky-200 border border-white/10'}">${escapeHtml(sig.label || `Señal ${sIdx + 1}`)}</button>`;
-            }).join('')}</div>`
-          : '';
-
-        return `
-          <div onclick="playEvent('${escapeHtml(ev.id)}', ${isPlaying ? state.activeEventSignalIndex : 0})" class="${cardContainerClass} rounded-2xl p-3.5 transition-all flex flex-col justify-between gap-2.5 select-none">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-extrabold text-[#4ea8ff] truncate">${escapeHtml(ev.competition || 'Deportes en Vivo')}</span>
-              ${rightPillHtml}
-            </div>
-
-            <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2 py-0.5">
-              <div class="flex items-center gap-2 min-w-0">
-                ${renderTeamCrest(teams.logo1, teams.team1, '#dc2626')}
-                <span class="text-[13px] font-extrabold text-white truncate">${escapeHtml(teams.team1)}</span>
-              </div>
-
-              <div class="px-2.5 py-1 rounded-lg font-black text-xs tracking-wide text-center min-w-[54px] ${centerPillStyle}">
-                ${escapeHtml(centerPillText)}
-              </div>
-
-              <div class="flex items-center justify-end gap-2 min-w-0">
-                <span class="text-[13px] font-extrabold text-white truncate text-right">${escapeHtml(teams.team2)}</span>
-                ${renderTeamCrest(teams.logo2, teams.team2, '#2563eb')}
-              </div>
-            </div>
-
-            ${signalsButtonsHtml}
-
-            <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
-              <div class="flex items-center gap-1.5 min-w-0 text-[11px] text-gray-300 font-semibold">
-                <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold ${meta.badgeClass} shrink-0">${meta.label}</span>
-                <span class="truncate">${escapeHtml(signals.map(s => s.label).filter(Boolean).join(' • ') || ev.channelLabel || 'Señal HD')}</span>
-              </div>
-
-              <div class="flex items-center gap-2 shrink-0" onclick="event.stopPropagation()">
-                ${!isFinished ? `<button type="button" onclick="playEvent('${escapeHtml(ev.id)}', ${isPlaying ? state.activeEventSignalIndex : 0})" class="inline-flex items-center gap-1 text-[11px] font-extrabold transition ${isPlaying ? 'text-emerald-400' : 'text-[#38bdf8] hover:text-white'}"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg><span>${isPlaying ? 'Viendo' : isLive ? 'Ver señal' : 'Probar'}</span></button>` : `<span class="text-[10px] font-bold text-slate-400">Finalizado</span>`}
-                ${creatorAccessGranted ? `<button type="button" onclick="openEditEventModal('${escapeHtml(ev.id)}')" aria-label="Editar evento" title="Editar evento" class="p-1 rounded-md text-gray-400 hover:text-white hover:bg-white/10 transition"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/></svg></button>` : ''}
-                ${creatorAccessGranted ? `<button type="button" onclick="requestDeleteEvent('${escapeHtml(ev.id)}')" aria-label="Eliminar evento" title="Eliminar evento" class="p-1 rounded-md text-gray-400 hover:text-red-400 hover:bg-red-500/15 transition"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>` : ''}
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function setEventFilter(filter) {
-      state.eventFilter = filter;
+    function setEventFilter(filterKey) {
+      state.eventFilter = filterKey;
       document.querySelectorAll('.ev-filter-btn').forEach(btn => {
-        const active = btn.dataset.evfilter === filter;
-        btn.className = active ? 'ev-filter-btn px-3 py-1.5 rounded-xl bg-[#2f6bff] text-white text-xs font-bold transition shrink-0' : 'ev-filter-btn px-3 py-1.5 rounded-xl bg-[#161b2c] text-gray-300 border border-white/10 text-xs font-bold transition shrink-0';
+        const active = btn.dataset.evfilter === filterKey;
+        btn.classList.toggle('bg-[#2f6bff]', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('bg-[#161b2c]', !active);
+        btn.classList.toggle('text-gray-300', !active);
       });
       renderEventsTab();
     }
 
-    function populateEventChannelPresets() {
-      document.getElementById('inputEventChannelPreset').innerHTML = '<option value="">-- Añadir señal desde un canal guardado --</option>' +
-        state.channels.map(ch => `<option value="${escapeHtml(ch.id)}">${escapeHtml(ch.name)} (${escapeHtml(ch.country || '')})</option>`).join('');
+    function renderEventsTab() {
+      const container = document.getElementById('eventsListContainer');
+      const signalsBar = document.getElementById('activeEventSignalsBar');
+      const signalsTitle = document.getElementById('activeEventSignalsTitle');
+      const signalsCount = document.getElementById('activeEventSignalsCount');
+      const signalsButtons = document.getElementById('activeEventSignalsButtons');
+      const nowMs = Date.now();
+      const showCreatorActions = creatorAccessGranted;
+
+      const activeEv = state.activeEventId ? state.events.find(e => e.id === state.activeEventId) : null;
+      if (signalsBar && signalsButtons) {
+        if (activeEv) {
+          const activeSignals = normalizeEventSignals(activeEv);
+          const teams = parseTeamsFromEvent(activeEv);
+          signalsBar.classList.remove('hidden');
+          if (signalsTitle) signalsTitle.textContent = `${teams.team1} vs ${teams.team2}`;
+          if (signalsCount) signalsCount.textContent = `${activeSignals.length} ${activeSignals.length === 1 ? 'señal' : 'señales'}`;
+          signalsButtons.innerHTML = activeSignals.map((sig, idx) => {
+            const isCurrentSig = state.activeEventSignalIndex === idx;
+            return `<button type="button" onclick="playEvent('${escapeHtml(activeEv.id)}', ${idx})" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-extrabold transition ${isCurrentSig ? 'bg-[#2f6bff] text-white shadow' : 'bg-[#172856] hover:bg-[#223978] text-sky-200 border border-sky-400/25'}">${escapeHtml(sig.label || `Señal ${idx + 1}`)}</button>`;
+          }).join('');
+        } else {
+          signalsBar.classList.add('hidden');
+          signalsButtons.innerHTML = '';
+        }
+      }
+
+      const enriched = state.events
+        .filter(ev => nowMs < getEventTimestamps(ev).expireMs)
+        .map(ev => ({ ev, status: getComputedEventStatus(ev, nowMs), ts: getEventTimestamps(ev), teams: parseTeamsFromEvent(ev), signals: normalizeEventSignals(ev) }))
+        .sort((a, b) => {
+          const priority = { envivo: 0, proximamente: 1, finalizado: 2 };
+          if (priority[a.status] !== priority[b.status]) return priority[a.status] - priority[b.status];
+          return a.ts.startMs - b.ts.startMs;
+        });
+
+      const filtered = state.eventFilter === 'todos' ? enriched : enriched.filter(item => item.status === state.eventFilter);
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="col-span-1 md:col-span-2 bg-[#0d1633] border border-sky-400/20 rounded-2xl p-6 text-center space-y-2">
+          <p class="text-sm font-extrabold text-white">No hay partidos en esta categoría</p>
+          <p class="text-xs text-gray-400">${showCreatorActions ? 'Crea un evento nuevo con "+ Evento" o cambia el filtro.' : 'Cambia el filtro para revisar otros partidos.'}</p>
+        </div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(({ ev, status, teams, signals }) => {
+        const isPlaying = state.activeEventId === ev.id;
+        const meta = getEventStatusMeta(status);
+        const timerInfo = getEventTimerDisplay(ev, status, nowMs);
+        const isFinished = status === 'finalizado';
+
+        const centerBadge = ev.score && ev.score.trim()
+          ? `<span class="px-2.5 py-0.5 rounded-lg bg-black/50 border border-white/15 text-xs font-black text-amber-300 tracking-wide">${escapeHtml(ev.score)}</span>`
+          : `<span class="text-xs font-black text-sky-400 tracking-widest">VS</span>`;
+
+        const signalsButtonsHtml = signals.map((sig, idx) => {
+          const isCurrentSignal = isPlaying && state.activeEventSignalIndex === idx;
+          if (isFinished) {
+            return `<span class="px-2.5 py-1 rounded-lg bg-slate-800/80 border border-white/10 text-[11px] font-bold text-slate-400">${escapeHtml(sig.label || `Señal ${idx + 1}`)}</span>`;
+          }
+          return `<button type="button" onclick="event.stopPropagation(); playEvent('${escapeHtml(ev.id)}', ${idx})" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition flex items-center gap-1 ${isCurrentSignal ? 'bg-[#38bdf8] text-slate-950 shadow' : 'bg-[#172856] hover:bg-[#213875] text-sky-200 border border-sky-400/25'}">
+            <span>▶</span>
+            <span>${escapeHtml(sig.label || `Señal ${idx + 1}`)}</span>
+          </button>`;
+        }).join('');
+
+        return `
+          <article onclick="${isFinished ? `showToast('Este partido ya finalizó')` : `playEvent('${escapeHtml(ev.id)}', 0)`}" class="rounded-2xl p-4 transition relative overflow-hidden ${isFinished ? 'opacity-70 cursor-not-allowed bg-[#0a1024] border border-white/10' : 'cursor-pointer'} ${isPlaying ? 'match-card-active' : (!isFinished ? 'match-card-bg' : '')}">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="text-[11px] font-bold text-sky-300 truncate">${escapeHtml(ev.competition)}</span>
+                <span class="text-[10px] text-gray-500 shrink-0">• ${escapeHtml(ev.date || '')}</span>
+              </div>
+
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="px-2 py-0.5 rounded-md ${meta.badgeClass} text-[10px] font-black uppercase tracking-wider flex items-center gap-1.5 shadow-sm">
+                  <span class="w-1.5 h-1.5 rounded-full ${meta.dotClass}"></span>
+                  ${meta.label}
+                </span>
+                ${showCreatorActions ? `<button onclick="openEditEventModal('${escapeHtml(ev.id)}', event)" title="Editar partido" class="w-6 h-6 rounded-lg bg-white/10 hover:bg-white/20 text-sky-300 flex items-center justify-center text-[11px]">✎</button>
+                <button onclick="confirmDeleteEvent('${escapeHtml(ev.id)}', event)" title="Eliminar partido" class="w-6 h-6 rounded-lg bg-white/10 hover:bg-red-500/30 text-red-400 flex items-center justify-center text-[11px]">✕</button>` : ''}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2 py-1">
+              <div class="flex items-center justify-end gap-2 min-w-0">
+                <span class="text-xs sm:text-sm font-extrabold text-white text-right leading-tight line-clamp-2">${escapeHtml(teams.team1)}</span>
+                ${renderTeamCrest(teams.logo1, teams.team1, '#dc2626')}
+              </div>
+
+              <div class="flex flex-col items-center justify-center px-2 min-w-[68px]">
+                ${centerBadge}
+                <span class="text-[10px] font-bold text-gray-300 mt-1">${escapeHtml(ev.startTime || '')} - ${escapeHtml(ev.endTime || '')}</span>
+                ${timerInfo ? `<span class="text-[9px] font-mono font-bold text-amber-300 mt-0.5">${escapeHtml(timerInfo.label)} ${escapeHtml(timerInfo.value)}</span>` : ''}
+              </div>
+
+              <div class="flex items-center justify-start gap-2 min-w-0">
+                ${renderTeamCrest(teams.logo2, teams.team2, '#2563eb')}
+                <span class="text-xs sm:text-sm font-extrabold text-white text-left leading-tight line-clamp-2">${escapeHtml(teams.team2)}</span>
+              </div>
+            </div>
+
+            <div class="mt-3 pt-2.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${signalsButtonsHtml}
+              </div>
+              <span class="text-[11px] font-extrabold ${isPlaying ? 'text-sky-300' : (isFinished ? 'text-slate-400' : 'text-blue-400')} shrink-0">
+                ${isPlaying ? '● Viendo' : (isFinished ? 'Culminado' : 'Ver ›')}
+              </span>
+            </div>
+          </article>
+        `;
+      }).join('');
     }
 
-    function renderEventSignalRows(signals = [{ label: 'Señal 1', url: '' }]) {
-      const container = document.getElementById('eventSignalsList');
-      if (!container) return;
-      const safeList = signals.length ? signals : [{ label: 'Señal 1', url: '' }];
-      container.innerHTML = safeList.map((sig, idx) => `
-        <div class="flex flex-col sm:flex-row gap-1.5 bg-[#07090f] p-2 rounded-xl border border-white/10">
-          <input type="text" data-sig-label value="${escapeHtml(sig.label || `Señal ${idx + 1}`)}" placeholder="Nombre señal (Ej: Win+)" class="sm:w-32 bg-[#111522] border border-white/10 focus:border-[#2f6bff] rounded-lg px-2.5 py-1.5 text-xs font-bold text-sky-200 placeholder-gray-600 outline-none" />
-          <input type="url" data-sig-url value="${escapeHtml(sig.url || '')}" placeholder="https://.../playlist.m3u8 o embed" class="min-w-0 flex-1 bg-[#111522] border border-white/10 focus:border-[#2f6bff] rounded-lg px-2.5 py-1.5 text-xs font-mono text-white placeholder-gray-600 outline-none" />
-          ${safeList.length > 1 ? `<button type="button" onclick="removeEventSignalRow(${idx})" aria-label="Quitar señal" class="px-2.5 py-1.5 rounded-lg bg-red-600/20 hover:bg-red-600/35 text-red-300 text-xs font-bold shrink-0">✕</button>` : ''}
+    function handleSearch(query) {
+      const q = (query || '').trim().toLowerCase();
+      const container = document.getElementById('searchResultsContainer');
+      const nowMs = Date.now();
+      const matchingChannels = q ? state.channels.filter(c => c.name.toLowerCase().includes(q) || (c.country || '').toLowerCase().includes(q) || (c.category || '').toLowerCase().includes(q) || String(c.catalogId || '').toLowerCase() === q) : state.channels.slice(0, 8);
+      const matchingEvents = q ? state.events.filter(e => nowMs < getEventTimestamps(e).expireMs && (e.title.toLowerCase().includes(q) || e.competition.toLowerCase().includes(q) || (e.channelLabel || '').toLowerCase().includes(q))) : [];
+
+      if (!matchingChannels.length && !matchingEvents.length) {
+        container.innerHTML = `<div class="col-span-2 text-center py-8 text-xs text-gray-400">No se encontraron resultados para "${escapeHtml(query)}".</div>`;
+        return;
+      }
+
+      const eventsHtml = matchingEvents.map(ev => {
+        const teams = parseTeamsFromEvent(ev);
+        const status = getComputedEventStatus(ev, nowMs);
+        const meta = getEventStatusMeta(status);
+        const isFinished = status === 'finalizado';
+        return `
+          <div onclick="${isFinished ? `showToast('Este partido ya finalizó')` : `playEvent('${escapeHtml(ev.id)}', 0)`}" class="col-span-2 match-card-bg rounded-2xl p-3 flex items-center justify-between gap-2 ${isFinished ? 'opacity-65 cursor-not-allowed' : 'cursor-pointer'}">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] font-bold text-sky-300 uppercase">${escapeHtml(ev.competition)}</span>
+                <span class="px-1.5 py-0.5 rounded ${meta.badgeClass} text-[9px] font-black">${meta.label}</span>
+              </div>
+              <p class="text-xs font-extrabold text-white truncate mt-0.5">${escapeHtml(teams.team1)} vs ${escapeHtml(teams.team2)}</p>
+            </div>
+            <span class="text-xs font-extrabold ${isFinished ? 'text-slate-400' : 'text-sky-400'} shrink-0">${isFinished ? 'Culminado' : 'Ver ›'}</span>
+          </div>
+        `;
+      }).join('');
+
+      const channelsHtml = matchingChannels.map(ch => `
+        <div onclick="playChannel('${escapeHtml(ch.id)}')" class="flex flex-col gap-1.5 cursor-pointer">
+          <div class="jp-logo-box w-full aspect-[16/10] rounded-2xl bg-[#f3f4f6] flex items-center justify-center overflow-hidden p-2">
+            ${renderBrandLogoContent(ch)}
+          </div>
+          <span class="text-xs font-bold text-white truncate">${escapeHtml(ch.name)}</span>
         </div>
       `).join('');
+
+      container.innerHTML = eventsHtml + channelsHtml;
     }
 
-    function collectEventSignalsFromForm() {
-      const rows = [...document.querySelectorAll('#eventSignalsList > div')];
-      return rows.map((row, idx) => {
-        const labelEl = row.querySelector('[data-sig-label]');
-        const urlEl = row.querySelector('[data-sig-url]');
-        return { label: (labelEl?.value || '').trim() || `Señal ${idx + 1}`, url: (urlEl?.value || '').trim() };
+    function autoSuggestEndTime(startVal) {
+      const endInput = document.getElementById('inputEventEndTime');
+      if (!startVal || !endInput) return;
+      const [h, m] = startVal.split(':').map(Number);
+      if (isNaN(h) || isNaN(m)) return;
+      const endH = (h + 2) % 24;
+      endInput.value = `${String(endH).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    }
+
+    function populateEventChannelPresets() {
+      const select = document.getElementById('inputEventChannelPreset');
+      select.innerHTML = '<option value="">-- Añadir señal desde un canal guardado --</option>';
+      state.channels.forEach(ch => {
+        const opt = document.createElement('option');
+        opt.value = ch.id;
+        opt.textContent = `${ch.name} (${ch.country || 'TV'})`;
+        select.appendChild(opt);
       });
     }
 
-    function addEventSignalRow(prefill = null) {
-      const current = collectEventSignalsFromForm();
-      current.push(prefill || { label: `Señal ${current.length + 1}`, url: '' });
-      renderEventSignalRows(current);
+    function addEventSignalRow(label = '', url = '') {
+      const container = document.getElementById('eventSignalsList');
+      if (!container) return;
+      const idx = container.children.length + 1;
+      const row = document.createElement('div');
+      row.className = 'event-signal-row grid grid-cols-[1fr_1.4fr_auto] gap-1.5 items-center';
+      row.innerHTML = `
+        <input type="text" class="sig-label bg-[#07090f] border border-white/15 focus:border-[#2f6bff] rounded-xl px-2.5 py-2 text-xs text-white placeholder-gray-500 outline-none" placeholder="Ej: Señal ${idx}" value="${escapeHtml(label)}" />
+        <input type="url" class="sig-url bg-[#07090f] border border-white/15 focus:border-[#2f6bff] rounded-xl px-2.5 py-2 text-xs font-mono text-white placeholder-gray-500 outline-none" placeholder="https://.../stream.m3u8" value="${escapeHtml(url)}" required />
+        <button type="button" onclick="removeEventSignalRow(this)" title="Quitar señal" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-red-500/30 text-red-300 text-xs font-bold flex items-center justify-center">✕</button>
+      `;
+      container.appendChild(row);
     }
 
-    function removeEventSignalRow(index) {
-      const current = collectEventSignalsFromForm();
-      if (current.length <= 1) return;
-      current.splice(index, 1);
-      renderEventSignalRows(current);
+    function removeEventSignalRow(btn) {
+      const container = document.getElementById('eventSignalsList');
+      if (!container) return;
+      if (container.children.length <= 1) {
+        showToast('El evento debe tener al menos 1 señal');
+        return;
+      }
+      btn.closest('.event-signal-row')?.remove();
+    }
+
+    function renderEventSignalRows(signals) {
+      const container = document.getElementById('eventSignalsList');
+      if (!container) return;
+      container.innerHTML = '';
+      const list = Array.isArray(signals) && signals.length ? signals : [{ label: 'Señal 1', url: '' }];
+      list.forEach((sig, idx) => addEventSignalRow(sig.label || `Señal ${idx + 1}`, sig.url || ''));
     }
 
     function applyChannelPresetToEvent(channelId) {
-      const selectEl = document.getElementById('inputEventChannelPreset');
       if (!channelId) return;
       const ch = state.channels.find(c => c.id === channelId);
       if (!ch) return;
-      const current = collectEventSignalsFromForm();
-      const targetEmptyIdx = current.findIndex(s => !s.url);
-      const item = { label: ch.shortName || ch.name, url: ch.url };
-      if (targetEmptyIdx !== -1) current[targetEmptyIdx] = item;
-      else current.push(item);
-      renderEventSignalRows(current);
-      if (selectEl) selectEl.value = '';
-    }
-
-    function autoSuggestEndTime(startTimeStr) {
-      if (!startTimeStr) return;
-      const [h, m] = startTimeStr.split(':').map(Number);
-      if (isNaN(h) || isNaN(m)) return;
-      document.getElementById('inputEventEndTime').value = `${String((h + 2) % 24).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+      const container = document.getElementById('eventSignalsList');
+      const rows = container ? [...container.querySelectorAll('.event-signal-row')] : [];
+      const emptyRow = rows.find(r => !r.querySelector('.sig-url')?.value.trim());
+      if (emptyRow) {
+        emptyRow.querySelector('.sig-label').value = ch.name;
+        emptyRow.querySelector('.sig-url').value = ch.url;
+      } else {
+        addEventSignalRow(ch.name, ch.url);
+      }
+      document.getElementById('inputEventChannelPreset').value = '';
     }
 
     function openAddEventModal() {
       if (!requireCreatorAccess()) return;
-      populateEventChannelPresets();
-      const now = new Date();
       document.getElementById('eventModalTitle').textContent = 'Agregar Partido / Evento';
       document.getElementById('editEventId').value = '';
-      document.getElementById('inputEventTeam1').value = '';
-      document.getElementById('inputEventTeam2').value = '';
-      document.getElementById('inputEventLogo1').value = '';
-      document.getElementById('inputEventLogo2').value = '';
-      document.getElementById('inputEventScore').value = '';
+      document.getElementById('eventForm').reset();
       document.getElementById('inputEventCompetition').value = 'Liga BetPlay';
       document.getElementById('inputEventDate').value = getTodayDateStr();
-      document.getElementById('inputEventStartTime').value = formatTimeHHMM(now);
-      document.getElementById('inputEventEndTime').value = formatTimeHHMM(new Date(now.getTime() + 2 * 60 * 60 * 1000));
+      const now = new Date();
+      const startStr = formatTimeHHMM(now);
+      document.getElementById('inputEventStartTime').value = startStr;
+      autoSuggestEndTime(startStr);
+      populateEventChannelPresets();
       renderEventSignalRows([{ label: 'Señal 1', url: '' }]);
-      document.getElementById('inputEventChannelLabel').value = '';
       document.getElementById('eventModal').classList.remove('hidden');
-      setTimeout(() => document.getElementById('inputEventTeam1').focus(), 50);
     }
 
-    function openEditEventModal(eventId) {
+    function openEditEventModal(eventId, event) {
+      if (event) event.stopPropagation();
       if (!requireCreatorAccess()) return;
       const ev = state.events.find(e => e.id === eventId);
       if (!ev) return;
-      populateEventChannelPresets();
       const teams = parseTeamsFromEvent(ev);
-      const signals = normalizeEventSignals(ev);
       document.getElementById('eventModalTitle').textContent = 'Editar Partido / Evento';
       document.getElementById('editEventId').value = ev.id;
       document.getElementById('inputEventTeam1').value = teams.team1;
+      document.getElementById('inputEventLogo1').value = teams.logo1 || '';
       document.getElementById('inputEventTeam2').value = teams.team2;
-      document.getElementById('inputEventLogo1').value = teams.logo1;
-      document.getElementById('inputEventLogo2').value = teams.logo2;
-      document.getElementById('inputEventScore').value = ev.score || '';
+      document.getElementById('inputEventLogo2').value = teams.logo2 || '';
       document.getElementById('inputEventCompetition').value = ev.competition || '';
+      document.getElementById('inputEventScore').value = ev.score || '';
       document.getElementById('inputEventDate').value = ev.date || getTodayDateStr();
       document.getElementById('inputEventStartTime').value = ev.startTime || ev.time || '20:00';
       document.getElementById('inputEventEndTime').value = ev.endTime || '22:00';
-      renderEventSignalRows(signals.length ? signals : [{ label: 'Señal 1', url: ev.url || '' }]);
       document.getElementById('inputEventChannelLabel').value = ev.channelLabel || '';
+      populateEventChannelPresets();
+      renderEventSignalRows(normalizeEventSignals(ev));
       document.getElementById('eventModal').classList.remove('hidden');
     }
 
@@ -2536,92 +2897,80 @@
     function handleEventFormSubmit(e) {
       e.preventDefault();
       if (!requireCreatorAccess()) return;
-      const id = document.getElementById('editEventId').value;
+      const editId = document.getElementById('editEventId').value;
       const team1 = document.getElementById('inputEventTeam1').value.trim();
       const team2 = document.getElementById('inputEventTeam2').value.trim();
       const logo1 = document.getElementById('inputEventLogo1').value.trim();
       const logo2 = document.getElementById('inputEventLogo2').value.trim();
-      const score = document.getElementById('inputEventScore').value.trim();
       const competition = document.getElementById('inputEventCompetition').value.trim() || 'Deportes en Vivo';
+      const score = document.getElementById('inputEventScore').value.trim();
       const date = document.getElementById('inputEventDate').value || getTodayDateStr();
-      const startTime = document.getElementById('inputEventStartTime').value;
-      const endTime = document.getElementById('inputEventEndTime').value;
-      const rawSignals = collectEventSignalsFromForm();
-      const validSignals = rawSignals.filter(s => /^https?:\/\//i.test(s.url));
-      const customLabel = document.getElementById('inputEventChannelLabel').value.trim();
-      const channelLabel = customLabel || validSignals.map(s => s.label).join(' • ') || 'Señal HD';
-      const url = validSignals[0]?.url || '';
-      const title = `${team1} vs ${team2}`;
-      if (!team1 || !team2 || !validSignals.length || !url || !startTime || !endTime) {
-        showToast('Agrega al menos una señal con URL válida (http/https)');
+      const startTime = document.getElementById('inputEventStartTime').value || '20:00';
+      const endTime = document.getElementById('inputEventEndTime').value || '22:00';
+
+      const signalRows = [...document.querySelectorAll('#eventSignalsList .event-signal-row')];
+      const signals = signalRows.map((row, idx) => {
+        const label = row.querySelector('.sig-label')?.value.trim() || `Señal ${idx + 1}`;
+        const url = row.querySelector('.sig-url')?.value.trim() || '';
+        return { label, url };
+      }).filter(s => /^https?:\/\//i.test(s.url));
+
+      if (!team1 || !team2 || !signals.length) {
+        showToast('Completa ambos equipos y al menos una señal válida');
         return;
       }
 
-      if (id) {
-        const idx = state.events.findIndex(ev => ev.id === id);
+      const customLabel = document.getElementById('inputEventChannelLabel').value.trim();
+      const channelLabel = customLabel || signals.map(s => s.label).join(' • ');
+      const title = `${team1} vs ${team2}`;
+      const primaryUrl = signals[0].url;
+
+      if (editId) {
+        const idx = state.events.findIndex(item => item.id === editId);
         if (idx !== -1) {
-          state.events[idx] = { ...state.events[idx], team1, team2, logo1, logo2, score, status: null, title, competition, date, startTime, endTime, signals: validSignals, url, channelLabel };
-          state.lastStatusSnapshot[id] = getComputedEventStatus(state.events[idx]);
-          saveEvents();
-          closeEventModal();
-          if (state.activeEventId === id) playEvent(id, 0); else renderEventsTab();
+          state.events[idx] = { ...state.events[idx], team1, team2, logo1, logo2, score, title, competition, date, startTime, endTime, channelLabel, signals, url: primaryUrl };
+          state.lastStatusSnapshot[editId] = getComputedEventStatus(state.events[idx]);
           showToast('Partido actualizado');
         }
       } else {
-        const newEvent = { id: 'ev-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), team1, team2, logo1, logo2, score, status: null, title, competition, date, startTime, endTime, signals: validSignals, url, channelLabel };
-        state.lastStatusSnapshot[newEvent.id] = getComputedEventStatus(newEvent);
-        state.events.unshift(newEvent);
-        saveEvents();
-        closeEventModal();
-        switchBottomNav('eventos');
-        renderEventsTab();
-        runEventAutomationTick();
+        const newEv = { id: 'ev-' + Date.now(), team1, team2, logo1, logo2, score, title, competition, date, startTime, endTime, channelLabel, signals, url: primaryUrl };
+        state.events.unshift(newEv);
+        state.lastStatusSnapshot[newEv.id] = getComputedEventStatus(newEv);
         showToast('Partido agregado');
       }
+
+      saveEvents();
+      closeEventModal();
+      renderEventsTab();
     }
 
-    function requestDeleteEvent(eventId) {
+    function confirmDeleteEvent(eventId, event) {
+      if (event) event.stopPropagation();
       if (!requireCreatorAccess()) return;
       const ev = state.events.find(e => e.id === eventId);
       if (!ev) return;
-      openConfirm(`¿Eliminar partido "${ev.title}"?`, 'Este partido se eliminará de la agenda.', () => {
+      openConfirmModal('Eliminar partido', `¿Deseas eliminar "${ev.title}" de la agenda?`, () => {
         state.events = state.events.filter(e => e.id !== eventId);
         delete state.lastStatusSnapshot[eventId];
         saveEvents();
-        if (state.activeEventId === eventId) { state.activeEventId = null; const ch = getActiveChannel(); if (ch) playChannel(ch.id); }
-        else renderEventsTab();
+        renderEventsTab();
         showToast('Partido eliminado');
       });
     }
-
-    function toggleFavorite(channelId) {
-      if (state.favorites.includes(channelId)) { state.favorites = state.favorites.filter(id => id !== channelId); showToast('Quitado de favoritos'); }
-      else { state.favorites.push(channelId); showToast('Guardado en favoritos'); }
-      saveFavorites();
-      renderFavoritesSection();
-      renderFeaturedCarousel(getFilteredChannels());
-      renderAllChannelsGrid(getFilteredChannels());
-      renderFullscreenChannelsDrawer(getFilteredChannels());
-    }
-
-    function handleCountryChange(country) { state.selectedCountry = country; state.focusedIndex = 0; renderAll(); }
 
     function openAddChannelModal() {
       if (!requireCreatorAccess()) return;
       document.getElementById('channelModalTitle').textContent = 'Agregar Nuevo Canal';
       document.getElementById('editChannelId').value = '';
-      document.getElementById('inputChannelName').value = '';
-      document.getElementById('inputChannelUrl').value = '';
-      document.getElementById('inputChannelCountry').value = state.selectedCountry === 'Todos' ? 'Latinoamérica' : state.selectedCountry;
+      document.getElementById('channelForm').reset();
       document.getElementById('inputChannelCategory').value = 'Deportes';
-      document.getElementById('inputChannelLogo').value = '';
       document.getElementById('channelModal').classList.remove('hidden');
-      setTimeout(() => document.getElementById('inputChannelName').focus(), 50);
     }
 
-    function openEditChannelModal(id) {
+    function openEditChannelModal(channelId, event) {
+      if (event) event.stopPropagation();
       if (!requireCreatorAccess()) return;
-      const ch = state.channels.find(c => c.id === id);
+      const ch = state.channels.find(c => c.id === channelId);
       if (!ch) return;
       document.getElementById('channelModalTitle').textContent = 'Editar Canal';
       document.getElementById('editChannelId').value = ch.id;
@@ -2638,7 +2987,7 @@
     function handleChannelFormSubmit(e) {
       e.preventDefault();
       if (!requireCreatorAccess()) return;
-      const id = document.getElementById('editChannelId').value;
+      const editId = document.getElementById('editChannelId').value;
       const name = document.getElementById('inputChannelName').value.trim();
       const url = document.getElementById('inputChannelUrl').value.trim();
       const country = document.getElementById('inputChannelCountry').value;
@@ -2646,38 +2995,38 @@
       const logo = document.getElementById('inputChannelLogo').value.trim();
       if (!name || !url) return;
 
-      if (id) {
-        const idx = state.channels.findIndex(c => c.id === id);
+      if (editId) {
+        const idx = state.channels.findIndex(c => c.id === editId);
         if (idx !== -1) {
-          state.channels[idx] = { ...state.channels[idx], name, shortName: name.split('·')[0].trim(), url, country, category, logo, estado: 'en vivo', en_vivo: true };
+          state.channels[idx] = { ...state.channels[idx], name, shortName: name, url, country, category, logo, estado: 'en vivo', en_vivo: true };
+          state.channels = sortChannelsList(state.channels);
           saveChannels();
-          closeChannelModal();
-          if (state.activeChannelId === id && !state.activeEventId) playChannel(id); else renderAll();
+          renderAll();
+          if (state.activeChannelId === editId) playChannel(editId);
           showToast('Canal actualizado');
         }
       } else {
-        const newCh = { id: 'ch-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), name, shortName: name.split('·')[0].trim(), country, category, estado: 'en vivo', en_vivo: true, url, logo, featured: true };
-        state.channels.push(newCh);
-        state.selectedCountry = 'Todos';
-        document.getElementById('countrySelect').value = 'Todos';
+        const newCh = { id: 'custom-' + Date.now(), name, shortName: name, url, country, category, estado: 'en vivo', en_vivo: true, logo, brandStyle: '', featured: true };
+        state.channels.unshift(newCh);
+        state.channels = sortChannelsList(state.channels);
         saveChannels();
-        closeChannelModal();
         playChannel(newCh.id);
-        showToast('Canal agregado');
+        showToast(`Canal "${name}" agregado`);
       }
+      closeChannelModal();
     }
 
-    function requestDeleteChannel(id) {
+    function confirmDeleteChannel(channelId, event) {
+      if (event) event.stopPropagation();
       if (!requireCreatorAccess()) return;
-      const ch = state.channels.find(c => c.id === id);
+      const ch = state.channels.find(c => c.id === channelId);
       if (!ch) return;
-      openConfirm(`¿Eliminar "${ch.name}"?`, 'Este canal se eliminará de la lista guardada.', () => {
-        if (state.channels.length <= 1) { showToast('Debe quedar al menos un canal'); return; }
-        const idx = state.channels.findIndex(c => c.id === id);
-        state.channels = state.channels.filter(c => c.id !== id);
-        state.favorites = state.favorites.filter(favId => favId !== id);
-        saveChannels(); saveFavorites();
-        if (state.activeChannelId === id) playChannel(state.channels[Math.min(idx, state.channels.length - 1)].id);
+      openConfirmModal('Eliminar canal', `¿Eliminar "${ch.name}" de tu lista?`, () => {
+        state.channels = state.channels.filter(c => c.id !== channelId);
+        state.favorites = state.favorites.filter(id => id !== channelId);
+        saveChannels();
+        saveFavorites();
+        if (state.activeChannelId === channelId && state.channels.length) playChannel(state.channels[0].id);
         else renderAll();
         showToast('Canal eliminado');
       });
@@ -2685,445 +3034,321 @@
 
     function confirmResetChannels() {
       if (!requireCreatorAccess()) return;
-      openConfirm('¿Restaurar los 77 canales predeterminados?', 'Se cargará nuevamente el catálogo completo de canales.', () => {
+      openConfirmModal('Restaurar lista predeterminada', 'Se restaurarán los canales y eventos iniciales.', () => {
         state.channels = [...DEFAULT_CHANNELS];
         state.favorites = [];
-        state.channelQuickSearch = '';
-        const quickSearchEl = document.getElementById('channelsQuickSearch');
-        if (quickSearchEl) quickSearchEl.value = '';
-        state.selectedCountry = 'Todos';
-        document.getElementById('countrySelect').value = 'Todos';
-        saveChannels(); saveFavorites();
+        state.events = buildDefaultEvents();
+        saveChannels();
+        saveFavorites();
+        saveEvents();
         playChannel(state.channels[0].id);
-        showToast('77 canales restaurados');
+        renderEventsTab();
+        showToast('Lista predeterminada restaurada');
       });
     }
 
     function openM3uModal() {
       if (!requireCreatorAccess()) return;
       document.getElementById('m3uModal').classList.remove('hidden');
-      setTimeout(() => document.getElementById('inputM3uUrl').focus(), 50);
     }
     function closeM3uModal() { document.getElementById('m3uModal').classList.add('hidden'); }
 
-    function parseM3U(text) {
-      const lines = text.split(/\r?\n/);
-      const items = [];
-      let meta = null;
-      for (const raw of lines) {
-        const line = raw.trim();
-        if (!line) continue;
-        if (line.startsWith('#EXTINF:')) {
-          const groupMatch = line.match(/group-title="([^"]*)"/i);
-          const logoMatch = line.match(/tvg-logo="([^"]*)"/i);
-          const comma = line.lastIndexOf(',');
-          const name = comma !== -1 ? line.slice(comma + 1).trim() : 'Canal M3U';
-          meta = { name: name || 'Canal M3U', category: groupMatch && groupMatch[1] ? groupMatch[1].trim() : 'IPTV', logo: logoMatch && logoMatch[1] ? logoMatch[1].trim() : '' };
-        } else if (!line.startsWith('#')) {
-          try {
-            const parsedUrl = new URL(line);
-            if (!['http:', 'https:'].includes(parsedUrl.protocol)) { meta = null; continue; }
-            const name = meta ? meta.name : `Canal ${items.length + 1}`;
-            let logo = meta ? meta.logo : '';
-            if (logo) {
-              try { if (!['http:', 'https:'].includes(new URL(logo).protocol)) logo = ''; }
-              catch (_e) { logo = ''; }
-            }
-            items.push({ id: 'm3u-' + Date.now() + '-' + items.length, name, shortName: name.slice(0, 14), country: 'Colombia', category: meta ? meta.category : 'IPTV', estado: 'en vivo', en_vivo: true, logo, url: parsedUrl.href, featured: false });
-          } catch (_e) {}
-          meta = null;
-        }
-      }
-      return items;
-    }
-
-    function normalizeStreamUrl(value) {
-      try {
-        const url = new URL(String(value || '').trim());
-        url.hash = '';
-        return url.href.replace(/\/$/, '');
-      } catch (_e) { return String(value || '').trim(); }
-    }
-
     async function handleFetchM3u() {
+      if (!requireCreatorAccess()) return;
       const url = document.getElementById('inputM3uUrl').value.trim();
-      const status = document.getElementById('m3uStatus');
-      if (!url) { showToast('Ingresa una URL de lista .m3u'); return; }
-      status.textContent = 'Descargando lista...';
+      const statusEl = document.getElementById('m3uStatus');
+      if (!url) return;
+      statusEl.textContent = 'Descargando lista...';
       try {
         const res = await fetch(url);
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const text = await res.text();
-        document.getElementById('inputM3uText').value = text;
-        status.textContent = `${parseM3U(text).length} canales detectados.`;
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        document.getElementById('inputM3uText').value = await res.text();
+        statusEl.textContent = 'Lista cargada. Pulsa Importar.';
       } catch (_e) {
-        status.textContent = 'No se pudo descargar (CORS). Pega el texto M3U manualmente.';
+        statusEl.textContent = 'Bloqueado por CORS. Pega el texto M3U abajo.';
       }
+    }
+
+    function parseM3uContent(rawText) {
+      const lines = rawText.split(/\r?\n/);
+      const parsed = [];
+      let currentMeta = null;
+      for (let line of lines) {
+        line = line.trim();
+        if (!line) continue;
+        if (line.startsWith('#EXTINF:')) {
+          const commaIndex = line.indexOf(',');
+          const name = commaIndex !== -1 ? line.slice(commaIndex + 1).trim() : 'Canal IPTV';
+          const logoMatch = line.match(/tvg-logo="([^"]*)"/i);
+          const groupMatch = line.match(/group-title="([^"]*)"/i);
+          currentMeta = { name: name || 'Canal IPTV', logo: logoMatch ? logoMatch[1] : '', country: groupMatch && groupMatch[1] ? groupMatch[1] : 'Latinoamérica' };
+        } else if (!line.startsWith('#') && /^https?:\/\//i.test(line)) {
+          parsed.push({
+            id: 'm3u-' + Date.now() + '-' + parsed.length,
+            name: currentMeta?.name || `Canal ${parsed.length + 1}`,
+            shortName: currentMeta?.name || `Canal ${parsed.length + 1}`,
+            country: currentMeta?.country || 'Latinoamérica',
+            category: 'Deportes',
+            estado: 'en vivo',
+            en_vivo: true,
+            url: line,
+            logo: currentMeta?.logo || '',
+            brandStyle: '',
+            featured: parsed.length < 4
+          });
+          currentMeta = null;
+        }
+      }
+      return parsed;
     }
 
     function handleImportM3u() {
       if (!requireCreatorAccess()) return;
       const text = document.getElementById('inputM3uText').value.trim();
-      if (!text) { showToast('Pega una lista M3U primero'); return; }
-      const parsed = parseM3U(text);
-      if (!parsed.length) { showToast('No se encontraron URLs válidas'); return; }
-      const existing = new Set(state.channels.map(c => normalizeStreamUrl(c.url)));
-      const added = parsed.filter(c => {
-        const key = normalizeStreamUrl(c.url);
-        if (existing.has(key)) return false;
-        existing.add(key);
-        return true;
-      });
-      if (!added.length) { showToast('Todos los canales ya estaban agregados'); closeM3uModal(); return; }
-      state.channels.push(...added);
+      if (!text) return;
+      const imported = parseM3uContent(text);
+      if (!imported.length) { showToast('No se hallaron enlaces válidos'); return; }
+      state.channels = sortChannelsList([...imported, ...state.channels]);
       saveChannels();
       closeM3uModal();
-      document.getElementById('inputM3uText').value = '';
-      document.getElementById('inputM3uUrl').value = '';
-      renderAll();
-      showToast(`${added.length} canales importados; se omitieron ${parsed.length - added.length} duplicados`);
+      playChannel(imported[0].id);
+      showToast(`${imported.length} canales importados`);
     }
 
     function exportBackup() {
-      const backup = { format: 'junior-play-backup', version: 1, exportedAt: new Date().toISOString(), channels: state.channels, favorites: state.favorites, events: state.events };
-      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      link.download = `junior-play-backup-${getTodayDateStr()}.json`;
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-      showToast('Copia de seguridad exportada');
+      if (!requireCreatorAccess()) return;
+      const payload = { version: 1, exportedAt: new Date().toISOString(), channels: state.channels, favorites: state.favorites, events: state.events };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `junior-play-respaldo-${getTodayDateStr()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Copia de seguridad descargada');
     }
 
-    async function importBackupFile(input) {
-      const file = input.files && input.files[0];
-      input.value = '';
+    function importBackupFile(input) {
+      if (!requireCreatorAccess()) return;
+      const file = input.files?.[0];
       if (!file) return;
-      try {
-        const backup = JSON.parse(await file.text());
-        const validChannels = Array.isArray(backup.channels) && backup.channels.length > 0 && backup.channels.every(c => c && c.id && c.name);
-        const validEvents = Array.isArray(backup.events) && backup.events.every(e => e && e.id && e.team1 && e.team2 && (typeof e.url === 'string' || Array.isArray(e.signals)));
-        if (backup.format !== 'junior-play-backup' || !validChannels || !validEvents || !Array.isArray(backup.favorites)) throw new Error('Formato inválido');
-        openConfirm('¿Restaurar esta copia?', 'Se reemplazarán canales, favoritos y eventos actuales. Esta acción no se puede deshacer.', () => {
-          state.channels = backup.channels;
-          state.favorites = backup.favorites.filter(id => state.channels.some(c => c.id === id));
-          state.events = backup.events.filter(ev => Date.now() < getEventTimestamps(ev).expireMs);
-          state.lastStatusSnapshot = {};
-          state.events.forEach(ev => { state.lastStatusSnapshot[ev.id] = getComputedEventStatus(ev); });
-          state.activeEventId = null;
-          state.activeChannelId = state.channels[0]?.id || null;
-          saveChannels(); saveFavorites(); saveEvents();
-          if (state.activeChannelId) playChannel(state.activeChannelId); else renderAll();
-          showToast('Copia restaurada');
-        });
-      } catch (_e) { showToast('No se pudo leer la copia; el archivo no es válido'); }
-    }
-
-    function switchBottomNav(viewName) {
-      ['canales', 'eventos', 'buscar', 'perfil'].forEach(v => document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName));
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        const active = btn.dataset.nav === viewName;
-        btn.classList.toggle('text-white', active);
-        btn.classList.toggle('text-gray-400', !active);
-        const span = btn.querySelector('span');
-        span.classList.toggle('font-bold', active);
-        span.classList.toggle('font-medium', !active);
-      });
-      updateTopPlayerOffset();
-      if (viewName === 'eventos') renderEventsTab();
-      else if (viewName === 'buscar') { handleSearch(document.getElementById('searchInput').value); setTimeout(() => document.getElementById('searchInput').focus(), 50); }
-      const activeNavBtn = document.querySelector(`.nav-btn[data-nav="${viewName}"]`);
-      if (activeNavBtn && viewName !== 'buscar') focusRemoteElement(activeNavBtn);
-    }
-
-    function handleSearch(query) {
-      const q = query.trim().toLowerCase();
-      const box = document.getElementById('searchResultsContainer');
-      const filteredChannels = !q ? state.channels : state.channels.filter(c => c.name.toLowerCase().includes(q) || (c.country || '').toLowerCase().includes(q) || (c.category || '').toLowerCase().includes(q) || String(c.catalogId || '') === q);
-      const filteredEvents = !q ? [] : state.events.filter(ev => {
-        const teams = parseTeamsFromEvent(ev);
-        return ev.title.toLowerCase().includes(q) || teams.team1.toLowerCase().includes(q) || teams.team2.toLowerCase().includes(q) || (ev.competition || '').toLowerCase().includes(q);
-      });
-
-      if (!filteredChannels.length && !filteredEvents.length) {
-        box.innerHTML = `<p class="col-span-2 text-xs text-gray-400 text-center py-6">Sin resultados para "${escapeHtml(query)}".</p>`;
-        return;
-      }
-
-      const eventsHtml = filteredEvents.map(ev => {
-        const st = getComputedEventStatus(ev);
-        const teams = parseTeamsFromEvent(ev);
-        const stLabel = getEventStatusMeta(st).label;
-        return `<div onclick="playEvent('${escapeHtml(ev.id)}', 0); switchBottomNav('eventos');" class="col-span-2 match-card-bg rounded-2xl p-3 flex items-center justify-between gap-2 cursor-pointer"><div class="min-w-0"><span class="text-[10px] font-black text-sky-400 uppercase">${stLabel} • ${escapeHtml(ev.competition || '')}</span><p class="text-xs font-extrabold text-white truncate">${escapeHtml(teams.team1)} vs ${escapeHtml(teams.team2)}</p></div><span class="px-2.5 py-1 rounded-lg bg-[#2f6bff] text-white text-[10px] font-bold shrink-0">${st === 'finalizado' ? 'Ver ficha' : 'Ver'}</span></div>`;
-      }).join('');
-
-      const channelsHtml = filteredChannels.map(ch => `<div onclick="playChannel('${escapeHtml(ch.id)}'); switchBottomNav('canales');" style="display:flex;flex-direction:column;gap:6px;cursor:pointer;"><div class="jp-logo-box" style="height:88px;width:100%;">${renderCardLogoInner(ch)}</div><div style="display:flex;align-items:center;justify-content:space-between;gap:4px;"><span style="font-size:12px;font-weight:700;color:#ffffff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(ch.name)}</span>${renderStarButton(ch.id)}</div></div>`).join('');
-
-      box.innerHTML = eventsHtml + channelsHtml;
-    }
-
-    let playerControlsTimeout = null;
-    function hidePlayerControls() {
-      const controls = document.getElementById('playerControls');
-      if (!controls) return;
-      if (controls.contains(document.activeElement)) document.activeElement.blur();
-      controls.classList.add('opacity-0', 'invisible', 'pointer-events-none');
-      controls.classList.remove('opacity-100', 'visible', 'pointer-events-auto');
-      controls.setAttribute('aria-hidden', 'true');
-      controls.inert = true;
-    }
-
-    function showPlayerControls() {
-      const controls = document.getElementById('playerControls');
-      if (!controls) return;
-      controls.classList.remove('opacity-0', 'invisible', 'pointer-events-none');
-      controls.classList.add('opacity-100', 'visible', 'pointer-events-auto');
-      controls.setAttribute('aria-hidden', 'false');
-      controls.inert = false;
-      clearTimeout(playerControlsTimeout);
-      playerControlsTimeout = setTimeout(hidePlayerControls, 3000);
-    }
-
-    function togglePlayPause() {
-      if (state.isEmbedActive) {
-        showToast('Usa los controles del reproductor embebido');
-        return;
-      }
-      if (dom.video.paused) {
-        dom.video.play();
-        if (state.mpegtsInstance && typeof state.mpegtsInstance.play === 'function') {
-          try { state.mpegtsInstance.play(); } catch (_e) {}
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || ''));
+          if (!Array.isArray(parsed.channels) || !parsed.channels.length) throw new Error('Archivo inválido');
+          state.channels = sortChannelsList(parsed.channels);
+          state.favorites = Array.isArray(parsed.favorites) ? parsed.favorites : [];
+          if (Array.isArray(parsed.events)) state.events = parsed.events;
+          saveChannels();
+          saveFavorites();
+          saveEvents();
+          renderAll();
+          renderEventsTab();
+          showToast('Copia de seguridad restaurada');
+        } catch (_e) {
+          showToast('No se pudo leer el archivo de respaldo');
+        } finally {
+          input.value = '';
         }
-      } else {
-        dom.video.pause();
-        if (state.mpegtsInstance && typeof state.mpegtsInstance.pause === 'function') {
-          try { state.mpegtsInstance.pause(); } catch (_e) {}
-        }
-      }
-      updatePlayPauseIcon();
-    }
-    function updatePlayPauseIcon() { dom.iconPause.classList.toggle('hidden', dom.video.paused); dom.iconPlay.classList.toggle('hidden', !dom.video.paused); }
-    function toggleMute() {
-      if (state.isEmbedActive) {
-        showToast('Usa el control de audio dentro del reproductor embebido');
-        return;
-      }
-      dom.video.muted = !dom.video.muted;
-      updateMuteIcon();
-      showToast(dom.video.muted ? 'Audio silenciado' : 'Audio activado');
-    }
-    function updateMuteIcon() { const muted = dom.video.muted || dom.video.volume === 0; dom.iconVolOff.classList.toggle('hidden', !muted); dom.iconVolOn.classList.toggle('hidden', muted); }
-    function handleVolumeChange(val) { const num = parseFloat(val); dom.video.volume = num; dom.video.muted = num === 0; updateMuteIcon(); }
-    function handleQualityChange(val) { if (state.hlsInstance) state.hlsInstance.currentLevel = parseInt(val, 10); showToast('Calidad de video actualizada'); }
-
-    async function lockLandscapeOrientation() {
-      try { if (screen.orientation && typeof screen.orientation.lock === 'function') await screen.orientation.lock('landscape'); } catch (_e) {}
+      };
+      reader.readAsText(file);
     }
 
-    function unlockOrientation() {
-      try { if (screen.orientation && typeof screen.orientation.unlock === 'function') screen.orientation.unlock(); } catch (_e) {}
+    function openConfirmModal(title, desc, callback) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmDesc').textContent = desc;
+      state.confirmCallback = callback;
+      document.getElementById('confirmModal').classList.remove('hidden');
     }
-
-    function syncFullscreenState() {
-      const box = document.getElementById('activePlayerSection');
-      const fsElement = document.fullscreenElement || document.webkitFullscreenElement || null;
-      const active = Boolean(fsElement && box && (fsElement === box || box.contains(fsElement)));
-      state.isFullscreen = active;
-
-      if (box) box.classList.toggle('is-fullscreen-active', active);
-      if (dom.fsChannelsTrigger) dom.fsChannelsTrigger.classList.toggle('hidden', !active);
-
-      if (!active) {
-        closeFullscreenChannelsDrawer();
-        unlockOrientation();
-      } else {
-        renderFullscreenChannelsDrawer(getFilteredChannels());
-        showPlayerControls();
-      }
-      updateTopPlayerOffset();
-    }
-
-    async function toggleFullscreen() {
-      const box = document.getElementById('activePlayerSection');
-      const fsElement = document.fullscreenElement || document.webkitFullscreenElement || null;
-
-      if (!fsElement) {
-        const requestFn = box.requestFullscreen || box.webkitRequestFullscreen || dom.video.webkitEnterFullscreen;
-        if (requestFn) {
-          try { const res = requestFn.call(box); if (res && typeof res.then === 'function') await res; } catch (_e) {}
-        }
-        await lockLandscapeOrientation();
-        syncFullscreenState();
-      } else {
-        closeFullscreenChannelsDrawer();
-        const exitFn = document.exitFullscreen || document.webkitExitFullscreen;
-        if (exitFn) {
-          try { const res = exitFn.call(document); if (res && typeof res.then === 'function') await res; } catch (_e) {}
-        }
-        unlockOrientation();
-        syncFullscreenState();
-      }
-    }
-
-    function togglePlayerCollapse() {
-      const full = document.getElementById('activePlayerSection');
-      const mini = document.getElementById('collapsedPlayerBar');
-      const isHidden = full.classList.contains('hidden');
-      full.classList.toggle('hidden', !isHidden);
-      mini.classList.toggle('hidden', isHidden);
-      updateTopPlayerOffset();
-    }
-
-    function openConfirm(title, desc, cb) { document.getElementById('confirmTitle').textContent = title; document.getElementById('confirmDesc').textContent = desc; state.confirmCallback = cb; document.getElementById('confirmModal').classList.remove('hidden'); }
     function closeConfirmModal() { document.getElementById('confirmModal').classList.add('hidden'); state.confirmCallback = null; }
-    function acceptConfirmModal() { if (typeof state.confirmCallback === 'function') state.confirmCallback(); closeConfirmModal(); }
+    function acceptConfirmModal() { const cb = state.confirmCallback; closeConfirmModal(); if (cb) cb(); }
 
-    let toastTimeout = null;
-    function showToast(msg) { const box = document.getElementById('toastBox'); document.getElementById('toastMsg').textContent = msg; box.classList.remove('hidden'); clearTimeout(toastTimeout); toastTimeout = setTimeout(() => box.classList.add('hidden'), 2600); }
-    function escapeHtml(str) { return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastMsg').textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 2600);
+    }
+
+    const REMOTE_FOCUS_SELECTOR = 'button:not([disabled]):not(.hidden), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"], .channel-card';
+
+    function isElementVisibleForRemote(el) {
+      if (!el || el.closest('.hidden') || el.closest('[inert]') || el.closest('[aria-hidden="true"]')) return false;
+      const style = window.getComputedStyle(el);
+      if (style.display === 'none' || style.visibility === 'hidden') return false;
+      const rect = el.getBoundingClientRect();
+      return rect.width > 0 && rect.height > 0;
+    }
 
     function getRemoteFocusableElements() {
-      const modal = [...document.querySelectorAll('#eventModal, #channelModal, #m3uModal, #confirmModal')]
-        .find(el => !el.classList.contains('hidden'));
-      const root = modal || document;
-      return [...root.querySelectorAll('button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [role="button"][tabindex="0"]')]
-        .filter(el => {
-          const rect = el.getBoundingClientRect();
-          const style = getComputedStyle(el);
-          return rect.width > 0 && rect.height > 0 && style.visibility !== 'hidden' && style.display !== 'none' && !el.closest('[inert]') && !el.closest('[aria-hidden="true"]');
-        });
+      const openModal = ['eventModal', 'channelModal', 'm3uModal', 'confirmModal']
+        .map(id => document.getElementById(id))
+        .find(m => m && !m.classList.contains('hidden'));
+      const root = openModal || document.getElementById('app') || document.body;
+      return [...root.querySelectorAll(REMOTE_FOCUS_SELECTOR)].filter(isElementVisibleForRemote);
     }
 
-    function focusRemoteElement(element) {
-      if (!element) return;
+    function focusRemoteElement(el) {
+      if (!el) return;
       document.querySelectorAll('.remote-focused').forEach(node => node.classList.remove('remote-focused'));
-      element.classList.add('remote-focused');
-      try { element.focus({ preventScroll: true }); } catch (_e) { try { element.focus(); } catch (_e2) {} }
-      try { element.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (_e) {}
+      el.classList.add('remote-focused');
+      el.focus({ preventScroll: false });
+      try { el.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' }); } catch (_e) {}
     }
 
-    function moveRemoteFocus(direction) {
-      const items = getRemoteFocusableElements();
-      if (!items.length) return;
-      const current = document.activeElement;
-      if (!items.includes(current)) {
-        const start = direction === 'ArrowUp' || direction === 'ArrowLeft' ? items[items.length - 1] : items[0];
-        focusRemoteElement(start);
-        return;
-      }
-      const from = current.getBoundingClientRect();
-      const cx = from.left + from.width / 2;
-      const cy = from.top + from.height / 2;
+    function findDirectionalTarget(current, items, dir) {
+      if (!items.length) return null;
+      if (!current || !items.includes(current)) return items[0];
+      const curRect = current.getBoundingClientRect();
+      const cx = curRect.left + curRect.width / 2;
+      const cy = curRect.top + curRect.height / 2;
+
       let best = null;
       let bestScore = Infinity;
-      items.forEach(item => {
-        if (item === current) return;
-        const rect = item.getBoundingClientRect();
-        const dx = rect.left + rect.width / 2 - cx;
-        const dy = rect.top + rect.height / 2 - cy;
-        const primary = direction === 'ArrowRight' ? dx : direction === 'ArrowLeft' ? -dx : direction === 'ArrowDown' ? dy : -dy;
-        if (primary <= 2) return;
-        const cross = direction === 'ArrowRight' || direction === 'ArrowLeft' ? Math.abs(dy) : Math.abs(dx);
-        const score = primary + cross * 2.5;
-        if (score < bestScore) { best = item; bestScore = score; }
-      });
-      if (best) focusRemoteElement(best);
+
+      for (const el of items) {
+        if (el === current) continue;
+        const r = el.getBoundingClientRect();
+        const tx = r.left + r.width / 2;
+        const ty = r.top + r.height / 2;
+        const dx = tx - cx;
+        const dy = ty - cy;
+
+        if (dir === 'ArrowRight' && dx <= 6) continue;
+        if (dir === 'ArrowLeft' && dx >= -6) continue;
+        if (dir === 'ArrowDown' && dy <= 6) continue;
+        if (dir === 'ArrowUp' && dy >= -6) continue;
+
+        const primary = (dir === 'ArrowLeft' || dir === 'ArrowRight') ? Math.abs(dx) : Math.abs(dy);
+        const secondary = (dir === 'ArrowLeft' || dir === 'ArrowRight') ? Math.abs(dy) : Math.abs(dx);
+        const score = primary + secondary * 2.4;
+        if (score < bestScore) {
+          bestScore = score;
+          best = el;
+        }
+      }
+
+      if (best) return best;
+      const idx = items.indexOf(current);
+      if (dir === 'ArrowRight' || dir === 'ArrowDown') return items[(idx + 1) % items.length];
+      return items[(idx - 1 + items.length) % items.length];
     }
 
-    function handleKeyDown(e) {
-      const keyMap = { 37: 'ArrowLeft', 38: 'ArrowUp', 39: 'ArrowRight', 40: 'ArrowDown', 13: 'Enter', 27: 'Escape', 32: ' ' };
-      const key = e.key || keyMap[e.keyCode];
-      if (!splashDismissed && (key === 'Enter' || key === 'Escape' || key === ' ' || key === 'ArrowDown' || key === 'ArrowRight')) {
-        e.preventDefault();
-        dismissSplashScreen();
-        return;
-      }
-      const tag = document.activeElement?.tagName;
-      const isFormControl = ['INPUT', 'TEXTAREA', 'SELECT'].includes(tag);
-      if (isFormControl) {
-        if (key === 'Escape') { e.preventDefault(); document.activeElement.blur(); }
-        return;
-      }
-      if (key === 'ArrowUp' || key === 'ArrowDown' || key === 'ArrowLeft' || key === 'ArrowRight') {
-        e.preventDefault();
-        moveRemoteFocus(key);
-      } else if (key === 'Enter') {
-        const focused = document.activeElement;
-        if (focused && typeof focused.click === 'function') {
+    function setupRemoteControlNavigation() {
+      document.addEventListener('focusin', (e) => {
+        const target = e.target instanceof Element ? e.target.closest(REMOTE_FOCUS_SELECTOR) : null;
+        if (target) {
+          document.querySelectorAll('.remote-focused').forEach(node => node.classList.remove('remote-focused'));
+          target.classList.add('remote-focused');
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        const splash = document.getElementById('jpSplashScreen');
+        if (splash && !splash.classList.contains('jp-splash-hide')) {
+          if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') {
+            e.preventDefault();
+            dismissSplashScreen();
+          }
+          return;
+        }
+
+        const activeTag = document.activeElement?.tagName;
+        const isTyping = activeTag === 'INPUT' || activeTag === 'TEXTAREA';
+
+        if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) {
+          if (isTyping && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) return;
           e.preventDefault();
-          focused.click();
+          const items = getRemoteFocusableElements();
+          const current = document.activeElement instanceof Element ? document.activeElement.closest(REMOTE_FOCUS_SELECTOR) : null;
+          const next = findDirectionalTarget(current, items, e.key);
+          if (next) focusRemoteElement(next);
+          return;
         }
-      } else if (key === ' ' && !e.target.closest('button, a')) {
-        e.preventDefault(); togglePlayPause();
-      } else if (key === 'm' || key === 'M' || key === 'AudioVolumeMute') {
-        e.preventDefault(); toggleMute();
-      } else if (key === 'f' || key === 'F') {
-        e.preventDefault(); toggleFullscreen();
-      } else if (key === 'MediaPlayPause') {
-        e.preventDefault(); togglePlayPause();
-      } else if (key === 'Escape') {
-        closeFullscreenChannelsDrawer();
-        closeEventModal(); closeChannelModal(); closeM3uModal(); closeConfirmModal();
-      }
-    }
 
-    function enableRemoteFocusOnCards(root = document) {
-      root.querySelectorAll('[onclick]').forEach(el => {
-        if (el.matches('button, a, input, select, textarea') || el.hasAttribute('tabindex')) return;
-        el.tabIndex = 0;
-        el.setAttribute('role', 'button');
+        if (e.key === 'Escape' || e.key === 'Backspace' || e.key === 'GoBack') {
+          if (isTyping) return;
+          const openModal = ['eventModal', 'channelModal', 'm3uModal', 'confirmModal']
+            .map(id => document.getElementById(id))
+            .find(m => m && !m.classList.contains('hidden'));
+          if (openModal) {
+            e.preventDefault();
+            openModal.classList.add('hidden');
+            return;
+          }
+          if (state.isFullscreen) {
+            e.preventDefault();
+            if (dom.fsChannelsOverlay && !dom.fsChannelsOverlay.classList.contains('hidden')) closeFullscreenChannelsDrawer();
+            else toggleFullscreen();
+            return;
+          }
+        }
+
+        if (isTyping || activeTag === 'SELECT') return;
+        if (e.key === ' ' || e.key.toLowerCase() === 'k') { e.preventDefault(); togglePlayPause(); }
+        else if (e.key.toLowerCase() === 'm') toggleMute();
+        else if (e.key.toLowerCase() === 'f') toggleFullscreen();
       });
     }
 
-    const remoteFocusObserver = new MutationObserver(() => enableRemoteFocusOnCards());
-    remoteFocusObserver.observe(document.body, { childList: true, subtree: true });
-    enableRemoteFocusOnCards();
-
-    document.addEventListener('pointerdown', event => {
-      if (event.target.closest('#activePlayerSection')) showPlayerControls();
-    }, { passive: true });
-    document.addEventListener('fullscreenchange', syncFullscreenState);
-    document.addEventListener('webkitfullscreenchange', syncFullscreenState);
-
-    window.addEventListener('DOMContentLoaded', () => {
+    function initApp() {
       try {
-        dom.video.volume = 0.5;
-        dom.video.muted = true;
-        updateMuteIcon();
         loadState();
-        applyCreatorControlsVisibility();
-        document.getElementById('countrySelect').value = state.selectedCountry;
-        renderAll();
-        runEventAutomationTick();
-        syncExternalEvents(false);
-        updateTopPlayerOffset();
-        window.addEventListener('resize', updateTopPlayerOffset);
-        if ('ResizeObserver' in window) {
-          const ro = new ResizeObserver(updateTopPlayerOffset);
-          ro.observe(document.getElementById('activePlayerSection'));
-          ro.observe(document.getElementById('collapsedPlayerBar'));
-          const navEl = document.querySelector('nav[aria-label="Navegación inferior"]');
-          if (navEl) ro.observe(navEl);
-        }
-        setInterval(runEventAutomationTick, 1000);
-        setInterval(() => syncExternalEvents(false), EVENTS_SYNC_INTERVAL_MS);
-        window.addEventListener('keydown', handleKeyDown);
-        const playerSection = document.getElementById('activePlayerSection');
-        ['pointermove', 'pointerdown', 'touchstart'].forEach(eventName => {
-          playerSection.addEventListener(eventName, showPlayerControls, { passive: true });
-        });
-        dom.video.addEventListener('play', updatePlayPauseIcon);
-        dom.video.addEventListener('pause', updatePlayPauseIcon);
-        const initial = getActiveChannel();
-        if (initial) playChannel(initial.id);
-        focusInitialNavOrCard();
       } catch (_e) {
-        renderAll();
+        state.channels = [...DEFAULT_CHANNELS];
+        state.activeChannelId = state.channels[0]?.id || 'ch-1';
       }
 
-      clearTimeout(window.__jpSplashTimer);
-      window.__jpSplashTimer = setTimeout(dismissSplashScreen, SPLASH_DURATION_MS);
-    });
+      applyCreatorControlsVisibility();
+      renderAll();
+      renderEventsTab();
+      updateTopPlayerOffset();
+
+      try {
+        window.addEventListener('resize', updateTopPlayerOffset);
+        dom.video.addEventListener('play', () => updatePlayPauseIcon(false));
+        dom.video.addEventListener('pause', () => updatePlayPauseIcon(true));
+        dom.video.addEventListener('volumechange', updateMuteIcon);
+        const playerBox = document.querySelector('#activePlayerSection .player-video-box');
+        if (playerBox) playerBox.addEventListener('click', togglePlayerControlsVisibility);
+        setupRemoteControlNavigation();
+        runEventAutomationTick();
+        setInterval(runEventAutomationTick, 1000);
+        syncExternalEvents(false);
+        setInterval(() => syncExternalEvents(false), EVENTS_SYNC_INTERVAL_MS);
+      } catch (_e) {}
+
+      try {
+        const initialChannel = getActiveChannel();
+        if (initialChannel) playChannel(initialChannel.id);
+      } catch (_e) {}
+
+      setTimeout(() => {
+        try {
+          if (!splashDismissed) dismissSplashScreen();
+          updateTopPlayerOffset();
+        } catch (_e) {}
+      }, SPLASH_DURATION_MS + 350);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>

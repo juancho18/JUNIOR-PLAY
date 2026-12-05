@@ -1346,7 +1346,6 @@
       return /\.(?:m3u8|ts|m4s|mp4|webm|ogg|ogv|mp3|aac)(?:$|[?#])/i.test(clean);
     }
 
-    const HALFTIME_BREAK_MINUTES = 15;
     const POST_MATCH_DELETE_MS = 30 * 60 * 1000;
 
     function getEventTimestamps(ev) {
@@ -1383,30 +1382,6 @@
       if (nowMs < startMs) return 'proximamente';
       if (explicit === 'envivo' || (nowMs >= startMs && nowMs < endMs)) return 'envivo';
       return explicit || 'proximamente';
-    }
-
-    function getLiveMatchMinute(ev, nowMs = Date.now()) {
-      const { startMs, endMs } = getEventTimestamps(ev);
-      const elapsedMin = Math.max(1, Math.floor((nowMs - startMs) / 60000));
-      const totalDurationMin = Math.max(90, Math.round((endMs - startMs) / 60000));
-      const firstHalfEndMin = Math.min(45, Math.floor(totalDurationMin / 2));
-      const breakEndMin = firstHalfEndMin + HALFTIME_BREAK_MINUTES;
-
-      if (elapsedMin <= firstHalfEndMin) {
-        return `${elapsedMin}'`;
-      }
-      if (elapsedMin < breakEndMin) {
-        const halfTimeStoppage = elapsedMin - firstHalfEndMin;
-        if (halfTimeStoppage <= 5) {
-          return `45+${halfTimeStoppage}'`;
-        }
-        return 'DESCANSO';
-      }
-      const secondHalfMinute = 45 + (elapsedMin - breakEndMin);
-      if (secondHalfMinute > 90) {
-        return `90+${secondHalfMinute - 90}'`;
-      }
-      return `${secondHalfMinute}'`;
     }
 
     function getEventTimerDisplay(ev, status, nowMs = Date.now()) {
@@ -1926,7 +1901,6 @@
           dom.fsLiveEventsList.innerHTML = liveEvents.map(ev => {
             const teams = parseTeamsFromEvent(ev);
             const isPlaying = state.activeEventId === ev.id;
-            const minute = getLiveMatchMinute(ev, nowMs);
             const signals = normalizeEventSignals(ev);
             const signalChips = signals.length > 1
               ? `<div class="flex items-center gap-1 overflow-x-auto no-scrollbar pt-0.5">${signals.map((sig, idx) => {
@@ -1939,7 +1913,7 @@
               <button type="button" onclick="playEvent('${escapeHtml(ev.id)}', ${isPlaying ? state.activeEventSignalIndex : 0})" class="w-[196px] shrink-0 rounded-2xl p-2 flex flex-col gap-1.5 text-left transition ${isPlaying ? 'bg-[#172a5c] ring-2 ring-[#38bdf8]' : 'bg-[#111c3d] hover:bg-[#182754] border border-sky-400/25'}">
                 <div class="flex items-center justify-between gap-1">
                   <span class="text-[9px] font-black uppercase text-sky-300 truncate">${escapeHtml(ev.competition || 'En vivo')}</span>
-                  <span class="px-1.5 py-0.5 rounded bg-[#ff1e56] text-white text-[9px] font-black shrink-0">${escapeHtml(minute)}</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#ff1e56] text-white text-[9px] font-black shrink-0">EN VIVO</span>
                 </div>
                 <div class="flex items-center justify-between gap-1 text-[11px] font-extrabold text-white">
                   <span class="truncate">${escapeHtml(teams.team1)}</span>
@@ -2110,11 +2084,11 @@
         const timer = getEventTimerDisplay(ev, status, nowMs);
         const signals = normalizeEventSignals(ev);
 
-        const rightDetail = isLive
-          ? `<span class="text-[10px] font-mono font-extrabold text-white/95">${escapeHtml(getLiveMatchMinute(ev, nowMs))}</span>`
-          : isUpcoming
-            ? `<span class="text-[10px] font-mono font-bold text-sky-200">${escapeHtml(startStr)}</span>`
-            : `<span class="text-[10px] font-semibold text-slate-400">Culminado</span>`;
+        const rightDetail = isUpcoming
+          ? `<span class="text-[10px] font-mono font-bold text-sky-200">${escapeHtml(startStr)}</span>`
+          : isFinished
+            ? `<span class="text-[10px] font-semibold text-slate-400">Culminado</span>`
+            : '';
 
         const rightPillHtml = `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wide ${meta.badgeClass} inline-flex items-center gap-1.5 shadow-sm shrink-0"><span class="w-1.5 h-1.5 rounded-full ${meta.dotClass}"></span><span>${meta.label}</span>${rightDetail ? `<span>•</span>${rightDetail}` : ''}</span>`;
 

@@ -691,7 +691,7 @@
             <span id="liveClockBadge" class="text-[10px] font-mono font-bold text-sky-300 bg-[#0d1936] border border-sky-400/25 px-2 py-0.5 rounded-lg"></span>
             <span id="eventsSyncBadge" class="text-[10px] font-semibold text-gray-400 bg-[#111522] border border-white/10 px-2 py-0.5 rounded-lg">Respaldo local</span>
           </div>
-          <p class="text-xs text-gray-400">Estados: Próximamente, En vivo y Finalizado al culminar</p>
+          <p class="text-xs text-gray-400">Estados: Próximamente, En vivo y Finalizado (se borra 30 min después de culminar)</p>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
           <button type="button" onclick="syncExternalEvents(true)" title="Sincronizar eventos.json ahora" class="px-2.5 py-2 rounded-xl bg-[#161b2c] hover:bg-[#1f263d] border border-white/15 text-sky-300 text-xs font-bold transition">↻</button>
@@ -1323,6 +1323,9 @@
       return /\.(?:m3u8|ts|m4s|mp4|webm|ogg|ogv|mp3|aac)(?:$|[?#])/i.test(clean);
     }
 
+    const HALFTIME_BREAK_MINUTES = 15;
+    const POST_MATCH_DELETE_MS = 30 * 60 * 1000;
+
     function getEventTimestamps(ev) {
       const dateStr = ev.date || getTodayDateStr();
       const [y, m, d] = dateStr.split('-').map(Number);
@@ -1337,7 +1340,8 @@
       } else {
         endMs = startMs + 2 * 60 * 60 * 1000;
       }
-      return { startMs, endMs };
+      const expireMs = endMs + POST_MATCH_DELETE_MS;
+      return { startMs, endMs, expireMs };
     }
 
     function normalizeExplicitStatus(rawStatus) {
@@ -1359,9 +1363,27 @@
     }
 
     function getLiveMatchMinute(ev, nowMs = Date.now()) {
-      const { startMs } = getEventTimestamps(ev);
+      const { startMs, endMs } = getEventTimestamps(ev);
       const elapsedMin = Math.max(1, Math.floor((nowMs - startMs) / 60000));
-      return elapsedMin > 90 ? `90+${elapsedMin - 90}'` : `${elapsedMin}'`;
+      const totalDurationMin = Math.max(90, Math.round((endMs - startMs) / 60000));
+      const firstHalfEndMin = Math.min(45, Math.floor(totalDurationMin / 2));
+      const breakEndMin = firstHalfEndMin + HALFTIME_BREAK_MINUTES;
+
+      if (elapsedMin <= firstHalfEndMin) {
+        return `${elapsedMin}'`;
+      }
+      if (elapsedMin < breakEndMin) {
+        const halfTimeStoppage = elapsedMin - firstHalfEndMin;
+        if (halfTimeStoppage <= 5) {
+          return `45+${halfTimeStoppage}'`;
+        }
+        return 'DESCANSO';
+      }
+      const secondHalfMinute = 45 + (elapsedMin - breakEndMin);
+      if (secondHalfMinute > 90) {
+        return `90+${secondHalfMinute - 90}'`;
+      }
+      return `${secondHalfMinute}'`;
     }
 
     function getEventTimerDisplay(ev, status, nowMs = Date.now()) {
@@ -1392,7 +1414,7 @@
       const id = String(raw.id || '').trim() || (title ? `ext-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${index}` : '');
       if (!id || !title || !/^https?:\/\//i.test(url)) return null;
 
-      return {
+      const candidate = {
         id,
         team1: team1 || undefined,
         team2: team2 || undefined,
@@ -1409,6 +1431,8 @@
         signals: parsedSignals,
         url
       };
+      if (Date.now() >= getEventTimestamps(candidate).expireMs) return null;
+      return candidate;
     }
 
     function mergeExternalEvents(remoteItems) {
@@ -1419,8 +1443,8 @@
         const prev = byId.get(String(item.id));
         byId.set(String(item.id), prev ? { ...prev, ...item, id: prev.id } : item);
       });
-      state.events = [...byId.values()];
       const nowMs = Date.now();
+      state.events = [...byId.values()].filter(ev => nowMs < getEventTimestamps(ev).expireMs);
       state.events.forEach(ev => { state.lastStatusSnapshot[ev.id] = getComputedEventStatus(ev, nowMs); });
       saveEvents();
       return true;
@@ -1478,8 +1502,27 @@
       const clockEl = document.getElementById('liveClockBadge');
       if (clockEl) clockEl.textContent = now.toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 
+      const activeEvents = [];
+      let removedAny = false;
+      state.events.forEach(ev => {
+        const { expireMs } = getEventTimestamps(ev);
+        if (nowMs >= expireMs) {
+          removedAny = true;
+          delete state.lastStatusSnapshot[ev.id];
+          if (state.activeEventId === ev.id) {
+            state.activeEventId = null;
+          }
+        } else {
+          activeEvents.push(ev);
+        }
+      });
+      if (removedAny) {
+        state.events = activeEvents;
+        saveEvents();
+      }
+
       let liveCount = 0;
-      let statusChanged = false;
+      let statusChanged = removedAny;
       state.events.forEach(ev => {
         const currentStatus = getComputedEventStatus(ev, nowMs);
         if (currentStatus === 'envivo') liveCount++;
@@ -1539,12 +1582,14 @@
         if (!Array.isArray(state.events) || !state.events.length) state.events = buildDefaultEvents();
       } catch (_e) { state.events = buildDefaultEvents(); }
 
-      state.events = state.events.map(ev => {
-        const sigs = normalizeEventSignals(ev);
-        return { ...ev, signals: sigs, url: sigs[0]?.url || ev.url || '', channelLabel: ev.channelLabel || sigs.map(s => s.label).join(' • ') || 'Señal HD' };
-      });
-
       const nowMs = Date.now();
+      state.events = state.events
+        .filter(ev => nowMs < getEventTimestamps(ev).expireMs)
+        .map(ev => {
+          const sigs = normalizeEventSignals(ev);
+          return { ...ev, signals: sigs, url: sigs[0]?.url || ev.url || '', channelLabel: ev.channelLabel || sigs.map(s => s.label).join(' • ') || 'Señal HD' };
+        });
+
       state.events.forEach(ev => { state.lastStatusSnapshot[ev.id] = getComputedEventStatus(ev, nowMs); });
 
       try {
@@ -2501,7 +2546,7 @@
         openConfirm('¿Restaurar esta copia?', 'Se reemplazarán canales, favoritos y eventos actuales. Esta acción no se puede deshacer.', () => {
           state.channels = backup.channels;
           state.favorites = backup.favorites.filter(id => state.channels.some(c => c.id === id));
-          state.events = backup.events;
+          state.events = backup.events.filter(ev => Date.now() < getEventTimestamps(ev).expireMs);
           state.lastStatusSnapshot = {};
           state.events.forEach(ev => { state.lastStatusSnapshot[ev.id] = getComputedEventStatus(ev); });
           state.activeEventId = null;

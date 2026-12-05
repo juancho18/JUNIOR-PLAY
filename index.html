@@ -572,7 +572,7 @@
           <div class="flex flex-wrap items-center justify-center gap-2 mt-2.5">
             <button id="btn-retry-stream" onclick="retryActiveChannel()" class="px-3 py-1 rounded-lg bg-[#2f6bff] hover:bg-blue-500 text-white text-[11px] font-bold transition">Reintentar</button>
             <a id="btn-open-external" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-lg bg-[#1c2135] hover:bg-[#272e48] text-gray-200 text-[11px] font-bold border border-white/10 transition">Abrir enlace directo</a>
-            <button onclick="openAddChannelModal()" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition">Cambiar / Agregar canal</button>
+            <button onclick="openAddChannelModal()" class="creator-only hidden px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition">Cambiar / Agregar canal</button>
           </div>
         </div>
       </div>
@@ -626,8 +626,8 @@
         </div>
 
         <div class="flex items-center gap-2">
-          <button onclick="openAddChannelModal()" class="px-3 py-1.5 rounded-xl bg-[#161b2c] hover:bg-[#1f263d] border border-white/15 text-xs font-bold text-white transition">+ Canal</button>
-          <button onclick="openM3uModal()" class="px-3 py-1.5 rounded-xl bg-[#161b2c] hover:bg-[#1f263d] border border-[#2f6bff]/40 text-xs font-bold text-[#6c92ff] transition">M3U</button>
+          <button onclick="openAddChannelModal()" class="creator-only hidden px-3 py-1.5 rounded-xl bg-[#161b2c] hover:bg-[#1f263d] border border-white/15 text-xs font-bold text-white transition">+ Canal</button>
+          <button onclick="openM3uModal()" class="creator-only hidden px-3 py-1.5 rounded-xl bg-[#161b2c] hover:bg-[#1f263d] border border-[#2f6bff]/40 text-xs font-bold text-[#6c92ff] transition">M3U</button>
         </div>
       </header>
 
@@ -677,7 +677,7 @@
       <section aria-label="Todos los canales" class="space-y-3">
         <div class="flex items-center justify-between">
           <h2 class="text-[16px] font-extrabold text-white tracking-tight">Todos los canales</h2>
-          <button onclick="confirmResetChannels()" class="text-[11px] text-gray-400 hover:text-red-400 underline transition">Restaurar</button>
+          <button onclick="confirmResetChannels()" class="creator-only hidden text-[11px] text-gray-400 hover:text-red-400 underline transition">Restaurar</button>
         </div>
         <div id="allChannelsGrid" class="grid grid-cols-2 gap-3.5"></div>
       </section>
@@ -695,7 +695,7 @@
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
           <button type="button" onclick="syncExternalEvents(true)" title="Sincronizar eventos.json ahora" class="px-2.5 py-2 rounded-xl bg-[#161b2c] hover:bg-[#1f263d] border border-white/15 text-sky-300 text-xs font-bold transition">↻</button>
-          <button onclick="openAddEventModal()" class="px-3.5 py-2 rounded-xl bg-[#2f6bff] hover:bg-blue-500 text-white text-xs font-extrabold shadow-lg transition flex items-center gap-1">
+          <button onclick="openAddEventModal()" class="creator-only hidden px-3.5 py-2 rounded-xl bg-[#2f6bff] hover:bg-blue-500 text-white text-xs font-extrabold shadow-lg transition flex items-center gap-1">
             <span>+ Evento</span>
           </button>
         </div>
@@ -736,29 +736,17 @@
         </div>
       </div>
 
-      <section class="bg-[#161b2c] border border-white/10 rounded-2xl p-4 space-y-3" aria-label="Acceso de creador">
+      <section class="bg-[#161b2c] border border-white/10 rounded-2xl p-4 space-y-3" aria-label="Código de creador">
         <div>
-          <h3 class="text-sm font-extrabold text-white">Acceso de creador</h3>
-          <p class="text-xs text-gray-400 mt-1">Ingresa el PIN para mostrar los controles de edición. El PIN se valida localmente y no es una protección de seguridad real.</p>
+          <h3 class="text-sm font-extrabold text-white">Código de creador</h3>
+          <p class="text-xs text-gray-400 mt-1">Ingresa tu código de creador para habilitar las opciones de gestión de canales, eventos y listas.</p>
         </div>
         <div class="flex gap-2">
-          <input id="creatorPinInput" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN de creador" onkeydown="if(event.key === 'Enter') unlockCreatorAccess()" class="min-w-0 flex-1 bg-[#07090f] border border-white/15 focus:border-[#2f6bff] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-gray-500 outline-none" />
-          <button type="button" onclick="unlockCreatorAccess()" class="px-4 py-2 rounded-xl bg-[#2f6bff] hover:bg-blue-500 text-white text-xs font-extrabold">Ingresar</button>
+          <input id="creatorPinInput" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Ingresa el código de creador" onkeydown="if(event.key === 'Enter') unlockCreatorAccess()" class="min-w-0 flex-1 bg-[#07090f] border border-white/15 focus:border-[#2f6bff] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-gray-500 outline-none" />
+          <button id="creatorUnlockButton" type="button" onclick="unlockCreatorAccess()" class="px-4 py-2 rounded-xl bg-[#2f6bff] hover:bg-blue-500 text-white text-xs font-extrabold">Validar</button>
           <button id="creatorLockButton" type="button" onclick="lockCreatorAccess()" class="hidden px-4 py-2 rounded-xl bg-[#222942] hover:bg-[#2c3554] text-gray-200 text-xs font-bold">Bloquear</button>
         </div>
-        <p id="creatorAccessStatus" class="text-xs text-gray-400" aria-live="polite">Edición bloqueada</p>
-      </section>
-
-      <section class="bg-[#161b2c] border border-white/10 rounded-2xl p-4 space-y-3" aria-label="Fuente externa de eventos">
-        <div>
-          <h3 class="text-sm font-extrabold text-white">Fuente externa eventos.json</h3>
-          <p class="text-xs text-gray-400 mt-1">Consulta un archivo JSON con CORS habilitado y usa los datos locales guardados si no responde.</p>
-        </div>
-        <div class="flex gap-2">
-          <input id="eventsFeedUrlInput" type="url" placeholder="./eventos.json o https://.../eventos.json" onkeydown="if(event.key === 'Enter') saveAndSyncEventsFeed()" class="min-w-0 flex-1 bg-[#07090f] border border-white/15 focus:border-[#2f6bff] rounded-xl px-3.5 py-2 text-xs font-mono text-white placeholder-gray-500 outline-none" />
-          <button type="button" onclick="saveAndSyncEventsFeed()" class="px-3.5 py-2 rounded-xl bg-[#2f6bff] hover:bg-blue-500 text-white text-xs font-extrabold shrink-0">Sincronizar</button>
-        </div>
-        <p id="eventsFeedStatusText" class="text-xs text-gray-400" aria-live="polite">Respaldo local activo</p>
+        <p id="creatorAccessStatus" class="text-xs text-gray-400" aria-live="polite">Modo usuario • Ingresa el código para editar</p>
       </section>
 
       <div class="bg-[#161b2c] border border-white/10 rounded-2xl divide-y divide-white/10 overflow-hidden">
@@ -779,38 +767,54 @@
           </div>
           <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="0.5" oninput="handleVolumeChange(this.value)" class="w-28 accent-[#2f6bff] cursor-pointer" />
         </div>
+      </div>
 
-        <button onclick="openAddEventModal()" class="w-full p-3.5 flex items-center justify-between text-left hover:bg-white/5 transition">
-          <span class="text-sm font-bold text-white">Agregar nuevo evento manual</span>
-          <span class="text-xs font-extrabold text-[#6c92ff]">+ Evento</span>
-        </button>
-
-        <button onclick="openAddChannelModal()" class="w-full p-3.5 flex items-center justify-between text-left hover:bg-white/5 transition">
-          <span class="text-sm font-bold text-white">Agregar nuevo canal .m3u8 / .ts / embed</span>
-          <span class="text-xs font-extrabold text-[#6c92ff]">+ Canal</span>
-        </button>
-
-        <button onclick="openM3uModal()" class="w-full p-3.5 flex items-center justify-between text-left hover:bg-white/5 transition">
-          <span class="text-sm font-bold text-white">Importar lista M3U / M3U8</span>
-          <span class="text-xs font-extrabold text-[#6c92ff]">Importar</span>
-        </button>
-
-        <div class="p-3.5 space-y-2">
+      <div id="creatorAdminPanel" class="hidden space-y-4">
+        <section class="bg-[#161b2c] border border-white/10 rounded-2xl p-4 space-y-3" aria-label="Fuente externa de eventos">
           <div>
-            <p class="text-sm font-bold text-white">Copia de seguridad</p>
-            <p class="text-xs text-gray-400">Exporta o restaura canales, favoritos y eventos en este dispositivo.</p>
+            <h3 class="text-sm font-extrabold text-white">Fuente externa eventos.json</h3>
+            <p class="text-xs text-gray-400 mt-1">Consulta un archivo JSON con CORS habilitado y usa los datos locales guardados si no responde.</p>
           </div>
           <div class="flex gap-2">
-            <button type="button" onclick="exportBackup()" class="flex-1 px-3 py-2 rounded-xl bg-[#222942] hover:bg-[#2c3554] text-blue-300 text-xs font-bold">Exportar datos</button>
-            <button type="button" onclick="document.getElementById('backupFileInput').click()" class="flex-1 px-3 py-2 rounded-xl bg-[#222942] hover:bg-[#2c3554] text-blue-300 text-xs font-bold">Restaurar copia</button>
-            <input id="backupFileInput" type="file" accept="application/json,.json" class="hidden" onchange="importBackupFile(this)" />
+            <input id="eventsFeedUrlInput" type="url" placeholder="./eventos.json o https://.../eventos.json" onkeydown="if(event.key === 'Enter') saveAndSyncEventsFeed()" class="min-w-0 flex-1 bg-[#07090f] border border-white/15 focus:border-[#2f6bff] rounded-xl px-3.5 py-2 text-xs font-mono text-white placeholder-gray-500 outline-none" />
+            <button type="button" onclick="saveAndSyncEventsFeed()" class="px-3.5 py-2 rounded-xl bg-[#2f6bff] hover:bg-blue-500 text-white text-xs font-extrabold shrink-0">Sincronizar</button>
           </div>
-        </div>
+          <p id="eventsFeedStatusText" class="text-xs text-gray-400" aria-live="polite">Respaldo local activo</p>
+        </section>
 
-        <button onclick="confirmResetChannels()" class="w-full p-3.5 flex items-center justify-between text-left hover:bg-white/5 transition">
-          <span class="text-sm font-bold text-red-400">Restaurar canales predeterminados</span>
-          <span class="text-xs font-bold text-red-400">Restaurar</span>
-        </button>
+        <div class="bg-[#161b2c] border border-white/10 rounded-2xl divide-y divide-white/10 overflow-hidden">
+          <button onclick="openAddEventModal()" class="w-full p-3.5 flex items-center justify-between text-left hover:bg-white/5 transition">
+            <span class="text-sm font-bold text-white">Agregar nuevo evento manual</span>
+            <span class="text-xs font-extrabold text-[#6c92ff]">+ Evento</span>
+          </button>
+
+          <button onclick="openAddChannelModal()" class="w-full p-3.5 flex items-center justify-between text-left hover:bg-white/5 transition">
+            <span class="text-sm font-bold text-white">Agregar nuevo canal .m3u8 / .ts / embed</span>
+            <span class="text-xs font-extrabold text-[#6c92ff]">+ Canal</span>
+          </button>
+
+          <button onclick="openM3uModal()" class="w-full p-3.5 flex items-center justify-between text-left hover:bg-white/5 transition">
+            <span class="text-sm font-bold text-white">Importar lista M3U / M3U8</span>
+            <span class="text-xs font-extrabold text-[#6c92ff]">Importar</span>
+          </button>
+
+          <div class="p-3.5 space-y-2">
+            <div>
+              <p class="text-sm font-bold text-white">Copia de seguridad</p>
+              <p class="text-xs text-gray-400">Exporta o restaura canales, favoritos y eventos en este dispositivo.</p>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" onclick="exportBackup()" class="flex-1 px-3 py-2 rounded-xl bg-[#222942] hover:bg-[#2c3554] text-blue-300 text-xs font-bold">Exportar datos</button>
+              <button type="button" onclick="document.getElementById('backupFileInput').click()" class="flex-1 px-3 py-2 rounded-xl bg-[#222942] hover:bg-[#2c3554] text-blue-300 text-xs font-bold">Restaurar copia</button>
+              <input id="backupFileInput" type="file" accept="application/json,.json" class="hidden" onchange="importBackupFile(this)" />
+            </div>
+          </div>
+
+          <button onclick="confirmResetChannels()" class="w-full p-3.5 flex items-center justify-between text-left hover:bg-white/5 transition">
+            <span class="text-sm font-bold text-red-400">Restaurar canales predeterminados</span>
+            <span class="text-xs font-bold text-red-400">Restaurar</span>
+          </button>
+        </div>
       </div>
     </main>
 
@@ -1010,7 +1014,6 @@
     let eventsFeedUrl = DEFAULT_EVENTS_FEED_URL;
     let eventsSyncSourceLabel = 'Respaldo local';
 
-    // Catálogo de 77 canales del archivo integrado
     const CHANNELS_CATALOG = {
       total_canales: 77,
       total_en_vivo: 59,
@@ -1141,35 +1144,55 @@
       return { index: safeIdx, signal: signals[safeIdx], all: signals };
     }
 
+    function applyCreatorControlsVisibility() {
+      document.querySelectorAll('.creator-only').forEach(el => {
+        el.classList.toggle('hidden', !creatorAccessGranted);
+      });
+    }
+
     function requireCreatorAccess() {
       if (creatorAccessGranted) return true;
       switchBottomNav('perfil');
-      showToast('Ingresa el PIN en Perfil para habilitar la edición');
-      setTimeout(() => document.getElementById('creatorPinInput').focus(), 60);
+      showToast('Ingresa el código de creador en Perfil para continuar');
+      setTimeout(() => document.getElementById('creatorPinInput')?.focus(), 60);
       return false;
     }
 
     function unlockCreatorAccess() {
       const pinInput = document.getElementById('creatorPinInput');
-      if (pinInput.value === CREATOR_PIN) {
+      const statusEl = document.getElementById('creatorAccessStatus');
+      if (pinInput.value.trim() === CREATOR_PIN) {
         creatorAccessGranted = true;
         pinInput.value = '';
-        document.getElementById('creatorAccessStatus').textContent = 'Edición habilitada';
-        document.getElementById('creatorLockButton').classList.remove('hidden');
+        pinInput.classList.add('hidden');
+        document.getElementById('creatorUnlockButton')?.classList.add('hidden');
+        document.getElementById('creatorLockButton')?.classList.remove('hidden');
+        document.getElementById('creatorAdminPanel')?.classList.remove('hidden');
+        applyCreatorControlsVisibility();
+        statusEl.textContent = 'Código de creador verificado • Edición habilitada';
+        statusEl.className = 'text-xs font-semibold text-emerald-400';
         renderAll();
-        showToast('Acceso de creador habilitado');
+        showToast('Código de creador aceptado');
         return;
       }
-      document.getElementById('creatorAccessStatus').textContent = 'PIN incorrecto. Inténtalo de nuevo.';
+      statusEl.textContent = 'Código de creador incorrecto. Inténtalo de nuevo.';
+      statusEl.className = 'text-xs font-semibold text-red-400';
       pinInput.select();
     }
 
     function lockCreatorAccess() {
       creatorAccessGranted = false;
-      document.getElementById('creatorAccessStatus').textContent = 'Edición bloqueada';
-      document.getElementById('creatorLockButton').classList.add('hidden');
+      const pinInput = document.getElementById('creatorPinInput');
+      const statusEl = document.getElementById('creatorAccessStatus');
+      pinInput.classList.remove('hidden');
+      document.getElementById('creatorUnlockButton')?.classList.remove('hidden');
+      document.getElementById('creatorLockButton')?.classList.add('hidden');
+      document.getElementById('creatorAdminPanel')?.classList.add('hidden');
+      applyCreatorControlsVisibility();
+      statusEl.textContent = 'Modo usuario • Ingresa el código para editar';
+      statusEl.className = 'text-xs text-gray-400';
       renderAll();
-      showToast('Edición bloqueada');
+      showToast('Modo creador bloqueado');
     }
 
     function updateNavPosition() {
@@ -2070,7 +2093,7 @@
       const filtered = enriched.filter(ev => state.eventFilter === 'todos' || ev.computedStatus === state.eventFilter);
 
       if (!filtered.length) {
-        box.innerHTML = `<div class="col-span-full match-card-bg rounded-2xl p-6 text-center space-y-2.5"><p class="text-sm font-bold text-white">No hay partidos en esta categoría</p><button onclick="openAddEventModal()" class="mt-1 px-4 py-2 rounded-xl bg-[#2f6bff] hover:bg-blue-500 text-white text-xs font-extrabold transition">+ Agregar partido</button></div>`;
+        box.innerHTML = `<div class="col-span-full match-card-bg rounded-2xl p-6 text-center space-y-2.5"><p class="text-sm font-bold text-white">No hay partidos en esta categoría</p>${creatorAccessGranted ? `<button onclick="openAddEventModal()" class="mt-1 px-4 py-2 rounded-xl bg-[#2f6bff] hover:bg-blue-500 text-white text-xs font-extrabold transition">+ Agregar partido</button>` : ''}</div>`;
         return;
       }
 
@@ -2830,6 +2853,7 @@
         dom.video.muted = true;
         updateMuteIcon();
         loadState();
+        applyCreatorControlsVisibility();
         document.getElementById('countrySelect').value = state.selectedCountry;
         renderAll();
         runEventAutomationTick();

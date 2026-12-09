@@ -1020,6 +1020,20 @@
       </div>
     </div>
 
+    <div id="exitConfirmModal" role="dialog" aria-modal="true" aria-labelledby="exitConfirmTitle" class="hidden fixed inset-0 z-[70] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-[#161b2c] border border-[#2f6bff]/40 rounded-3xl max-w-sm w-full p-5 shadow-2xl text-center space-y-4">
+        <div class="w-10 h-10 rounded-2xl bg-[#2f6bff]/20 border border-[#2f6bff]/40 text-[#6c92ff] font-black text-base flex items-center justify-center mx-auto">JP</div>
+        <div class="space-y-1">
+          <h3 id="exitConfirmTitle" class="text-base font-extrabold text-white">¿Salir de JUNIOR PLAY?</h3>
+          <p class="text-xs text-gray-300">Se detendrá la reproducción actual en la aplicación.</p>
+        </div>
+        <div class="flex justify-center gap-2.5 pt-1">
+          <button id="btnCancelExitApp" type="button" onclick="closeExitConfirmModal()" class="px-4 py-2.5 rounded-xl bg-[#222942] hover:bg-[#2c3554] text-gray-200 text-xs font-bold transition">Cancelar</button>
+          <button id="btnAcceptExitApp" type="button" onclick="confirmExitApplication()" class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-extrabold transition">Salir de la app</button>
+        </div>
+      </div>
+    </div>
+
     <div id="toastBox" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-[#161b2c]/95 border border-[#2f6bff]/50 text-white px-4 py-2 rounded-full shadow-2xl text-xs font-bold backdrop-blur-md">
       <span id="toastMsg"></span>
     </div>
@@ -1592,7 +1606,8 @@
       fsLiveEventsSection: document.getElementById('fsLiveEventsSection'),
       fsLiveEventsList: document.getElementById('fsLiveEventsList'),
       fsChannelsList: document.getElementById('fsChannelsList'),
-      fsChannelsCount: document.getElementById('fsChannelsCount')
+      fsChannelsCount: document.getElementById('fsChannelsCount'),
+      exitConfirmModal: document.getElementById('exitConfirmModal')
     };
 
     function createFreshEmbedFrame(visible = false) {
@@ -2258,13 +2273,50 @@
     function handleCountryChange(country) { state.selectedCountry = country; renderAll(); }
     function handleCategoryChange(category) { state.selectedCategory = category; renderAll(); }
 
-    let exitBackConfirmTimer = null;
-    let awaitingExitConfirm = false;
+    let handlingPopstateGuard = false;
 
     function pushAppHistoryGuard(tabName = state.activeTab) {
       try {
         history.pushState({ jpAppGuard: true, tab: tabName }, '', window.location.href);
       } catch (_e) {}
+    }
+
+    function isExitConfirmModalOpen() {
+      return Boolean(dom.exitConfirmModal && !dom.exitConfirmModal.classList.contains('hidden'));
+    }
+
+    function openExitConfirmModal() {
+      pushAppHistoryGuard(state.activeTab);
+      if (!dom.exitConfirmModal) return;
+      dom.exitConfirmModal.classList.remove('hidden');
+      setTimeout(() => {
+        document.getElementById('btnCancelExitApp')?.focus();
+      }, 30);
+    }
+
+    function closeExitConfirmModal() {
+      if (!dom.exitConfirmModal) return;
+      dom.exitConfirmModal.classList.add('hidden');
+      pushAppHistoryGuard(state.activeTab);
+    }
+
+    function confirmExitApplication() {
+      if (dom.exitConfirmModal) dom.exitConfirmModal.classList.add('hidden');
+      cleanupPlayerInstances();
+      WakeLockManager.release();
+      try {
+        if (window.Android && typeof window.Android.exitApp === 'function') {
+          window.Android.exitApp();
+          return;
+        }
+      } catch (_e) {}
+      try { window.close(); } catch (_e) {}
+      try {
+        if (history.length > 1) {
+          history.go(-(history.length - 1));
+        }
+      } catch (_e) {}
+      showToast('Puedes cerrar la pestaña o ventana de la aplicación');
     }
 
     function hasAnyOpenModal() {
@@ -2275,23 +2327,31 @@
     }
 
     function handleAppBackNavigation() {
+      if (isExitConfirmModalOpen()) {
+        closeExitConfirmModal();
+        return true;
+      }
       if (hasAnyOpenModal()) {
         closeChannelModal();
         closeEventModal();
         closeM3uModal();
         closeConfirmModal();
+        pushAppHistoryGuard(state.activeTab);
         return true;
       }
       if (dom.fsChannelsOverlay && !dom.fsChannelsOverlay.classList.contains('hidden')) {
         closeFullscreenChannelsDrawer();
+        pushAppHistoryGuard(state.activeTab);
         return true;
       }
       if (state.isFullscreen) {
         toggleFullscreen();
+        pushAppHistoryGuard(state.activeTab);
         return true;
       }
       if (state.activeTab && state.activeTab !== 'canales') {
         switchBottomNav('canales', { skipHistory: true });
+        pushAppHistoryGuard('canales');
         return true;
       }
       if (state.channelQuickSearch) {
@@ -2299,27 +2359,20 @@
         const quickInput = document.getElementById('channelsQuickSearch');
         if (quickInput) quickInput.value = '';
         renderAll();
+        pushAppHistoryGuard('canales');
         return true;
       }
-      return false;
+      openExitConfirmModal();
+      return true;
     }
 
     window.addEventListener('popstate', () => {
-      const handled = handleAppBackNavigation();
-      if (handled) {
-        awaitingExitConfirm = false;
-        pushAppHistoryGuard(state.activeTab);
-        return;
-      }
-      if (!awaitingExitConfirm) {
-        awaitingExitConfirm = true;
-        showToast('Presiona Atrás otra vez para salir de la app');
-        pushAppHistoryGuard(state.activeTab);
-        clearTimeout(exitBackConfirmTimer);
-        exitBackConfirmTimer = setTimeout(() => { awaitingExitConfirm = false; }, 2200);
-      } else {
-        awaitingExitConfirm = false;
-        history.back();
+      if (handlingPopstateGuard) return;
+      handlingPopstateGuard = true;
+      try {
+        handleAppBackNavigation();
+      } finally {
+        setTimeout(() => { handlingPopstateGuard = false; }, 60);
       }
     });
 
@@ -2653,20 +2706,48 @@
       focusRemoteElement(cards[state.focusedIndex]);
     }
 
-    document.addEventListener('keydown', (e) => {
+    function isBackKeyEvent(e) {
+      return (
+        e.key === 'Escape' ||
+        e.key === 'Backspace' ||
+        e.key === 'GoBack' ||
+        e.key === 'BrowserBack' ||
+        e.key === 'XF86Back' ||
+        e.key === 'Back' ||
+        [4, 8, 27, 461].includes(e.keyCode)
+      );
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isBackKeyEvent(e)) {
+        const tag = document.activeElement?.tagName?.toLowerCase();
+        const isTextInput = tag === 'input' || tag === 'textarea';
+        if (isTextInput && e.key === 'Backspace' && document.activeElement.value.length > 0) {
+          return;
+        }
+        e.preventDefault();
+        e.stopPropagation();
+        if (typeof e.stopImmediatePropagation === 'function') {
+          e.stopImmediatePropagation();
+        }
+        handleAppBackNavigation();
+        return;
+      }
+
+      if (isExitConfirmModalOpen()) {
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          const cancelBtn = document.getElementById('btnCancelExitApp');
+          const exitBtn = document.getElementById('btnAcceptExitApp');
+          if (document.activeElement === exitBtn) cancelBtn?.focus();
+          else exitBtn?.focus();
+        }
+        return;
+      }
+
       const tag = document.activeElement?.tagName?.toLowerCase();
       const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select';
-      if (e.key === 'Escape' || e.key === 'GoBack' || e.key === 'BrowserBack') {
-        e.preventDefault();
-        handleAppBackNavigation();
-        return;
-      }
       if (isTyping) return;
-      if (e.key === 'Backspace') {
-        e.preventDefault();
-        handleAppBackNavigation();
-        return;
-      }
       if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' '].includes(e.key)) e.preventDefault();
       switch (e.key) {
         case 'ArrowRight': moveFocus(1); break;
@@ -2678,7 +2759,7 @@
         case 'm': case 'M': toggleMute(); break;
         case 'f': case 'F': toggleFullscreen(); break;
       }
-    });
+    }, true);
 
     dom.video.addEventListener('play', () => {
       updatePlayPauseIcon(false);

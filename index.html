@@ -1551,6 +1551,7 @@
       activeChannelId: 'ch-1',
       activeEventId: null,
       activeEventSignalIndex: 0,
+      activeTab: 'canales',
       selectedCountry: 'Todos',
       selectedCategory: 'Todas',
       channelQuickSearch: '',
@@ -1593,6 +1594,37 @@
       fsChannelsList: document.getElementById('fsChannelsList'),
       fsChannelsCount: document.getElementById('fsChannelsCount')
     };
+
+    function createFreshEmbedFrame(visible = false) {
+      const iframe = document.createElement('iframe');
+      iframe.id = 'tv-embed-frame';
+      iframe.className = `${visible ? '' : 'hidden '}w-full h-full border-0 bg-black block`;
+      if (state.embedSandboxEnabled) {
+        iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-presentation');
+      }
+      iframe.setAttribute('allow', 'autoplay; fullscreen; encrypted-media; picture-in-picture; screen-wake-lock');
+      iframe.setAttribute('allowfullscreen', '');
+      iframe.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+      return iframe;
+    }
+
+    function replaceEmbedFrame({ src = 'about:blank', visible = false } = {}) {
+      const current = dom.embedFrame || document.getElementById('tv-embed-frame');
+      const fresh = createFreshEmbedFrame(visible);
+      if (current && current.parentNode) {
+        current.onload = null;
+        current.onerror = null;
+        current.parentNode.replaceChild(fresh, current);
+      } else {
+        const box = document.querySelector('.player-video-box');
+        if (box) box.insertBefore(fresh, box.firstChild);
+      }
+      dom.embedFrame = fresh;
+      if (src && src !== 'about:blank') {
+        fresh.src = src;
+      }
+      return fresh;
+    }
 
     function syncEmbedSandboxUi() {
       if (dom.embedFrame) {
@@ -1940,12 +1972,7 @@
       dom.video.removeAttribute('src');
       dom.video.load();
 
-      if (dom.embedFrame) {
-        dom.embedFrame.onload = null;
-        dom.embedFrame.onerror = null;
-        dom.embedFrame.src = 'about:blank';
-        dom.embedFrame.classList.add('hidden');
-      }
+      replaceEmbedFrame({ src: 'about:blank', visible: false });
       dom.video.classList.remove('hidden');
       state.isEmbedActive = false;
     }
@@ -1980,25 +2007,25 @@
 
       if (!isDirectMediaStreamUrl(cleanUrl)) {
         state.isEmbedActive = true;
-        syncEmbedSandboxUi();
         dom.video.classList.add('hidden');
-        dom.embedFrame.classList.remove('hidden');
+        const freshFrame = replaceEmbedFrame({ visible: true });
+        syncEmbedSandboxUi();
         dom.loadingSubtext.textContent = state.embedSandboxEnabled ? 'Cargando reproductor web con anti-popup activo...' : 'Cargando reproductor web embebido...';
         WakeLockManager.request();
 
         state.embedLoadTimer = setTimeout(() => { dom.loadingOverlay.classList.add('hidden'); }, EMBED_LOAD_TIMEOUT_MS);
 
-        dom.embedFrame.onload = () => {
+        freshFrame.onload = () => {
           if (state.embedLoadTimer) { clearTimeout(state.embedLoadTimer); state.embedLoadTimer = null; }
           dom.loadingOverlay.classList.add('hidden');
           WakeLockManager.request();
         };
-        dom.embedFrame.onerror = () => {
+        freshFrame.onerror = () => {
           if (state.embedLoadTimer) { clearTimeout(state.embedLoadTimer); state.embedLoadTimer = null; }
           dom.loadingOverlay.classList.add('hidden');
           showStreamError(streamObj, 'No se pudo cargar el reproductor embebido', 'La página externa falló o bloquea iframes.', { offerSandboxBypass: state.embedSandboxEnabled });
         };
-        dom.embedFrame.src = cleanUrl;
+        freshFrame.src = cleanUrl;
         renderAll();
         return;
       }
@@ -2231,7 +2258,78 @@
     function handleCountryChange(country) { state.selectedCountry = country; renderAll(); }
     function handleCategoryChange(category) { state.selectedCategory = category; renderAll(); }
 
-    function switchBottomNav(tabName) {
+    let exitBackConfirmTimer = null;
+    let awaitingExitConfirm = false;
+
+    function pushAppHistoryGuard(tabName = state.activeTab) {
+      try {
+        history.pushState({ jpAppGuard: true, tab: tabName }, '', window.location.href);
+      } catch (_e) {}
+    }
+
+    function hasAnyOpenModal() {
+      return ['channelModal', 'eventModal', 'm3uModal', 'confirmModal'].some(id => {
+        const el = document.getElementById(id);
+        return el && !el.classList.contains('hidden');
+      });
+    }
+
+    function handleAppBackNavigation() {
+      if (hasAnyOpenModal()) {
+        closeChannelModal();
+        closeEventModal();
+        closeM3uModal();
+        closeConfirmModal();
+        return true;
+      }
+      if (dom.fsChannelsOverlay && !dom.fsChannelsOverlay.classList.contains('hidden')) {
+        closeFullscreenChannelsDrawer();
+        return true;
+      }
+      if (state.isFullscreen) {
+        toggleFullscreen();
+        return true;
+      }
+      if (state.activeTab && state.activeTab !== 'canales') {
+        switchBottomNav('canales', { skipHistory: true });
+        return true;
+      }
+      if (state.channelQuickSearch) {
+        state.channelQuickSearch = '';
+        const quickInput = document.getElementById('channelsQuickSearch');
+        if (quickInput) quickInput.value = '';
+        renderAll();
+        return true;
+      }
+      return false;
+    }
+
+    window.addEventListener('popstate', () => {
+      const handled = handleAppBackNavigation();
+      if (handled) {
+        awaitingExitConfirm = false;
+        pushAppHistoryGuard(state.activeTab);
+        return;
+      }
+      if (!awaitingExitConfirm) {
+        awaitingExitConfirm = true;
+        showToast('Presiona Atrás otra vez para salir de la app');
+        pushAppHistoryGuard(state.activeTab);
+        clearTimeout(exitBackConfirmTimer);
+        exitBackConfirmTimer = setTimeout(() => { awaitingExitConfirm = false; }, 2200);
+      } else {
+        awaitingExitConfirm = false;
+        history.back();
+      }
+    });
+
+    function switchBottomNav(tabName, options = {}) {
+      const prevTab = state.activeTab;
+      state.activeTab = tabName;
+      if (!options.skipHistory && prevTab !== tabName) {
+        pushAppHistoryGuard(tabName);
+      }
+
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const active = btn.dataset.nav === tabName;
         btn.classList.toggle('text-white', active);
@@ -2558,12 +2656,17 @@
     document.addEventListener('keydown', (e) => {
       const tag = document.activeElement?.tagName?.toLowerCase();
       const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select';
-      if (e.key === 'Escape') {
-        closeChannelModal(); closeEventModal(); closeM3uModal(); closeConfirmModal();
-        if (state.isFullscreen) toggleFullscreen();
+      if (e.key === 'Escape' || e.key === 'GoBack' || e.key === 'BrowserBack') {
+        e.preventDefault();
+        handleAppBackNavigation();
         return;
       }
       if (isTyping) return;
+      if (e.key === 'Backspace') {
+        e.preventDefault();
+        handleAppBackNavigation();
+        return;
+      }
       if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' '].includes(e.key)) e.preventDefault();
       switch (e.key) {
         case 'ArrowRight': moveFocus(1); break;
@@ -2595,6 +2698,7 @@
     window.addEventListener('resize', updateTopPlayerOffset);
 
     document.addEventListener('DOMContentLoaded', () => {
+      pushAppHistoryGuard('canales');
       applyCreatorControlsVisibility();
       loadState();
       updateTopPlayerOffset();

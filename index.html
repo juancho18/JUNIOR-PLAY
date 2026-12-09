@@ -493,7 +493,7 @@
           id="tv-embed-frame"
           class="hidden w-full h-full border-0 bg-black block"
           sandbox="allow-scripts allow-same-origin allow-presentation"
-          allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+          allow="autoplay; fullscreen; encrypted-media; picture-in-picture; screen-wake-lock"
           allowfullscreen
           referrerpolicy="no-referrer-when-downgrade"
         ></iframe>
@@ -1040,6 +1040,54 @@
     let creatorAccessGranted = false;
     let eventsFeedUrl = DEFAULT_EVENTS_FEED_URL;
     let eventsSyncSourceLabel = 'Respaldo local';
+
+    const WakeLockManager = {
+      sentinel: null,
+      desiredActive: false,
+
+      async request() {
+        this.desiredActive = true;
+        if (!('wakeLock' in navigator) || typeof navigator.wakeLock?.request !== 'function') {
+          return false;
+        }
+        if (document.visibilityState !== 'visible') {
+          return false;
+        }
+        try {
+          if (this.sentinel && !this.sentinel.released) {
+            return true;
+          }
+          this.sentinel = await navigator.wakeLock.request('screen');
+          this.sentinel.addEventListener('release', () => {
+            this.sentinel = null;
+          });
+          return true;
+        } catch (_err) {
+          this.sentinel = null;
+          return false;
+        }
+      },
+
+      async release() {
+        this.desiredActive = false;
+        if (this.sentinel && !this.sentinel.released) {
+          try {
+            await this.sentinel.release();
+          } catch (_err) {}
+        }
+        this.sentinel = null;
+      },
+
+      handleVisibilityChange() {
+        if (document.visibilityState === 'visible' && this.desiredActive) {
+          this.request();
+        }
+      }
+    };
+
+    document.addEventListener('visibilitychange', () => {
+      WakeLockManager.handleVisibilityChange();
+    });
 
     function isChannelHealthy(ch) {
       if (!ch || !ch.name) return false;
@@ -1936,12 +1984,14 @@
         dom.video.classList.add('hidden');
         dom.embedFrame.classList.remove('hidden');
         dom.loadingSubtext.textContent = state.embedSandboxEnabled ? 'Cargando reproductor web con anti-popup activo...' : 'Cargando reproductor web embebido...';
+        WakeLockManager.request();
 
         state.embedLoadTimer = setTimeout(() => { dom.loadingOverlay.classList.add('hidden'); }, EMBED_LOAD_TIMEOUT_MS);
 
         dom.embedFrame.onload = () => {
           if (state.embedLoadTimer) { clearTimeout(state.embedLoadTimer); state.embedLoadTimer = null; }
           dom.loadingOverlay.classList.add('hidden');
+          WakeLockManager.request();
         };
         dom.embedFrame.onerror = () => {
           if (state.embedLoadTimer) { clearTimeout(state.embedLoadTimer); state.embedLoadTimer = null; }
@@ -2527,8 +2577,18 @@
       }
     });
 
-    dom.video.addEventListener('play', () => updatePlayPauseIcon(false));
-    dom.video.addEventListener('pause', () => updatePlayPauseIcon(true));
+    dom.video.addEventListener('play', () => {
+      updatePlayPauseIcon(false);
+      WakeLockManager.request();
+    });
+    dom.video.addEventListener('pause', () => {
+      updatePlayPauseIcon(true);
+      WakeLockManager.release();
+    });
+    dom.video.addEventListener('ended', () => {
+      updatePlayPauseIcon(true);
+      WakeLockManager.release();
+    });
     dom.video.addEventListener('volumechange', updateMuteIcon);
     const playerVideoBoxEl = document.querySelector('.player-video-box');
     if (playerVideoBoxEl) playerVideoBoxEl.addEventListener('click', togglePlayerControlsVisibility);

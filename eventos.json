@@ -1,258 +1,318 @@
-{
-  "fecha": "2026-12-11",
-  "zona_horaria": "America/Bogota",
-  "eventos": [
-    {
-      "hora": "06:40",
-      "deporte": "Fútbol",
-      "competicion": "Liga Arabia Saudita",
-      "pais": "ARA",
-      "evento": "Al Qadisiya vs Al Fateh",
-      "estado": "FINALIZADO",
-      "servidores": [
-        {
-          "canal": "FOX Deportes USA",
-          "url": "https://streamxhd1.com/live1.php?stream=fox_deportes_usa"
-        }
-      ]
-    },
-    {
-      "hora": "09:50",
-      "deporte": "Fútbol",
-      "competicion": "Liga Arabia Saudita",
-      "pais": "ARA",
-      "evento": "Al Kholood vs Al Hilal",
-      "estado": "FINALIZADO",
-      "servidores": [
-        {
-          "canal": "FOX Deportes USA",
-          "url": "https://streamxhd1.com/live1.php?stream=fox_deportes_usa"
-        }
-      ]
-    },
-    {
-      "hora": "11:30",
-      "deporte": "Fútbol",
-      "competicion": "Mundial Femenino 2027",
-      "pais": "FIFA",
-      "evento": "Sorteo Final",
-      "estado": "FINALIZADO",
-      "servidores": [
-        {
-          "canal": "DSports PE",
-          "url": "https://streamxhd1.com/live1.php?stream=dsportspe"
-        }
-      ]
-    },
-    {
-      "hora": "12:00",
-      "deporte": "Fútbol",
-      "competicion": "Superliga Turquía",
-      "pais": "TUR",
-      "evento": "Çorum FK vs Amedspor",
-      "estado": "EN VIVO",
-      "servidores": [
-        {
-          "canal": "Disney",
-          "url": "https://streamxhd1.com/live1.php?stream=disney1"
-        }
-      ]
-    },
-    {
-      "hora": "12:30",
-      "deporte": "Fútbol",
-      "competicion": "2. Bundesliga",
-      "pais": "ALE",
-      "evento": "Magdeburgo vs Núremberg",
-      "estado": "EN VIVO",
-      "servidores": [
-        {
-          "canal": "FOX Sports 3 AR",
-          "url": "https://streamxhd1.com/live1.php?stream=fox3ar"
-        }
-      ]
-    },
-    {
-      "hora": "12:30",
-      "deporte": "Fútbol",
-      "competicion": "2. Bundesliga",
-      "pais": "ALE",
-      "evento": "Arminia Bielefeld vs Kaiserslautern",
-      "estado": "EN VIVO",
-      "servidores": [
-        {
-          "canal": "Disney +",
-          "url": "https://streamxhd1.com/live1.php?stream=disney2"
-        }
-      ]
-    },
-    {
-      "hora": "13:30",
-      "deporte": "Tenis",
-      "competicion": "Next Gen ATP Finals",
-      "pais": "INT",
-      "evento": "Round Robin - Día 3",
-      "estado": "EN VIVO",
-      "servidores": [
-        {
-          "canal": "Disney +",
-          "url": "https://streamxhd1.com/live1.php?stream=disney3"
-        },
-        {
-          "canal": "ESPN 4",
-          "url": "https://streamxhd1.com/live1.php?stream=espn4"
-        }
-      ]
-    },
-    {
-      "hora": "14:30",
-      "deporte": "Fútbol",
-      "competicion": "Bundesliga",
-      "pais": "ALE",
-      "evento": "Hamburgo vs Schalke 04",
-      "estado": "PRONTO",
-      "servidores": [
-        {
-          "canal": "Disney +",
-          "url": "https://streamxhd1.com/live1.php?stream=disney4"
-        },
-        {
-          "canal": "ESPN 5",
-          "url": "https://streamxhd1.com/live1.php?stream=espn5"
-        }
-      ]
-    },
-    {
-      "hora": "14:30",
-      "deporte": "Fútbol",
-      "competicion": "LaLiga Hypermotion",
-      "pais": "ES",
-      "evento": "Almería vs Albacete",
-      "estado": "PRONTO",
-      "servidores": [
-        {
-          "canal": "LaLiga Hypermotion",
-          "url": "https://streamxhd1.com/live1.php?stream=laligahypermotion"
-        }
-      ]
-    },
-    {
-      "hora": "14:45",
-      "deporte": "Fútbol",
-      "competicion": "Serie A",
-      "pais": "IT",
-      "evento": "Udinese vs Frosinone",
-      "estado": "PRONTO",
-      "servidores": [
-        {
-          "canal": "Disney +",
-          "url": "https://streamxhd1.com/live1.php?stream=disney5"
-        },
-        {
-          "canal": "Universo",
-          "url": "https://streamxhd1.com/live1.php?stream=universo"
-        }
-      ]
-    },
-    {
-      "hora": "14:45",
-      "deporte": "Fútbol",
-      "competicion": "Ligue 1",
-      "pais": "FR",
-      "evento": "Auxerre vs Toulouse",
-      "estado": "PRONTO",
-      "servidores": [
-        {
-          "canal": "Disney +",
-          "url": "https://streamxhd1.com/live1.php?stream=disney6"
-        }
-      ]
-    },
-    {
-      "hora": "15:00",
-      "deporte": "Fútbol",
-      "competicion": "LaLiga",
-      "pais": "ES",
-      "evento": "Elche vs Sevilla",
-      "estado": "PRONTO",
-      "servidores": [
-        {
-          "canal": "Disney +",
-          "url": "https://streamxhd1.com/live1.php?stream=disney7"
-        },
-        {
-          "canal": "ESPN 2",
-          "url": "https://streamxhd1.com/live1.php?stream=espn2"
-        },
-        {
-          "canal": "ESPN 2 AR",
-          "url": "https://streamxhd1.com/live1.php?stream=espn2ar"
-        },
-        {
-          "canal": "ESPN Deportes",
-          "url": "https://streamxhd1.com/live1.php?stream=espndeportes"
-        }
-      ]
-    },
-    {
-      "hora": "15:00",
-      "deporte": "Fútbol",
-      "competicion": "Championship",
-      "pais": "ENG",
-      "evento": "Bolton Wanderers vs Wrexham",
-      "estado": "PRONTO",
-      "servidores": [
-        {
-          "canal": "ESPN 7",
-          "url": "https://streamxhd1.com/live1.php?stream=espn7"
-        }
-      ]
-    },
-    {
-      "hora": "15:30",
-      "deporte": "Fútbol",
-      "competicion": "Liga Ecuador",
-      "pais": "EC",
-      "evento": "Mushuc Runa vs Deportivo Cuenca",
-      "estado": "PRONTO",
-      "servidores": [
-        {
-          "canal": "Zapping Sports",
-          "url": "https://streamxhd1.com/live1.php?stream=zapping_ec"
-        }
-      ]
-    },
-    {
-      "hora": "20:00",
-      "deporte": "Baloncesto",
-      "competicion": "NBA Cup",
-      "pais": "NBA",
-      "evento": "San Antonio Spurs vs Boston Celtics",
-      "estado": "PRONTO",
-      "servidores": [
-        {
-          "canal": "NBA League Pass 1",
-          "url": "https://streamxhd1.com/live1.php?stream=nba1"
-        },
-        {
-          "canal": "Prime Video 1",
-          "url": "https://streamxhd1.com/live1.php?stream=amazon1"
-        }
-      ]
-    },
-    {
-      "hora": "20:00",
-      "deporte": "Boxeo",
-      "competicion": "Boxeo",
-      "pais": "BOX",
-      "evento": "Erik Miloc vs Samuel Avendaño",
-      "estado": "PRONTO",
-      "servidores": [
-        {
-          "canal": "ESPN 2",
-          "url": "https://streamxhd1.com/live1.php?stream=espn2"
-        }
-      ]
-    }
-  ]
-}
+[
+  {
+    "id": "liga-arabia-saudita-al-qadisiya-vs-al-fateh-20261211",
+    "team1": "Al Qadisiya",
+    "team2": "Al Fateh",
+    "logo1": "",
+    "logo2": "",
+    "competition": "Liga Arabia Saudita",
+    "score": "",
+    "date": "2026-12-11",
+    "startTime": "06:40",
+    "endTime": "08:40",
+    "signals": [
+      {
+        "label": "FOX Deportes USA",
+        "url": "https://streamxhd1.com/live1.php?stream=fox_deportes_usa"
+      }
+    ]
+  },
+  {
+    "id": "liga-arabia-saudita-al-kholood-vs-al-hilal-20261211",
+    "team1": "Al Kholood",
+    "team2": "Al Hilal",
+    "logo1": "",
+    "logo2": "",
+    "competition": "Liga Arabia Saudita",
+    "score": "",
+    "date": "2026-12-11",
+    "startTime": "09:50",
+    "endTime": "11:50",
+    "signals": [
+      {
+        "label": "FOX Deportes USA",
+        "url": "https://streamxhd1.com/live1.php?stream=fox_deportes_usa"
+      }
+    ]
+  },
+  {
+    "id": "mundial-femenino-2027-sorteo-final-20261211",
+    "team1": "Sorteo Final",
+    "team2": "",
+    "logo1": "",
+    "logo2": "",
+    "competition": "Mundial Femenino 2027",
+    "score": "",
+    "date": "2026-12-11",
+    "startTime": "11:30",
+    "endTime": "13:30",
+    "signals": [
+      {
+        "label": "DSports PE",
+        "url": "https://streamxhd1.com/live1.php?stream=dsportspe"
+      }
+    ]
+  },
+  {
+    "id": "superliga-turquia-corum-fk-vs-amedspor-20261211",
+    "team1": "Çorum FK",
+    "team2": "Amedspor",
+    "logo1": "",
+    "logo2": "",
+    "competition": "Superliga Turquía",
+    "score": "",
+    "date": "2026-12-11",
+    "startTime": "12:00",
+    "endTime": "14:00",
+    "signals": [
+      {
+        "label": "Disney",
+        "url": "https://streamxhd1.com/live1.php?stream=disney1"
+      }
+    ]
+  },
+  {
+    "id": "2-bundesliga-magdeburgo-vs-nuremberg-20261211",
+    "team1": "Magdeburgo",
+    "team2": "Núremberg",
+    "logo1": "",
+    "logo2": "",
+    "competition": "2. Bundesliga",
+    "score": "",
+    "date": "2026-12-11",
+    "startTime": "12:30",
+    "endTime": "14:30",
+    "signals": [
+      {
+        "label": "FOX Sports 3 AR",
+        "url": "https://streamxhd1.com/live1.php?stream=fox3ar"
+      }
+    ]
+  },
+  {
+    "id": "2-bundesliga-arminia-bielefeld-vs-kaiserslautern-20261211",
+    "team1": "Arminia Bielefeld",
+    "team2": "Kaiserslautern",
+    "logo1": "",
+    "logo2": "",
+    "competition": "2. Bundesliga",
+    "score": "",
+    "date": "2026-12-11",
+    "startTime": "12:30",
+    "endTime": "14:30",
+    "signals": [
+      {
+        "label": "Disney +",
+        "url": "https://streamxhd1.com/live1.php?stream=disney2"
+      }
+    ]
+  },
+  {
+    "id": "next-gen-atp-finals-round-robin---dia-3-20261211",
+    "team1": "Round Robin - Día 3",
+    "team2": "",
+    "logo1": "",
+    "logo2": "",
+    "competition": "Next Gen ATP Finals",
+    "score": "",
+    "date": "2026-12-11",
+    "startTime": "13:30",
+    "endTime": "15:30",
+    "signals": [
+      {
+        "label": "Disney +",
+        "url": "https://streamxhd1.com/live1.php?stream=disney3"
+      },
+      {
+        "label": "ESPN 4",
+        "url": "https://streamxhd1.com/live1.php?stream=espn4"
+      }
+    ]
+  },
+  {
+    "id": "bundesliga-hamburgo-vs-schalke-04-20261211",
+    "team1": "Hamburgo",
+    "team2": "Schalke 04",
+    "logo1": "",
+    "logo2": "",
+    "competition": "Bundesliga",
+    "score": "",
+    "date": "2026-12-11",
+    "startTime": "14:30",
+    "endTime": "16:30",
+    "signals": [
+      {
+        "label": "Disney +",
+        "url": "https://streamxhd1.com/live1.php?stream=disney4"
+      },
+      {
+        "label": "ESPN 5",
+        "url": "https://streamxhd1.com/live1.php?stream=espn5"
+      }
+    ]
+  },
+  {
+    "id": "laliga-hypermotion-almeria-vs-albacete-20261211",
+    "team1": "Almería",
+    "team2": "Albacete",
+    "logo1": "",
+    "logo2": "",
+    "competition": "LaLiga Hypermotion",
+    "score": "",
+    "date": "2026-12-11",
+    "startTime": "14:30",
+    "endTime": "16:30",
+    "signals": [
+      {
+        "label": "LaLiga Hypermotion",
+        "url": "https://streamxhd1.com/live1.php?stream=laligahypermotion"
+      }
+    ]
+  },
+  {
+    "id": "serie-a-udinese-vs-frosinone-20261211",
+    "team1": "Udinese",
+    "team2": "Frosinone",
+    "logo1": "",
+    "logo2": "",
+    "competition": "Serie A",
+    "score": "",
+    "date": "2026-12-11",
+    "startTime": "14:45",
+    "endTime": "16:45",
+    "signals": [
+      {
+        "label": "Disney +",
+        "url": "https://streamxhd1.com/live1.php?stream=disney5"
+      },
+      {
+        "label": "Universo",
+        "url": "https://streamxhd1.com/live1.php?stream=universo"
+      }
+    ]
+  },
+  {
+    "id": "ligue-1-auxerre-vs-toulouse-20261211",
+    "team1": "Auxerre",
+    "team2": "Toulouse",
+    "logo1": "",
+    "logo2": "",
+    "competition": "Ligue 1",
+    "score": "",
+    "date": "2026-12-11",
+    "startTime": "14:45",
+    "endTime": "16:45",
+    "signals": [
+      {
+        "label": "Disney +",
+        "url": "https://streamxhd1.com/live1.php?stream=disney6"
+      }
+    ]
+  },
+  {
+    "id": "laliga-elche-vs-sevilla-20261211",
+    "team1": "Elche",
+    "team2": "Sevilla",
+    "logo1": "",
+    "logo2": "",
+    "competition": "LaLiga",
+    "score": "",
+    "date": "2026-12-11",
+    "startTime": "15:00",
+    "endTime": "17:00",
+    "signals": [
+      {
+        "label": "Disney +",
+        "url": "https://streamxhd1.com/live1.php?stream=disney7"
+      },
+      {
+        "label": "ESPN 2",
+        "url": "https://streamxhd1.com/live1.php?stream=espn2"
+      },
+      {
+        "label": "ESPN 2 AR",
+        "url": "https://streamxhd1.com/live1.php?stream=espn2ar"
+      },
+      {
+        "label": "ESPN Deportes",
+        "url": "https://streamxhd1.com/live1.php?stream=espndeportes"
+      }
+    ]
+  },
+  {
+    "id": "championship-bolton-wanderers-vs-wrexham-20261211",
+    "team1": "Bolton Wanderers",
+    "team2": "Wrexham",
+    "logo1": "",
+    "logo2": "",
+    "competition": "Championship",
+    "score": "",
+    "date": "2026-12-11",
+    "startTime": "15:00",
+    "endTime": "17:00",
+    "signals": [
+      {
+        "label": "ESPN 7",
+        "url": "https://streamxhd1.com/live1.php?stream=espn7"
+      }
+    ]
+  },
+  {
+    "id": "liga-ecuador-mushuc-runa-vs-deportivo-cuenca-20261211",
+    "team1": "Mushuc Runa",
+    "team2": "Deportivo Cuenca",
+    "logo1": "",
+    "logo2": "",
+    "competition": "Liga Ecuador",
+    "score": "",
+    "date": "2026-12-11",
+    "startTime": "15:30",
+    "endTime": "17:30",
+    "signals": [
+      {
+        "label": "Zapping Sports",
+        "url": "https://streamxhd1.com/live1.php?stream=zapping_ec"
+      }
+    ]
+  },
+  {
+    "id": "nba-cup-san-antonio-spurs-vs-boston-celtics-20261211",
+    "team1": "San Antonio Spurs",
+    "team2": "Boston Celtics",
+    "logo1": "",
+    "logo2": "",
+    "competition": "NBA Cup",
+    "score": "",
+    "date": "2026-12-11",
+    "startTime": "20:00",
+    "endTime": "22:00",
+    "signals": [
+      {
+        "label": "NBA League Pass 1",
+        "url": "https://streamxhd1.com/live1.php?stream=nba1"
+      },
+      {
+        "label": "Prime Video 1",
+        "url": "https://streamxhd1.com/live1.php?stream=amazon1"
+      }
+    ]
+  },
+  {
+    "id": "boxeo-erik-miloc-vs-samuel-avendano-20261211",
+    "team1": "Erik Miloc",
+    "team2": "Samuel Avendaño",
+    "logo1": "",
+    "logo2": "",
+    "competition": "Boxeo",
+    "score": "",
+    "date": "2026-12-11",
+    "startTime": "20:00",
+    "endTime": "22:00",
+    "signals": [
+      {
+        "label": "ESPN 2",
+        "url": "https://streamxhd1.com/live1.php?stream=espn2"
+      }
+    ]
+  }
+]

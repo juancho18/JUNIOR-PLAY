@@ -896,7 +896,7 @@
         <section class="bg-[#161b2c] border border-white/10 rounded-2xl p-4 space-y-3" aria-label="Fuente externa de eventos">
           <div>
             <h3 class="text-sm font-extrabold text-white">Fuente externa eventos.json</h3>
-            <p class="text-xs text-gray-400 mt-1">Consulta un archivo JSON con CORS habilitado y usa los datos locales guardados si no responde.</p>
+            <p class="text-xs text-gray-400 mt-1">Fuente compartida de eventos para todas las apps. Puedes configurar otra URL si lo necesitas.</p>
           </div>
           <div class="flex gap-2">
             <input id="eventsFeedUrlInput" type="url" placeholder="./eventos.json o https://.../eventos.json" onkeydown="if(event.key === 'Enter') saveAndSyncEventsFeed()" class="min-w-0 flex-1 bg-[#07090f] border border-white/15 focus:border-[#2f6bff] rounded-xl px-3.5 py-2 text-xs font-mono text-white placeholder-gray-500 outline-none" />
@@ -1145,7 +1145,7 @@
     const EVENTS_STORAGE_KEY = 'junior_play_events_v5';
     const EVENTS_FEED_URL_KEY = 'junior_play_events_feed_url_v1';
     const EMBED_SANDBOX_STORAGE_KEY = 'junior_play_embed_sandbox_v1';
-    const DEFAULT_EVENTS_FEED_URL = './eventos.json';
+    const DEFAULT_EVENTS_FEED_URL = 'https://raw.githubusercontent.com/juancho18/JUNIOR-PLAY/main/eventos.json';
     const EVENTS_SYNC_INTERVAL_MS = 30000;
     const EMBED_LOAD_TIMEOUT_MS = 6500;
     const CREATOR_PIN = '301418';
@@ -2007,7 +2007,11 @@
 
       try {
         const savedFeedUrl = localStorage.getItem(EVENTS_FEED_URL_KEY);
-        if (savedFeedUrl && savedFeedUrl.trim()) eventsFeedUrl = savedFeedUrl.trim();
+        if (savedFeedUrl && savedFeedUrl.trim()) {
+          const savedUrl = savedFeedUrl.trim();
+          if (/^https?:\/\//i.test(savedUrl)) eventsFeedUrl = savedUrl;
+          else localStorage.setItem(EVENTS_FEED_URL_KEY, DEFAULT_EVENTS_FEED_URL);
+        }
       } catch (_e) {}
       updateEventsSyncUi();
 

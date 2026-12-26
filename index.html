@@ -381,14 +381,14 @@
       button, a, input, select, textarea, [tabindex="0"] { font-size: max(1em, 16px); }
     }
 
-    /* ===== PANTALLA HORIZONTAL: CUADRÍCULA A LA IZQUIERDA, REPRODUCTOR A LA DERECHA ===== */
+    /* ===== PANTALLA HORIZONTAL: 30% LISTADO EN LÍNEAS (IZQUIERDA), 70% REPRODUCTOR (DERECHA) ===== */
     @media (orientation: landscape) and (min-width: 560px) {
       body.jp-landscape-split:not(.jp-fs-active) {
         overflow: hidden;
       }
 
       body.jp-landscape-split:not(.jp-fs-active) #app.app-frame {
-        width: 55%;
+        width: 30%;
         max-width: none;
         margin: 0;
         height: 100vh;
@@ -402,10 +402,10 @@
 
       body.jp-landscape-split:not(.jp-fs-active) #activePlayerSection {
         top: 0;
-        left: 55%;
+        left: 30%;
         right: 0;
         bottom: 0;
-        width: 45%;
+        width: 70%;
         max-width: none;
         transform: none;
         border-bottom: none;
@@ -423,9 +423,9 @@
 
       body.jp-landscape-split:not(.jp-fs-active) #collapsedPlayerBar {
         top: 0;
-        left: 55%;
+        left: 30%;
         right: 0;
-        width: 45%;
+        width: 70%;
         max-width: none;
         transform: none;
       }
@@ -434,7 +434,7 @@
         top: auto !important;
         bottom: 0;
         left: 0;
-        width: 55%;
+        width: 30%;
         max-width: none;
         transform: none;
         z-index: 45;
@@ -447,19 +447,35 @@
 
       body.jp-landscape-split:not(.jp-fs-active) #allChannelsGrid,
       body.jp-landscape-split:not(.jp-fs-active) #searchResultsContainer {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      body.jp-landscape-split:not(.jp-fs-active) #allChannelsGrid .channel-card {
+        flex-direction: row;
+        align-items: center;
         gap: 10px;
+        padding: 6px;
+        border-radius: 14px;
+        background: #121624;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      body.jp-landscape-split:not(.jp-fs-active) #allChannelsGrid .channel-card .jp-logo-box {
+        width: 72px;
+        height: 44px;
+        aspect-ratio: auto;
+        flex-shrink: 0;
+        border-radius: 10px;
+      }
+
+      body.jp-landscape-split:not(.jp-fs-active) #allChannelsGrid .channel-card > div:last-child {
+        min-width: 0;
+        flex: 1;
       }
 
       body.jp-landscape-split:not(.jp-fs-active) #eventsListContainer {
         grid-template-columns: 1fr;
-      }
-    }
-
-    @media (orientation: landscape) and (min-width: 1200px) {
-      body.jp-landscape-split:not(.jp-fs-active) #allChannelsGrid,
-      body.jp-landscape-split:not(.jp-fs-active) #searchResultsContainer {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
 

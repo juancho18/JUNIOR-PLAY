@@ -1,27 +1,41 @@
 [
   {
-    "id": "pro-league-al-ittihad-fc-vs-al-taawon-20270101",
-    "team1": "Al-Ittihad FC",
-    "team2": "Al Taawon",
+    "id": "league-two-accrington-st-vs-shrewsbury-20270101",
+    "team1": "Accrington ST",
+    "team2": "Shrewsbury",
+    "logo1": "",
+    "logo2": "",
+    "competition": "League Two",
+    "score": "",
+    "date": "2027-01-01",
+    "startTime": "10:00",
+    "endTime": "12:00",
+    "signals": [
+      {
+        "label": "Disney 1",
+        "url": "https://la18tv.su/vivo/canales.php?stream=disney1"
+      }
+    ]
+  },
+  {
+    "id": "pro-league-al-nassr-vs-al-hilal-saudi-fc-20270101",
+    "team1": "Al-Nassr",
+    "team2": "Al-Hilal Saudi FC",
     "logo1": "",
     "logo2": "",
     "competition": "Pro League",
     "score": "",
     "date": "2027-01-01",
-    "startTime": "12:00",
-    "endTime": "14:00",
+    "startTime": "11:30",
+    "endTime": "13:30",
     "signals": [
       {
         "label": "Fox Deportes",
         "url": "https://la18tv.su/vivo/canales.php?stream=foxdeportes"
       },
       {
-        "label": "Foxsoccerplus",
-        "url": "https://la18tv.su/vivo/canales.php?stream=foxsoccerplus"
-      },
-      {
-        "label": "Sportv",
-        "url": "https://la18tv.su/vivo/canales.php?stream=sportv"
+        "label": "Fox Sports 2",
+        "url": "https://la18tv.su/vivo/canales.php?stream=foxsports2_usa"
       },
       {
         "label": "Foxdeportestv",
@@ -30,164 +44,62 @@
     ]
   },
   {
-    "id": "nba-charlotte-hornets-vs-san-antonio-spurs-20270101",
-    "team1": "Charlotte Hornets",
-    "team2": "San Antonio Spurs",
+    "id": "championship-burnley-vs-sheffield-utd-20270101",
+    "team1": "Burnley",
+    "team2": "Sheffield Utd",
     "logo1": "",
     "logo2": "",
-    "competition": "NBA",
+    "competition": "Championship",
     "score": "",
     "date": "2027-01-01",
-    "startTime": "13:00",
-    "endTime": "15:00",
+    "startTime": "12:30",
+    "endTime": "14:30",
     "signals": [
       {
-        "label": "Nba 01",
-        "url": "https://la18tv.su/vivo/canales.php?stream=nba01"
+        "label": "ESPN 5",
+        "url": "https://la18tv.su/vivo/canales.php?stream=espn5"
+      },
+      {
+        "label": "Disney 2",
+        "url": "https://la18tv.su/vivo/canales.php?stream=disney2"
+      },
+      {
+        "label": "Espn5tv",
+        "url": "https://www.golperutv.xyz/sw3.html?get=https://www.golperutv.xyz/repro/espn5tv.html"
+      },
+      {
+        "label": "ESPN 2",
+        "url": "https://la18tv.su/vivo/canales.php?stream=espn2mx"
       }
     ]
   },
   {
-    "id": "nba-atlanta-hawks-vs-milwaukee-bucks-20270101",
-    "team1": "Atlanta Hawks",
-    "team2": "Milwaukee Bucks",
+    "id": "premier-league-leeds-vs-everton-20270101",
+    "team1": "Leeds",
+    "team2": "Everton",
     "logo1": "",
     "logo2": "",
-    "competition": "NBA",
+    "competition": "Premier League",
     "score": "",
     "date": "2027-01-01",
     "startTime": "15:00",
     "endTime": "17:00",
     "signals": [
       {
-        "label": "Nba 03",
-        "url": "https://la18tv.su/vivo/canales.php?stream=nba03"
-      }
-    ]
-  },
-  {
-    "id": "nba-cleveland-cavaliers-vs-la-clippers-20270101",
-    "team1": "Cleveland Cavaliers",
-    "team2": "LA Clippers",
-    "logo1": "",
-    "logo2": "",
-    "competition": "NBA",
-    "score": "",
-    "date": "2027-01-01",
-    "startTime": "15:00",
-    "endTime": "17:00",
-    "signals": [
+        "label": "ESPN",
+        "url": "https://la18tv.su/vivo/canales.php?stream=espn"
+      },
       {
-        "label": "Nba 02",
-        "url": "https://la18tv.su/vivo/canales.php?stream=nba02"
-      }
-    ]
-  },
-  {
-    "id": "nba-indiana-pacers-vs-orlando-magic-20270101",
-    "team1": "Indiana Pacers",
-    "team2": "Orlando Magic",
-    "logo1": "",
-    "logo2": "",
-    "competition": "NBA",
-    "score": "",
-    "date": "2027-01-01",
-    "startTime": "15:00",
-    "endTime": "17:00",
-    "signals": [
+        "label": "Disney 5",
+        "url": "https://la18tv.su/vivo/canales.php?stream=disney5"
+      },
       {
-        "label": "Nba 04",
-        "url": "https://la18tv.su/vivo/canales.php?stream=nba04"
-      }
-    ]
-  },
-  {
-    "id": "nba-minnesota-timberwolves-vs-denver-nuggets-20270101",
-    "team1": "Minnesota Timberwolves",
-    "team2": "Denver Nuggets",
-    "logo1": "",
-    "logo2": "",
-    "competition": "NBA",
-    "score": "",
-    "date": "2027-01-01",
-    "startTime": "16:00",
-    "endTime": "18:00",
-    "signals": [
+        "label": "Espnmovil",
+        "url": "https://www.golperutv.xyz/sw3.html?get=https://www.golperutv.xyz/repro/espnmovil.html"
+      },
       {
-        "label": "Nba 05",
-        "url": "https://la18tv.su/vivo/canales.php?stream=nba05"
-      }
-    ]
-  },
-  {
-    "id": "nba-sacramento-kings-vs-brooklyn-nets-20270101",
-    "team1": "Sacramento Kings",
-    "team2": "Brooklyn Nets",
-    "logo1": "",
-    "logo2": "",
-    "competition": "NBA",
-    "score": "",
-    "date": "2027-01-01",
-    "startTime": "18:00",
-    "endTime": "20:00",
-    "signals": [
-      {
-        "label": "Nba 06",
-        "url": "https://la18tv.su/vivo/canales.php?stream=nba06"
-      }
-    ]
-  },
-  {
-    "id": "nba-new-orleans-pelicans-vs-los-angeles-lakers-20270101",
-    "team1": "New Orleans Pelicans",
-    "team2": "Los Angeles Lakers",
-    "logo1": "",
-    "logo2": "",
-    "competition": "NBA",
-    "score": "",
-    "date": "2027-01-01",
-    "startTime": "20:00",
-    "endTime": "22:00",
-    "signals": [
-      {
-        "label": "Nba 07",
-        "url": "https://la18tv.su/vivo/canales.php?stream=nba07"
-      }
-    ]
-  },
-  {
-    "id": "nba-oklahoma-city-thunder-vs-miami-heat-20270101",
-    "team1": "Oklahoma City Thunder",
-    "team2": "Miami Heat",
-    "logo1": "",
-    "logo2": "",
-    "competition": "NBA",
-    "score": "",
-    "date": "2027-01-01",
-    "startTime": "20:00",
-    "endTime": "22:00",
-    "signals": [
-      {
-        "label": "Nba 08",
-        "url": "https://la18tv.su/vivo/canales.php?stream=nba08"
-      }
-    ]
-  },
-  {
-    "id": "nba-phoenix-suns-vs-new-york-knicks-20270101",
-    "team1": "Phoenix Suns",
-    "team2": "New York Knicks",
-    "logo1": "",
-    "logo2": "",
-    "competition": "NBA",
-    "score": "",
-    "date": "2027-01-01",
-    "startTime": "21:00",
-    "endTime": "23:00",
-    "signals": [
-      {
-        "label": "Nba 09",
-        "url": "https://la18tv.su/vivo/canales.php?stream=nba09"
+        "label": "Universo",
+        "url": "https://la18tv.su/vivo/canales.php?stream=universo"
       }
     ]
   }

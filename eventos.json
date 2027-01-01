@@ -1,13 +1,13 @@
 [
   {
-    "id": "pro-league-al-ittihad-fc-vs-al-taawon-20261231",
+    "id": "pro-league-al-ittihad-fc-vs-al-taawon-20270101",
     "team1": "Al-Ittihad FC",
     "team2": "Al Taawon",
     "logo1": "",
     "logo2": "",
     "competition": "Pro League",
     "score": "",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "startTime": "12:00",
     "endTime": "14:00",
     "signals": [
@@ -30,14 +30,14 @@
     ]
   },
   {
-    "id": "nba-charlotte-hornets-vs-san-antonio-spurs-20261231",
+    "id": "nba-charlotte-hornets-vs-san-antonio-spurs-20270101",
     "team1": "Charlotte Hornets",
     "team2": "San Antonio Spurs",
     "logo1": "",
     "logo2": "",
     "competition": "NBA",
     "score": "",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "startTime": "13:00",
     "endTime": "15:00",
     "signals": [
@@ -48,14 +48,14 @@
     ]
   },
   {
-    "id": "nba-atlanta-hawks-vs-milwaukee-bucks-20261231",
+    "id": "nba-atlanta-hawks-vs-milwaukee-bucks-20270101",
     "team1": "Atlanta Hawks",
     "team2": "Milwaukee Bucks",
     "logo1": "",
     "logo2": "",
     "competition": "NBA",
     "score": "",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "startTime": "15:00",
     "endTime": "17:00",
     "signals": [
@@ -66,14 +66,14 @@
     ]
   },
   {
-    "id": "nba-cleveland-cavaliers-vs-la-clippers-20261231",
+    "id": "nba-cleveland-cavaliers-vs-la-clippers-20270101",
     "team1": "Cleveland Cavaliers",
     "team2": "LA Clippers",
     "logo1": "",
     "logo2": "",
     "competition": "NBA",
     "score": "",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "startTime": "15:00",
     "endTime": "17:00",
     "signals": [
@@ -84,14 +84,14 @@
     ]
   },
   {
-    "id": "nba-indiana-pacers-vs-orlando-magic-20261231",
+    "id": "nba-indiana-pacers-vs-orlando-magic-20270101",
     "team1": "Indiana Pacers",
     "team2": "Orlando Magic",
     "logo1": "",
     "logo2": "",
     "competition": "NBA",
     "score": "",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "startTime": "15:00",
     "endTime": "17:00",
     "signals": [
@@ -102,14 +102,14 @@
     ]
   },
   {
-    "id": "nba-minnesota-timberwolves-vs-denver-nuggets-20261231",
+    "id": "nba-minnesota-timberwolves-vs-denver-nuggets-20270101",
     "team1": "Minnesota Timberwolves",
     "team2": "Denver Nuggets",
     "logo1": "",
     "logo2": "",
     "competition": "NBA",
     "score": "",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "startTime": "16:00",
     "endTime": "18:00",
     "signals": [
@@ -120,14 +120,14 @@
     ]
   },
   {
-    "id": "nba-sacramento-kings-vs-brooklyn-nets-20261231",
+    "id": "nba-sacramento-kings-vs-brooklyn-nets-20270101",
     "team1": "Sacramento Kings",
     "team2": "Brooklyn Nets",
     "logo1": "",
     "logo2": "",
     "competition": "NBA",
     "score": "",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "startTime": "18:00",
     "endTime": "20:00",
     "signals": [
@@ -138,14 +138,14 @@
     ]
   },
   {
-    "id": "nba-new-orleans-pelicans-vs-los-angeles-lakers-20261231",
+    "id": "nba-new-orleans-pelicans-vs-los-angeles-lakers-20270101",
     "team1": "New Orleans Pelicans",
     "team2": "Los Angeles Lakers",
     "logo1": "",
     "logo2": "",
     "competition": "NBA",
     "score": "",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "startTime": "20:00",
     "endTime": "22:00",
     "signals": [
@@ -156,14 +156,14 @@
     ]
   },
   {
-    "id": "nba-oklahoma-city-thunder-vs-miami-heat-20261231",
+    "id": "nba-oklahoma-city-thunder-vs-miami-heat-20270101",
     "team1": "Oklahoma City Thunder",
     "team2": "Miami Heat",
     "logo1": "",
     "logo2": "",
     "competition": "NBA",
     "score": "",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "startTime": "20:00",
     "endTime": "22:00",
     "signals": [
@@ -174,14 +174,14 @@
     ]
   },
   {
-    "id": "nba-phoenix-suns-vs-new-york-knicks-20261231",
+    "id": "nba-phoenix-suns-vs-new-york-knicks-20270101",
     "team1": "Phoenix Suns",
     "team2": "New York Knicks",
     "logo1": "",
     "logo2": "",
     "competition": "NBA",
     "score": "",
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "startTime": "21:00",
     "endTime": "23:00",
     "signals": [

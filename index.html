@@ -1145,7 +1145,8 @@
     const EVENTS_STORAGE_KEY = 'junior_play_events_v5';
     const EVENTS_FEED_URL_KEY = 'junior_play_events_feed_url_v1';
     const EMBED_SANDBOX_STORAGE_KEY = 'junior_play_embed_sandbox_v1';
-    const DEFAULT_EVENTS_FEED_URL = 'https://raw.githubusercontent.com/juancho18/JUNIOR-PLAY/main/eventos.json';
+    const DEFAULT_EVENTS_FEED_URL = 'https://la18tv.su/eventos/json/agenda123.json';
+    const FALLBACK_EVENTS_FEED_URL = 'https://raw.githubusercontent.com/juancho18/JUNIOR-PLAY/main/eventos.json';
     const EVENTS_SYNC_INTERVAL_MS = 30000;
     const EMBED_LOAD_TIMEOUT_MS = 6500;
     const CREATOR_PIN = '301418';
@@ -1913,30 +1914,34 @@
         updateEventsSyncUi();
         return;
       }
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 6000);
-      try {
-        const res = await fetch(targetUrl, { cache: 'no-store', signal: controller.signal });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        const list = Array.isArray(data) ? data : Array.isArray(data?.events) ? data.events : null;
-        if (!list) throw new Error('JSON sin arreglo de eventos');
-        const applied = mergeExternalEvents(list);
-        if (!applied) throw new Error('Sin eventos válidos en el JSON');
-        eventsSyncSourceLabel = 'Sincronizado JSON';
-        updateEventsSyncUi();
-        renderEventsTab();
-        if (state.isFullscreen && dom.fsChannelsOverlay && !dom.fsChannelsOverlay.classList.contains('hidden')) {
-          renderFullscreenChannelsDrawer(getFilteredChannels());
+      const feedUrls = [...new Set([targetUrl, FALLBACK_EVENTS_FEED_URL])];
+      for (const feedUrl of feedUrls) {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 6000);
+        try {
+          const res = await fetch(feedUrl, { cache: 'no-store', signal: controller.signal });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const list = Array.isArray(data) ? data : Array.isArray(data?.events) ? data.events : null;
+          if (!list) throw new Error('JSON sin arreglo de eventos');
+          const applied = mergeExternalEvents(list);
+          if (!applied) throw new Error('Sin eventos válidos en el JSON');
+          eventsSyncSourceLabel = feedUrl === targetUrl ? 'Sincronizado JSON' : 'Respaldo JSON';
+          updateEventsSyncUi();
+          renderEventsTab();
+          if (state.isFullscreen && dom.fsChannelsOverlay && !dom.fsChannelsOverlay.classList.contains('hidden')) {
+            renderFullscreenChannelsDrawer(getFilteredChannels());
+          }
+          if (notifyOnManual) showToast('Eventos sincronizados desde JSON');
+          return;
+        } catch (_e) {
+        } finally {
+          clearTimeout(timeoutId);
         }
-        if (notifyOnManual) showToast('Eventos sincronizados desde JSON');
-      } catch (_e) {
-        eventsSyncSourceLabel = 'Respaldo local';
-        updateEventsSyncUi();
-        if (notifyOnManual) showToast('Sin conexión al JSON; se mantiene el respaldo local');
-      } finally {
-        clearTimeout(timeoutId);
       }
+      eventsSyncSourceLabel = 'Respaldo local';
+      updateEventsSyncUi();
+      if (notifyOnManual) showToast('Sin conexión al JSON; se mantiene el respaldo local');
     }
 
     function saveAndSyncEventsFeed() {
@@ -2009,7 +2014,10 @@
         const savedFeedUrl = localStorage.getItem(EVENTS_FEED_URL_KEY);
         if (savedFeedUrl && savedFeedUrl.trim()) {
           const savedUrl = savedFeedUrl.trim();
-          if (/^https?:\/\//i.test(savedUrl)) eventsFeedUrl = savedUrl;
+          if (savedUrl === FALLBACK_EVENTS_FEED_URL) {
+            eventsFeedUrl = DEFAULT_EVENTS_FEED_URL;
+            localStorage.setItem(EVENTS_FEED_URL_KEY, eventsFeedUrl);
+          } else if (/^https?:\/\//i.test(savedUrl)) eventsFeedUrl = savedUrl;
           else localStorage.setItem(EVENTS_FEED_URL_KEY, DEFAULT_EVENTS_FEED_URL);
         }
       } catch (_e) {}

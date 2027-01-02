@@ -232,5 +232,435 @@
         "url": "https://la18tv.su/vivo/canales.php?stream=telemundo"
       }
     ]
+  },
+  {
+    "id": "premier-league-nottingham-forest-vs-fulham-20270102",
+    "team1": "Nottingham Forest",
+    "team2": "Fulham",
+    "logo1": "",
+    "logo2": "",
+    "competition": "Premier League",
+    "score": "",
+    "date": "2027-01-02",
+    "startTime": "10:00",
+    "endTime": "12:00",
+    "signals": [
+      {
+        "label": "Disney 8",
+        "url": "https://la18tv.su/vivo/canales.php?stream=disney8"
+      }
+    ]
+  },
+  {
+    "id": "premier-league-sunderland-vs-hull-city-20270102",
+    "team1": "Sunderland",
+    "team2": "Hull City",
+    "logo1": "",
+    "logo2": "",
+    "competition": "Premier League",
+    "score": "",
+    "date": "2027-01-02",
+    "startTime": "10:00",
+    "endTime": "12:00",
+    "signals": [
+      {
+        "label": "Disney 9",
+        "url": "https://la18tv.su/vivo/canales.php?stream=disney9"
+      }
+    ]
+  },
+  {
+    "id": "laliga-levante-vs-valencia-20270102",
+    "team1": "Levante",
+    "team2": "Valencia",
+    "logo1": "",
+    "logo2": "",
+    "competition": "LaLiga",
+    "score": "",
+    "date": "2027-01-02",
+    "startTime": "10:15",
+    "endTime": "12:15",
+    "signals": [
+      {
+        "label": "Dsportsar",
+        "url": "https://la18tv.su/vivo/canales.php?stream=dsportsar"
+      },
+      {
+        "label": "Dsports Op 2",
+        "url": "https://la18tv.su/vivo/canales.php?stream=dsports_op2"
+      },
+      {
+        "label": "DSports",
+        "url": "https://la18tv.su/vivo/canales.php?stream=dsports"
+      },
+      {
+        "label": "Dsportstv",
+        "url": "https://www.golperutv.xyz/sw3.html?get=https://www.golperutv.xyz/repro/dsportstv.html"
+      },
+      {
+        "label": "ESPN Deportes",
+        "url": "https://la18tv.su/vivo/canales.php?stream=espndeportes"
+      }
+    ]
+  },
+  {
+    "id": "segunda-division-girona-vs-sabadell-20270102",
+    "team1": "Girona",
+    "team2": "Sabadell",
+    "logo1": "",
+    "logo2": "",
+    "competition": "Segunda División",
+    "score": "",
+    "date": "2027-01-02",
+    "startTime": "10:15",
+    "endTime": "12:15",
+    "signals": [
+      {
+        "label": "Hypermotion 1",
+        "url": "https://la18tv.su/vivo/canales.php?stream=hypermotion1"
+      }
+    ]
+  },
+  {
+    "id": "ligue-1-brest-vs-marseille-20270102",
+    "team1": "Brest",
+    "team2": "Marseille",
+    "logo1": "",
+    "logo2": "",
+    "competition": "Ligue 1",
+    "score": "",
+    "date": "2027-01-02",
+    "startTime": "11:00",
+    "endTime": "13:00",
+    "signals": [
+      {
+        "label": "ESPN 4",
+        "url": "https://la18tv.su/vivo/canales.php?stream=espn4"
+      },
+      {
+        "label": "Disney 10",
+        "url": "https://la18tv.su/vivo/canales.php?stream=disney10"
+      },
+      {
+        "label": "Espn4tv",
+        "url": "https://www.golperutv.xyz/sw3.html?get=https://www.golperutv.xyz/repro/espn4tv.html"
+      },
+      {
+        "label": "BeIN Sports Español",
+        "url": "https://la18tv.su/vivo/canales.php?stream=beinsportes"
+      }
+    ]
+  },
+  {
+    "id": "pro-league-al-qadisiyah-fc-vs-al-khaleej-saihat-20270102",
+    "team1": "Al-Qadisiyah FC",
+    "team2": "Al Khaleej Saihat",
+    "logo1": "",
+    "logo2": "",
+    "competition": "Pro League",
+    "score": "",
+    "date": "2027-01-02",
+    "startTime": "11:30",
+    "endTime": "13:30",
+    "signals": [
+      {
+        "label": "Fox Deportes",
+        "url": "https://la18tv.su/vivo/canales.php?stream=foxdeportes"
+      },
+      {
+        "label": "Foxsoccerplus",
+        "url": "https://la18tv.su/vivo/canales.php?stream=foxsoccerplus"
+      },
+      {
+        "label": "Foxdeportestv",
+        "url": "https://www.golperutv.xyz/sw3.html?get=https://www.golperutv.xyz/repro/foxdeportestv.html"
+      }
+    ]
+  },
+  {
+    "id": "serie-a-roma-vs-frosinone-20270102",
+    "team1": "Roma",
+    "team2": "Frosinone",
+    "logo1": "",
+    "logo2": "",
+    "competition": "Serie A",
+    "score": "",
+    "date": "2027-01-02",
+    "startTime": "12:00",
+    "endTime": "14:00",
+    "signals": [
+      {
+        "label": "ESPN 2",
+        "url": "https://la18tv.su/vivo/canales.php?stream=espn2"
+      },
+      {
+        "label": "Disney 11",
+        "url": "https://la18tv.su/vivo/canales.php?stream=disney11"
+      },
+      {
+        "label": "Espn2tv",
+        "url": "https://www.golperutv.xyz/sw3.html?get=https://www.golperutv.xyz/repro/espn2tv.html"
+      },
+      {
+        "label": "ESPN",
+        "url": "https://la18tv.su/vivo/canales.php?stream=espnmx"
+      },
+      {
+        "label": "Telemundo",
+        "url": "https://la18tv.su/vivo/canales.php?stream=telemundo"
+      }
+    ]
+  },
+  {
+    "id": "laliga-real-sociedad-vs-osasuna-20270102",
+    "team1": "Real Sociedad",
+    "team2": "Osasuna",
+    "logo1": "",
+    "logo2": "",
+    "competition": "LaLiga",
+    "score": "",
+    "date": "2027-01-02",
+    "startTime": "12:30",
+    "endTime": "14:30",
+    "signals": [
+      {
+        "label": "ESPN 3",
+        "url": "https://la18tv.su/vivo/canales.php?stream=espn3"
+      },
+      {
+        "label": "Disney 13",
+        "url": "https://la18tv.su/vivo/canales.php?stream=disney13"
+      },
+      {
+        "label": "Espn3tv",
+        "url": "https://www.golperutv.xyz/sw3.html?get=https://www.golperutv.xyz/repro/espn3tv.html"
+      },
+      {
+        "label": "ESPN Deportes",
+        "url": "https://la18tv.su/vivo/canales.php?stream=espndeportes"
+      }
+    ]
+  },
+  {
+    "id": "segunda-division-real-valladolid-vs-burgos-20270102",
+    "team1": "Real Valladolid",
+    "team2": "Burgos",
+    "logo1": "",
+    "logo2": "",
+    "competition": "Segunda División",
+    "score": "",
+    "date": "2027-01-02",
+    "startTime": "12:30",
+    "endTime": "14:30",
+    "signals": [
+      {
+        "label": "Hypermotion 1",
+        "url": "https://la18tv.su/vivo/canales.php?stream=hypermotion1"
+      }
+    ]
+  },
+  {
+    "id": "premier-league-bournemouth-vs-aston-villa-20270102",
+    "team1": "Bournemouth",
+    "team2": "Aston Villa",
+    "logo1": "",
+    "logo2": "",
+    "competition": "Premier League",
+    "score": "",
+    "date": "2027-01-02",
+    "startTime": "12:30",
+    "endTime": "14:30",
+    "signals": [
+      {
+        "label": "ESPN",
+        "url": "https://la18tv.su/vivo/canales.php?stream=espn"
+      },
+      {
+        "label": "Disney 12",
+        "url": "https://la18tv.su/vivo/canales.php?stream=disney12"
+      },
+      {
+        "label": "Espnmovil",
+        "url": "https://www.golperutv.xyz/sw3.html?get=https://www.golperutv.xyz/repro/espnmovil.html"
+      },
+      {
+        "label": "Universo",
+        "url": "https://la18tv.su/vivo/canales.php?stream=universo"
+      }
+    ]
+  },
+  {
+    "id": "serie-a-monza-vs-milan-20270102",
+    "team1": "Monza",
+    "team2": "Milan",
+    "logo1": "",
+    "logo2": "",
+    "competition": "Serie A",
+    "score": "",
+    "date": "2027-01-02",
+    "startTime": "14:45",
+    "endTime": "16:45",
+    "signals": [
+      {
+        "label": "ESPN 2",
+        "url": "https://la18tv.su/vivo/canales.php?stream=espn2"
+      },
+      {
+        "label": "Disney 15",
+        "url": "https://la18tv.su/vivo/canales.php?stream=disney15"
+      },
+      {
+        "label": "Espn2tv",
+        "url": "https://www.golperutv.xyz/sw3.html?get=https://www.golperutv.xyz/repro/espn2tv.html"
+      },
+      {
+        "label": "ESPN",
+        "url": "https://la18tv.su/vivo/canales.php?stream=espnmx"
+      },
+      {
+        "label": "Telemundo",
+        "url": "https://la18tv.su/vivo/canales.php?stream=telemundo"
+      },
+      {
+        "label": "Tntsports2uk",
+        "url": "https://fubolazo.com/drm/tntsports2uk.php"
+      }
+    ]
+  },
+  {
+    "id": "laliga-espanyol-vs-barcelona-20270102",
+    "team1": "Espanyol",
+    "team2": "Barcelona",
+    "logo1": "",
+    "logo2": "",
+    "competition": "LaLiga",
+    "score": "",
+    "date": "2027-01-02",
+    "startTime": "15:00",
+    "endTime": "17:00",
+    "signals": [
+      {
+        "label": "ESPN",
+        "url": "https://la18tv.su/vivo/canales.php?stream=espn"
+      },
+      {
+        "label": "Disney 16",
+        "url": "https://la18tv.su/vivo/canales.php?stream=disney16"
+      },
+      {
+        "label": "Espnmovil",
+        "url": "https://www.golperutv.xyz/sw3.html?get=https://www.golperutv.xyz/repro/espnmovil.html"
+      },
+      {
+        "label": "ESPN Deportes",
+        "url": "https://la18tv.su/vivo/canales.php?stream=espndeportes"
+      }
+    ]
+  },
+  {
+    "id": "segunda-division-granada-cf-vs-almeria-20270102",
+    "team1": "Granada CF",
+    "team2": "Almeria",
+    "logo1": "",
+    "logo2": "",
+    "competition": "Segunda División",
+    "score": "",
+    "date": "2027-01-02",
+    "startTime": "15:00",
+    "endTime": "17:00",
+    "signals": [
+      {
+        "label": "Hypermotion 1",
+        "url": "https://la18tv.su/vivo/canales.php?stream=hypermotion1"
+      },
+      {
+        "label": "Hypermotion 2",
+        "url": "https://la18tv.su/vivo/canales.php?stream=hypermotion2"
+      }
+    ]
+  },
+  {
+    "id": "ligue-1-lorient-vs-auxerre-20270102",
+    "team1": "Lorient",
+    "team2": "Auxerre",
+    "logo1": "",
+    "logo2": "",
+    "competition": "Ligue 1",
+    "score": "",
+    "date": "2027-01-02",
+    "startTime": "15:00",
+    "endTime": "17:00",
+    "signals": [
+      {
+        "label": "Disney 17",
+        "url": "https://la18tv.su/vivo/canales.php?stream=disney17"
+      }
+    ]
+  },
+  {
+    "id": "ligue-1-monaco-vs-nice-20270102",
+    "team1": "Monaco",
+    "team2": "Nice",
+    "logo1": "",
+    "logo2": "",
+    "competition": "Ligue 1",
+    "score": "",
+    "date": "2027-01-02",
+    "startTime": "15:00",
+    "endTime": "17:00",
+    "signals": [
+      {
+        "label": "ESPN 3",
+        "url": "https://la18tv.su/vivo/canales.php?stream=espn3"
+      },
+      {
+        "label": "Disney 18",
+        "url": "https://la18tv.su/vivo/canales.php?stream=disney18"
+      },
+      {
+        "label": "Espn3tv",
+        "url": "https://www.golperutv.xyz/sw3.html?get=https://www.golperutv.xyz/repro/espn3tv.html"
+      },
+      {
+        "label": "BeIN Sports Español",
+        "url": "https://la18tv.su/vivo/canales.php?stream=beinsportes"
+      }
+    ]
+  },
+  {
+    "id": "ligue-1-toulouse-vs-angers-20270102",
+    "team1": "Toulouse",
+    "team2": "Angers",
+    "logo1": "",
+    "logo2": "",
+    "competition": "Ligue 1",
+    "score": "",
+    "date": "2027-01-02",
+    "startTime": "15:00",
+    "endTime": "17:00",
+    "signals": [
+      {
+        "label": "Disney 19",
+        "url": "https://la18tv.su/vivo/canales.php?stream=disney19"
+      }
+    ]
+  },
+  {
+    "id": "ligue-1-estac-troyes-vs-rennes-20270102",
+    "team1": "Estac Troyes",
+    "team2": "Rennes",
+    "logo1": "",
+    "logo2": "",
+    "competition": "Ligue 1",
+    "score": "",
+    "date": "2027-01-02",
+    "startTime": "15:00",
+    "endTime": "17:00",
+    "signals": [
+      {
+        "label": "Disney 20",
+        "url": "https://la18tv.su/vivo/canales.php?stream=disney20"
+      }
+    ]
   }
 ]

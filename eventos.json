@@ -1,105 +1,235 @@
 [
   {
-    "id": "league-two-accrington-st-vs-shrewsbury-20270101",
-    "team1": "Accrington ST",
-    "team2": "Shrewsbury",
+    "id": "serie-a-cagliari-vs-genova-20270102",
+    "team1": "Cagliari",
+    "team2": "Génova",
     "logo1": "",
     "logo2": "",
-    "competition": "League Two",
+    "competition": "Serie A",
     "score": "",
-    "date": "2027-01-01",
-    "startTime": "10:00",
-    "endTime": "12:00",
+    "date": "2027-01-02",
+    "startTime": "06:30",
+    "endTime": "08:30",
     "signals": [
+      {
+        "label": "ESPN 2",
+        "url": "https://la18tv.su/vivo/canales.php?stream=espn2"
+      },
       {
         "label": "Disney 1",
         "url": "https://la18tv.su/vivo/canales.php?stream=disney1"
+      },
+      {
+        "label": "Espn2tv",
+        "url": "https://www.golperutv.xyz/sw3.html?get=https://www.golperutv.xyz/repro/espn2tv.html"
+      },
+      {
+        "label": "Universo",
+        "url": "https://la18tv.su/vivo/canales.php?stream=universo"
       }
     ]
   },
   {
-    "id": "pro-league-al-nassr-vs-al-hilal-saudi-fc-20270101",
-    "team1": "Al-Nassr",
-    "team2": "Al-Hilal Saudi FC",
-    "logo1": "",
-    "logo2": "",
-    "competition": "Pro League",
-    "score": "",
-    "date": "2027-01-01",
-    "startTime": "11:30",
-    "endTime": "13:30",
-    "signals": [
-      {
-        "label": "Fox Deportes",
-        "url": "https://la18tv.su/vivo/canales.php?stream=foxdeportes"
-      },
-      {
-        "label": "Fox Sports 2",
-        "url": "https://la18tv.su/vivo/canales.php?stream=foxsports2_usa"
-      },
-      {
-        "label": "Foxdeportestv",
-        "url": "https://www.golperutv.xyz/sw3.html?get=https://www.golperutv.xyz/repro/foxdeportestv.html"
-      }
-    ]
-  },
-  {
-    "id": "championship-burnley-vs-sheffield-utd-20270101",
-    "team1": "Burnley",
-    "team2": "Sheffield Utd",
-    "logo1": "",
-    "logo2": "",
-    "competition": "Championship",
-    "score": "",
-    "date": "2027-01-01",
-    "startTime": "12:30",
-    "endTime": "14:30",
-    "signals": [
-      {
-        "label": "ESPN 5",
-        "url": "https://la18tv.su/vivo/canales.php?stream=espn5"
-      },
-      {
-        "label": "Disney 2",
-        "url": "https://la18tv.su/vivo/canales.php?stream=disney2"
-      },
-      {
-        "label": "Espn5tv",
-        "url": "https://www.golperutv.xyz/sw3.html?get=https://www.golperutv.xyz/repro/espn5tv.html"
-      },
-      {
-        "label": "ESPN 2",
-        "url": "https://la18tv.su/vivo/canales.php?stream=espn2mx"
-      }
-    ]
-  },
-  {
-    "id": "premier-league-leeds-vs-everton-20270101",
-    "team1": "Leeds",
-    "team2": "Everton",
+    "id": "premier-league-brighton-vs-manchester-united-20270102",
+    "team1": "Brighton",
+    "team2": "Manchester United",
     "logo1": "",
     "logo2": "",
     "competition": "Premier League",
     "score": "",
-    "date": "2027-01-01",
-    "startTime": "15:00",
-    "endTime": "17:00",
+    "date": "2027-01-02",
+    "startTime": "07:30",
+    "endTime": "09:30",
     "signals": [
       {
         "label": "ESPN",
         "url": "https://la18tv.su/vivo/canales.php?stream=espn"
       },
       {
-        "label": "Disney 5",
-        "url": "https://la18tv.su/vivo/canales.php?stream=disney5"
+        "label": "Disney 2",
+        "url": "https://la18tv.su/vivo/canales.php?stream=disney2"
       },
       {
         "label": "Espnmovil",
         "url": "https://www.golperutv.xyz/sw3.html?get=https://www.golperutv.xyz/repro/espnmovil.html"
       },
       {
-        "label": "Universo",
-        "url": "https://la18tv.su/vivo/canales.php?stream=universo"
+        "label": "Telemundo",
+        "url": "https://la18tv.su/vivo/canales.php?stream=telemundo"
+      },
+      {
+        "label": "Tntsports1uk",
+        "url": "https://fubolazo.com/drm/tntsports1uk.php"
+      }
+    ]
+  },
+  {
+    "id": "laliga-rayo-vallecano-vs-atletico-de-madrid-20270102",
+    "team1": "Rayo Vallecano",
+    "team2": "Atlético de Madrid",
+    "logo1": "",
+    "logo2": "",
+    "competition": "LaLiga",
+    "score": "",
+    "date": "2027-01-02",
+    "startTime": "08:00",
+    "endTime": "10:00",
+    "signals": [
+      {
+        "label": "Dsportshd",
+        "url": "https://fubolazo.com/drm/dsportshd.php"
+      },
+      {
+        "label": "Dsportsar",
+        "url": "https://la18tv.su/vivo/canales.php?stream=dsportsar"
+      },
+      {
+        "label": "Dsports Op 2",
+        "url": "https://la18tv.su/vivo/canales.php?stream=dsports_op2"
+      },
+      {
+        "label": "Dsportstv",
+        "url": "https://www.golperutv.xyz/sw3.html?get=https://www.golperutv.xyz/repro/dsportstv.html"
+      },
+      {
+        "label": "ESPN Deportes",
+        "url": "https://la18tv.su/vivo/canales.php?stream=espndeportes"
+      },
+      {
+        "label": "DSports",
+        "url": "https://la18tv.su/vivo/canales.php?stream=dsports"
+      }
+    ]
+  },
+  {
+    "id": "segunda-division-eibar-vs-real-sociedad-ii-20270102",
+    "team1": "Eibar",
+    "team2": "Real Sociedad II",
+    "logo1": "",
+    "logo2": "",
+    "competition": "Segunda División",
+    "score": "",
+    "date": "2027-01-02",
+    "startTime": "08:00",
+    "endTime": "10:00",
+    "signals": [
+      {
+        "label": "Hypermotion 1",
+        "url": "https://la18tv.su/vivo/canales.php?stream=hypermotion1"
+      }
+    ]
+  },
+  {
+    "id": "serie-a-fiorentina-vs-lazio-20270102",
+    "team1": "Fiorentina",
+    "team2": "Lazio",
+    "logo1": "",
+    "logo2": "",
+    "competition": "Serie A",
+    "score": "",
+    "date": "2027-01-02",
+    "startTime": "09:00",
+    "endTime": "11:00",
+    "signals": [
+      {
+        "label": "ESPN 2",
+        "url": "https://la18tv.su/vivo/canales.php?stream=espn2"
+      },
+      {
+        "label": "Disney 3",
+        "url": "https://la18tv.su/vivo/canales.php?stream=disney3"
+      },
+      {
+        "label": "Espn2tv",
+        "url": "https://www.golperutv.xyz/sw3.html?get=https://www.golperutv.xyz/repro/espn2tv.html"
+      },
+      {
+        "label": "ESPN",
+        "url": "https://la18tv.su/vivo/canales.php?stream=espnmx"
+      }
+    ]
+  },
+  {
+    "id": "serie-a-torino-vs-venecia-20270102",
+    "team1": "Torino",
+    "team2": "Venecia",
+    "logo1": "",
+    "logo2": "",
+    "competition": "Serie A",
+    "score": "",
+    "date": "2027-01-02",
+    "startTime": "09:00",
+    "endTime": "11:00",
+    "signals": [
+      {
+        "label": "Disney 4",
+        "url": "https://la18tv.su/vivo/canales.php?stream=disney4"
+      }
+    ]
+  },
+  {
+    "id": "premier-league-arsenal-vs-ipswich-town-20270102",
+    "team1": "Arsenal",
+    "team2": "Ipswich Town",
+    "logo1": "",
+    "logo2": "",
+    "competition": "Premier League",
+    "score": "",
+    "date": "2027-01-02",
+    "startTime": "10:00",
+    "endTime": "12:00",
+    "signals": [
+      {
+        "label": "ESPN",
+        "url": "https://la18tv.su/vivo/canales.php?stream=espn"
+      },
+      {
+        "label": "Disney 7",
+        "url": "https://la18tv.su/vivo/canales.php?stream=disney7"
+      },
+      {
+        "label": "Espnmovil",
+        "url": "https://www.golperutv.xyz/sw3.html?get=https://www.golperutv.xyz/repro/espnmovil.html"
+      }
+    ]
+  },
+  {
+    "id": "premier-league-brentford-vs-crystal-palace-20270102",
+    "team1": "Brentford",
+    "team2": "Crystal Palace",
+    "logo1": "",
+    "logo2": "",
+    "competition": "Premier League",
+    "score": "",
+    "date": "2027-01-02",
+    "startTime": "10:00",
+    "endTime": "12:00",
+    "signals": [
+      {
+        "label": "Disney 5",
+        "url": "https://la18tv.su/vivo/canales.php?stream=disney5"
+      }
+    ]
+  },
+  {
+    "id": "premier-league-liverpool-vs-coventry-20270102",
+    "team1": "Liverpool",
+    "team2": "Coventry",
+    "logo1": "",
+    "logo2": "",
+    "competition": "Premier League",
+    "score": "",
+    "date": "2027-01-02",
+    "startTime": "10:00",
+    "endTime": "12:00",
+    "signals": [
+      {
+        "label": "Disney 6",
+        "url": "https://la18tv.su/vivo/canales.php?stream=disney6"
+      },
+      {
+        "label": "Telemundo",
+        "url": "https://la18tv.su/vivo/canales.php?stream=telemundo"
       }
     ]
   }
